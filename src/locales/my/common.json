@@ -1,0 +1,29 @@
+{
+  "appName": "All in One",
+  "shop": "နမူနာဆိုင်",
+  "account": "နမူနာအကောင့်",
+  "backHome": "ပင်မစာမျက်နှာသို့",
+  "workspaceNav": "လုပ်ငန်းမီနူး",
+  "closeNav": "မီနူး ပိတ်ရန်",
+  "notFoundTitle": "ဤစာမျက်နှာကို ဖွင့်၍မရပါ",
+  "forbiddenTitle": "ဝင်ရောက်ခွင့် မရှိပါ",
+  "forbiddenDescription": "ဤစာမျက်နှာကို ကြည့်ရှုရန် ခွင့်ပြုချက် မရှိပါ။",
+  "errorTitle": "တစ်ခုခု မှားယွင်းနေပါသည်",
+  "errorRetry": "ထပ်မံကြိုးစားရန်",
+  "currency": "MMK",
+  "languageSwitchLabel": "English",
+  "nav": {
+    "dashboard": "ခြုံငုံသုံးသပ်ချက်",
+    "pos": "အရောင်းကောင်တာ",
+    "products": "ကုန်ပစ္စည်းများ",
+    "inventory": "ကုန်လက်ကျန်",
+    "orders": "အော်ဒါများ",
+    "payments": "ငွေပေးချေမှုများ",
+    "expenses": "အသုံးစရိတ်များ",
+    "reports": "အစီရင်ခံစာများ",
+    "employees": "ဝန်ထမ်းများ",
+    "telegram": "Telegram",
+    "subscription": "အဖွဲ့ဝင်အစီအစဉ်",
+    "settings": "ဆက်တင်များ"
+  }
+}
