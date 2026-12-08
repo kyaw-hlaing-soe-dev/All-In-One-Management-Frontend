@@ -1,14 +1,8 @@
-import * as React from "react"
+import * as React from 'react'
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
-const defaultStates = [
-  "default",
-  "hover",
-  "focus",
-  "active",
-  "disabled",
-] as const
+const defaultStates = ['default', 'hover', 'focus', 'active', 'disabled'] as const
 
 export function StateMatrix<Row extends string>({
   rows,
@@ -22,7 +16,7 @@ export function StateMatrix<Row extends string>({
   className?: string
 }) {
   return (
-    <div className={cn("w-full overflow-x-auto", className)}>
+    <div className={cn('w-full overflow-x-auto', className)}>
       <table className="w-full border-separate border-spacing-x-2 border-spacing-y-3">
         <thead>
           <tr>

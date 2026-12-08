@@ -17,70 +17,80 @@ Keep the cell between 6 and 10px, use the mono from the type choice, and color t
 ### Implementation
 
 ```js
-function glyphs(canvas, image, { cell = 8, chars = ".:17408$%", font = "Geist Mono", fps = 8 } = {}) {
-  const ctx = canvas.getContext("2d");
-  const columns = Math.floor(canvas.width / cell);
-  const rows = Math.floor(canvas.height / cell);
+function glyphs(
+  canvas,
+  image,
+  { cell = 8, chars = '.:17408$%', font = 'Geist Mono', fps = 8 } = {},
+) {
+  const ctx = canvas.getContext('2d')
+  const columns = Math.floor(canvas.width / cell)
+  const rows = Math.floor(canvas.height / cell)
 
-  const sample = document.createElement("canvas");
-  sample.width = columns;
-  sample.height = rows;
-  const sampler = sample.getContext("2d", { willReadFrequently: true });
-  sampler.drawImage(image, 0, 0, columns, rows);
-  const pixels = sampler.getImageData(0, 0, columns, rows).data;
+  const sample = document.createElement('canvas')
+  sample.width = columns
+  sample.height = rows
+  const sampler = sample.getContext('2d', { willReadFrequently: true })
+  sampler.drawImage(image, 0, 0, columns, rows)
+  const pixels = sampler.getImageData(0, 0, columns, rows).data
 
-  const atlas = document.createElement("canvas");
-  atlas.width = cell * chars.length;
-  atlas.height = cell;
-  const pen = atlas.getContext("2d");
-  pen.font = `500 ${cell + 1}px ${font}`;
-  pen.textAlign = "center";
-  pen.textBaseline = "middle";
-  pen.fillStyle = "#fff";
-  [...chars].forEach((char, index) => pen.fillText(char, index * cell + cell / 2, cell / 2));
+  const atlas = document.createElement('canvas')
+  atlas.width = cell * chars.length
+  atlas.height = cell
+  const pen = atlas.getContext('2d')
+  pen.font = `500 ${cell + 1}px ${font}`
+  pen.textAlign = 'center'
+  pen.textBaseline = 'middle'
+  pen.fillStyle = '#fff'
+  ;[...chars].forEach((char, index) => pen.fillText(char, index * cell + cell / 2, cell / 2))
 
-  const cells = [];
+  const cells = []
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
-      const i = (y * columns + x) * 4;
-      const light = (0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]) / 255;
-      cells.push({ x, y, light, color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})`, seed: Math.random() });
+      const i = (y * columns + x) * 4
+      const light = (0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]) / 255
+      cells.push({
+        x,
+        y,
+        light,
+        color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})`,
+        seed: Math.random(),
+      })
     }
   }
 
-  const tinted = document.createElement("canvas");
-  tinted.width = cell;
-  tinted.height = cell;
-  const tint = tinted.getContext("2d");
+  const tinted = document.createElement('canvas')
+  tinted.width = cell
+  tinted.height = cell
+  const tint = tinted.getContext('2d')
 
   const draw = (step) => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
     for (const c of cells) {
-      if (c.light < 0.06) continue;
-      const jitter = Math.sin(c.seed * 999 + step) > 0.92 ? 1 : 0;
-      const pick = Math.min(chars.length - 1, Math.floor(c.light * chars.length) + jitter);
-      tint.globalCompositeOperation = "copy";
-      tint.drawImage(atlas, pick * cell, 0, cell, cell, 0, 0, cell, cell);
-      tint.globalCompositeOperation = "source-in";
-      tint.fillStyle = c.color;
-      tint.fillRect(0, 0, cell, cell);
-      ctx.drawImage(tinted, c.x * cell, c.y * cell);
+      if (c.light < 0.06) continue
+      const jitter = Math.sin(c.seed * 999 + step) > 0.92 ? 1 : 0
+      const pick = Math.min(chars.length - 1, Math.floor(c.light * chars.length) + jitter)
+      tint.globalCompositeOperation = 'copy'
+      tint.drawImage(atlas, pick * cell, 0, cell, cell, 0, 0, cell, cell)
+      tint.globalCompositeOperation = 'source-in'
+      tint.fillStyle = c.color
+      tint.fillRect(0, 0, cell, cell)
+      ctx.drawImage(tinted, c.x * cell, c.y * cell)
     }
-  };
+  }
 
-  let frame = 0;
-  let last = 0;
-  let step = 0;
-  let visible = true;
-  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(canvas);
+  let frame = 0
+  let last = 0
+  let step = 0
+  let visible = true
+  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(canvas)
   const loop = (now) => {
-    frame = requestAnimationFrame(loop);
-    if (!visible || now - last < 1000 / fps) return;
-    last = now;
-    draw(step++);
-  };
-  frame = requestAnimationFrame(loop);
-  return () => cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(loop)
+    if (!visible || now - last < 1000 / fps) return
+    last = now
+    draw(step++)
+  }
+  frame = requestAnimationFrame(loop)
+  return () => cancelAnimationFrame(frame)
 }
 ```
 

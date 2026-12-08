@@ -1,112 +1,141 @@
-import { createRequire } from "node:module";
-import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
-import { contentType, decodeStoryPath, resolveStoryFile } from "./story-path.mjs";
+import { createRequire } from 'node:module'
+import { createServer } from 'node:http'
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { dirname, join, resolve } from 'node:path'
+import { contentType, decodeStoryPath, resolveStoryFile } from './story-path.mjs'
 
-const usage = "usage: node story.mjs <story.html> <out.mp4> [--wide], or node story.mjs <story.html> --play to watch it live in a browser window";
-const args = process.argv.slice(2);
-const [input, out] = args.filter((arg) => !arg.startsWith("--"));
-const wide = args.includes("--wide");
-const play = args.includes("--play");
+const usage =
+  'usage: node story.mjs <story.html> <out.mp4> [--wide], or node story.mjs <story.html> --play to watch it live in a browser window'
+const args = process.argv.slice(2)
+const [input, out] = args.filter((arg) => !arg.startsWith('--'))
+const wide = args.includes('--wide')
+const play = args.includes('--play')
 if (!input || (!out && !play)) {
-  console.error(usage);
-  process.exit(1);
+  console.error(usage)
+  process.exit(1)
 }
-const file = resolve(input);
+const file = resolve(input)
 if (!statSync(file, { throwIfNoEntry: false })?.isFile()) {
-  console.error(`no story file at ${file}`);
-  process.exit(1);
+  console.error(`no story file at ${file}`)
+  process.exit(1)
 }
 
 async function browserKit() {
-  for (const name of ["playwright", "playwright-core"]) {
+  for (const name of ['playwright', 'playwright-core']) {
     try {
-      return await import(name);
+      return await import(name)
     } catch {}
     try {
-      return createRequire(join(process.cwd(), "package.json"))(name);
+      return createRequire(join(process.cwd(), 'package.json'))(name)
     } catch {}
   }
-  console.error("Playwright is not installed. In your project, run `npm install -D playwright` followed by `npx playwright install chromium`.");
-  process.exit(1);
+  console.error(
+    'Playwright is not installed. In your project, run `npm install -D playwright` followed by `npx playwright install chromium`.',
+  )
+  process.exit(1)
 }
 
 if (!play) {
   try {
-    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+    execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' })
   } catch {
-    console.error("ffmpeg is not installed. Install it to render the video, for example `brew install ffmpeg`.");
-    process.exit(1);
+    console.error(
+      'ffmpeg is not installed. Install it to render the video, for example `brew install ffmpeg`.',
+    )
+    process.exit(1)
   }
 }
 
-const root = dirname(file);
-const html = readFileSync(file, "utf8");
+const root = dirname(file)
+const html = readFileSync(file, 'utf8')
 // A meta tag is valid HTML whatever order its attributes are in and
 // whichever quotes they use, so read the tag first, then its attributes.
 const meta = (name) => {
   for (const [, attrs] of html.matchAll(/<meta\s+([^>]*)>/gi)) {
     const get = (attr) =>
-      new RegExp(`(?:^|\\s)${attr}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i")
+      new RegExp(`(?:^|\\s)${attr}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')
         .exec(attrs)
         ?.slice(1)
-        .find((value) => value !== undefined);
-    if (get("name")?.toLowerCase() === name) return get("content");
+        .find((value) => value !== undefined)
+    if (get('name')?.toLowerCase() === name) return get('content')
   }
-  return undefined;
-};
-const steps = (meta("unslop-steps") ?? "")
-  .split(",")
+  return undefined
+}
+const steps = (meta('unslop-steps') ?? '')
+  .split(',')
   .map((step) => step.trim())
-  .filter(Boolean);
+  .filter(Boolean)
 if (steps.length === 0) {
-  console.error('story.html needs <meta name="unslop-steps" content="Spacing, Color, Type"> listing the steps in order');
-  process.exit(1);
+  console.error(
+    'story.html needs <meta name="unslop-steps" content="Spacing, Color, Type"> listing the steps in order',
+  )
+  process.exit(1)
 }
-const frameRaw = meta("unslop-frame") ?? "0 0 960";
-const frame = frameRaw.split(/\s+/).filter(Boolean);
-const [frameX, frameY, frameWidth] = frame.map(Number);
-if (frame.length !== 3 || frame.some((value) => !Number.isFinite(Number(value))) || frameWidth <= 0) {
-  console.error(`unslop-frame must be three numbers, like "0 0 960", with a width above 0 — got "${frameRaw}"`);
-  process.exit(1);
+const frameRaw = meta('unslop-frame') ?? '0 0 960'
+const frame = frameRaw.split(/\s+/).filter(Boolean)
+const [frameX, frameY, frameWidth] = frame.map(Number)
+if (
+  frame.length !== 3 ||
+  frame.some((value) => !Number.isFinite(Number(value))) ||
+  frameWidth <= 0
+) {
+  console.error(
+    `unslop-frame must be three numbers, like "0 0 960", with a width above 0 — got "${frameRaw}"`,
+  )
+  process.exit(1)
 }
-const count = (pattern) => html.match(pattern)?.length ?? 0;
-const warn = (text) => console.warn(`warning: ${text}`);
-const swaps = count(/class="(?:[^"]*\s)?swap(?:\s[^"]*)?"/g);
-if (swaps > 8) warn(`${swaps} swaps, use swaps sparingly, only where the words change, at most eight in a story`);
-if (/border-radius\s*:[^;}"]*\b9{3,4}px/i.test(html)) warn("pills: write their radius as half the height, like 23px, not 9999px, or the corner only changes in the last frame");
-if (/\b100vh\b/i.test(html)) warn("the story page renders 1440 wide and at least 900 tall, so do not size things from 100vh");
-const slops = count(/\sdata-slop\b/g);
-if (slops > 5) warn(`${slops} data-slop marks, at most five, on the clearest examples that sit apart from each other`);
-const radii = count(/\sdata-radius\b/g);
-if (radii && (radii < 2 || radii > 4)) warn(`${radii} data-radius marks, data-radius goes on two to four buttons and cards whose corners change`);
-const stacks = new Map();
-for (const [, name] of html.matchAll(/\sdata-gap(?:\s*=\s*"([^"]*)")?/g)) stacks.set(name || "main", (stacks.get(name || "main") ?? 0) + 1);
+const count = (pattern) => html.match(pattern)?.length ?? 0
+const warn = (text) => console.warn(`warning: ${text}`)
+const swaps = count(/class="(?:[^"]*\s)?swap(?:\s[^"]*)?"/g)
+if (swaps > 8)
+  warn(`${swaps} swaps, use swaps sparingly, only where the words change, at most eight in a story`)
+if (/border-radius\s*:[^;}"]*\b9{3,4}px/i.test(html))
+  warn(
+    'pills: write their radius as half the height, like 23px, not 9999px, or the corner only changes in the last frame',
+  )
+if (/\b100vh\b/i.test(html))
+  warn('the story page renders 1440 wide and at least 900 tall, so do not size things from 100vh')
+const slops = count(/\sdata-slop\b/g)
+if (slops > 5)
+  warn(
+    `${slops} data-slop marks, at most five, on the clearest examples that sit apart from each other`,
+  )
+const radii = count(/\sdata-radius\b/g)
+if (radii && (radii < 2 || radii > 4))
+  warn(
+    `${radii} data-radius marks, data-radius goes on two to four buttons and cards whose corners change`,
+  )
+const stacks = new Map()
+for (const [, name] of html.matchAll(/\sdata-gap(?:\s*=\s*"([^"]*)")?/g))
+  stacks.set(name || 'main', (stacks.get(name || 'main') ?? 0) + 1)
 stacks.forEach((blocks, name) => {
-  if (blocks < 5 || blocks > 7) warn(`data-gap="${name}" has ${blocks} blocks, ${blocks - 1} gaps, aim for four to six measured gaps per stack`);
-});
-const kindOf = (text) => (/spac/i.test(text) ? "spacing" : /detail|radius|corner/i.test(text) ? "details" : null);
+  if (blocks < 5 || blocks > 7)
+    warn(
+      `data-gap="${name}" has ${blocks} blocks, ${blocks - 1} gaps, aim for four to six measured gaps per stack`,
+    )
+})
+const kindOf = (text) =>
+  /spac/i.test(text) ? 'spacing' : /detail|radius|corner/i.test(text) ? 'details' : null
 
-const FRAME = wide ? { width: 1920, height: 1080 } : { width: 1080, height: 1080 };
-const PAGE_WIDTH = 1440;
-const MARGIN = 72;
-const VIEW = 0.75;
-const scale = (FRAME.width - MARGIN) / frameWidth;
-const offsetX = MARGIN / scale - frameX;
-const offsetY = MARGIN / scale - frameY;
-const padLeft = Math.max(0, offsetX);
-const padTop = Math.max(0, offsetY);
-const left = Math.min(0, offsetX) * scale;
-const top = Math.min(0, offsetY) * scale;
-const pageWidth = Math.max(PAGE_WIDTH + padLeft, Math.ceil((FRAME.width - left) / scale) + 2);
-const padRight = pageWidth - PAGE_WIDTH - padLeft;
-const pageHeight = Math.max(900 + padTop, Math.ceil((FRAME.height - top) / scale) + 2);
+const FRAME = wide ? { width: 1920, height: 1080 } : { width: 1080, height: 1080 }
+const PAGE_WIDTH = 1440
+const MARGIN = 72
+const VIEW = 0.75
+const scale = (FRAME.width - MARGIN) / frameWidth
+const offsetX = MARGIN / scale - frameX
+const offsetY = MARGIN / scale - frameY
+const padLeft = Math.max(0, offsetX)
+const padTop = Math.max(0, offsetY)
+const left = Math.min(0, offsetX) * scale
+const top = Math.min(0, offsetY) * scale
+const pageWidth = Math.max(PAGE_WIDTH + padLeft, Math.ceil((FRAME.width - left) / scale) + 2)
+const padRight = pageWidth - PAGE_WIDTH - padLeft
+const pageHeight = Math.max(900 + padTop, Math.ceil((FRAME.height - top) / scale) + 2)
 
 const stage = `<!doctype html><html><head><meta charset="utf-8"><style>
   html, body { margin: 0; width: ${FRAME.width}px; height: ${FRAME.height}px; overflow: hidden; background: #111; }
-  ${play ? `body { transform: scale(${VIEW}); transform-origin: 0 0; }` : ""}
+  ${play ? `body { transform: scale(${VIEW}); transform-origin: 0 0; }` : ''}
   #story-layer { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
   #story-layer > * { position: absolute; }
   #story-layer .s-fade { opacity: 0; transition: opacity 240ms ease; }
@@ -136,7 +165,7 @@ const stage = `<!doctype html><html><head><meta charset="utf-8"><style>
   <script>
     window.__stage = { conf: { scale: ${scale}, x: ${left}, y: ${top} } };
   </script>
-</body></html>`;
+</body></html>`
 
 const runtime = `
 (() => {
@@ -382,132 +411,187 @@ const runtime = `
     },
   };
 })();
-`;
+`
 
 const server = createServer((request, response) => {
-  const path = decodeStoryPath(request.url);
+  const path = decodeStoryPath(request.url)
   if (path === null) {
-    response.writeHead(400);
-    return response.end();
+    response.writeHead(400)
+    return response.end()
   }
-  if (path === "/__stage.html") {
-    response.writeHead(200, { "content-type": "text/html" });
-    return response.end(stage);
+  if (path === '/__stage.html') {
+    response.writeHead(200, { 'content-type': 'text/html' })
+    return response.end(stage)
   }
-  const target = resolveStoryFile(root, path);
+  const target = resolveStoryFile(root, path)
   if (target === null) {
-    response.writeHead(404);
-    return response.end();
+    response.writeHead(404)
+    return response.end()
   }
-  response.writeHead(200, { "content-type": contentType(target) });
-  response.end(readFileSync(target));
-});
-await new Promise((done) => server.listen(0, "127.0.0.1", done));
-const base = `http://127.0.0.1:${server.address().port}`;
+  response.writeHead(200, { 'content-type': contentType(target) })
+  response.end(readFileSync(target))
+})
+await new Promise((done) => server.listen(0, '127.0.0.1', done))
+const base = `http://127.0.0.1:${server.address().port}`
 
-const FPS = 60;
-const LENGTH = 10;
-const frames = join(root, ".story-frames");
+const FPS = 60
+const LENGTH = 10
+const frames = join(root, '.story-frames')
 if (!play) {
-  rmSync(frames, { recursive: true, force: true });
-  mkdirSync(frames, { recursive: true });
+  rmSync(frames, { recursive: true, force: true })
+  mkdirSync(frames, { recursive: true })
 }
 
-const chrome = [process.env.CHROME_PATH, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((path) => path && existsSync(path));
-const { chromium } = await browserKit();
-const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), headless: !play });
-const sleep = (ms) => new Promise((done) => setTimeout(done, Math.max(0, ms)));
-let total = 0;
+const chrome = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+].find((path) => path && existsSync(path))
+const { chromium } = await browserKit()
+const browser = await chromium.launch({
+  ...(chrome ? { executablePath: chrome } : {}),
+  headless: !play,
+})
+const sleep = (ms) => new Promise((done) => setTimeout(done, Math.max(0, ms)))
+let total = 0
 try {
-  const page = await browser.newPage(play ? { viewport: { width: Math.round(FRAME.width * VIEW), height: Math.round(FRAME.height * VIEW) } } : { viewport: FRAME, deviceScaleFactor: 2 });
-  await page.goto(`${base}/__stage.html`, { waitUntil: "networkidle" });
-  const frame = page.frames().find((item) => item !== page.mainFrame());
-  await frame.waitForLoadState("networkidle");
+  const page = await browser.newPage(
+    play
+      ? {
+          viewport: {
+            width: Math.round(FRAME.width * VIEW),
+            height: Math.round(FRAME.height * VIEW),
+          },
+        }
+      : { viewport: FRAME, deviceScaleFactor: 2 },
+  )
+  await page.goto(`${base}/__stage.html`, { waitUntil: 'networkidle' })
+  const frame = page.frames().find((item) => item !== page.mainFrame())
+  await frame.waitForLoadState('networkidle')
   await frame.evaluate(async () => {
-    const families = new Set();
+    const families = new Set()
     for (const sheet of document.styleSheets) {
-      let rules = [];
+      let rules = []
       try {
-        rules = [...sheet.cssRules];
+        rules = [...sheet.cssRules]
       } catch {}
-      const walk = (list) => list.forEach((rule) => {
-        if (rule.cssRules) walk([...rule.cssRules]);
-        const value = rule.style && rule.style.fontFamily;
-        if (value) value.split(",").forEach((name) => families.add(name.trim().replace(/^["']|["']$/g, "")));
-      });
-      walk(rules);
+      const walk = (list) =>
+        list.forEach((rule) => {
+          if (rule.cssRules) walk([...rule.cssRules])
+          const value = rule.style && rule.style.fontFamily
+          if (value)
+            value
+              .split(',')
+              .forEach((name) => families.add(name.trim().replace(/^["']|["']$/g, '')))
+        })
+      walk(rules)
     }
-    await Promise.all([...families].flatMap((family) => [400, 500, 600, 700, 800].map((weight) => document.fonts.load(`${weight} 16px "${family}"`).catch(() => null))));
-    await document.fonts.ready;
-  });
-  await frame.addStyleTag({ content: `html { padding: ${padTop}px ${padRight}px 0 ${padLeft}px !important; }` });
-  await frame.addScriptTag({ content: runtime });
-  await frame.evaluate(() => window.__story.install());
-  await page.waitForTimeout(300);
+    await Promise.all(
+      [...families].flatMap((family) =>
+        [400, 500, 600, 700, 800].map((weight) =>
+          document.fonts.load(`${weight} 16px "${family}"`).catch(() => null),
+        ),
+      ),
+    )
+    await document.fonts.ready
+  })
+  await frame.addStyleTag({
+    content: `html { padding: ${padTop}px ${padRight}px 0 ${padLeft}px !important; }`,
+  })
+  await frame.addScriptTag({ content: runtime })
+  await frame.evaluate(() => window.__story.install())
+  await page.waitForTimeout(300)
 
-  const slop = await frame.evaluate(() => document.querySelectorAll("[data-slop]").length);
-  const call = (name, value) => () => frame.evaluate(([name, value]) => window.__story[name](value), [name, value]);
-  const plan = [];
-  const at = (time, run) => plan.push({ time, run });
-  let cursor = 0.5;
+  const slop = await frame.evaluate(() => document.querySelectorAll('[data-slop]').length)
+  const call = (name, value) => () =>
+    frame.evaluate(([name, value]) => window.__story[name](value), [name, value])
+  const plan = []
+  const at = (time, run) => plan.push({ time, run })
+  let cursor = 0.5
   if (slop) {
-    at(cursor, call("show", "audit"));
-    at(cursor + 0.9, call("clear"));
-    cursor += 1.1;
+    at(cursor, call('show', 'audit'))
+    at(cursor + 0.9, call('clear'))
+    cursor += 1.1
   }
-  const blocks = steps.map((name) => (kindOf(name) ? 1.75 : 1.25));
-  const fit = Math.min(1, (LENGTH - cursor - 1.6) / blocks.reduce((sum, block) => sum + block, 0));
+  const blocks = steps.map((name) => (kindOf(name) ? 1.75 : 1.25))
+  const fit = Math.min(1, (LENGTH - cursor - 1.6) / blocks.reduce((sum, block) => sum + block, 0))
   steps.forEach((name, index) => {
-    const kind = kindOf(name);
+    const kind = kindOf(name)
     if (kind) {
-      at(cursor, call("show", kind));
-      at(cursor + 0.35 * fit, call("step", index + 1));
-      at(cursor + 1.35 * fit, call("settle"));
-      at(cursor + 1.7 * fit, call("clear"));
+      at(cursor, call('show', kind))
+      at(cursor + 0.35 * fit, call('step', index + 1))
+      at(cursor + 1.35 * fit, call('settle'))
+      at(cursor + 1.7 * fit, call('clear'))
     } else {
-      at(cursor, call("step", index + 1));
+      at(cursor, call('step', index + 1))
     }
-    cursor += blocks[index] * fit;
-  });
-  total = cursor + 1.6;
-  plan.sort((a, b) => a.time - b.time);
+    cursor += blocks[index] * fit
+  })
+  total = cursor + 1.6
+  plan.sort((a, b) => a.time - b.time)
 
   if (play) {
-    console.log("playing in the browser window, close it to stop");
+    console.log('playing in the browser window, close it to stop')
     while (browser.isConnected()) {
-      await frame.evaluate(() => window.__story.reset());
-      await sleep(400);
-      const begin = Date.now();
+      await frame.evaluate(() => window.__story.reset())
+      await sleep(400)
+      const begin = Date.now()
       for (const { time, run } of plan) {
-        await sleep(begin + time * 1000 - Date.now());
-        await run();
+        await sleep(begin + time * 1000 - Date.now())
+        await run()
       }
-      await sleep(begin + total * 1000 - Date.now());
+      await sleep(begin + total * 1000 - Date.now())
     }
   } else {
-    let next = 0;
+    let next = 0
     for (let index = 0; index <= Math.round(total * FPS); index++) {
-      const now = index / FPS;
-      while (next < plan.length && plan[next].time <= now + 1e-6) await plan[next++].run();
-      await frame.evaluate((ms) => window.__story.tick(ms), now * 1000);
-      await page.screenshot({ path: join(frames, `f-${String(index).padStart(5, "0")}.jpg`), type: "jpeg", quality: 92 });
+      const now = index / FPS
+      while (next < plan.length && plan[next].time <= now + 1e-6) await plan[next++].run()
+      await frame.evaluate((ms) => window.__story.tick(ms), now * 1000)
+      await page.screenshot({
+        path: join(frames, `f-${String(index).padStart(5, '0')}.jpg`),
+        type: 'jpeg',
+        quality: 92,
+      })
     }
   }
 } catch (error) {
   if (!play) {
-    rmSync(frames, { recursive: true, force: true });
-    throw error;
+    rmSync(frames, { recursive: true, force: true })
+    throw error
   }
-  if (browser.isConnected()) console.error(error);
+  if (browser.isConnected()) console.error(error)
 } finally {
-  await browser.close().catch(() => {});
-  server.close();
+  await browser.close().catch(() => {})
+  server.close()
 }
-if (play) process.exit(0);
+if (play) process.exit(0)
 
 try {
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(frames, "f-%05d.jpg"), "-vf", `scale=${FRAME.width * 2}:${FRAME.height * 2}:flags=lanczos`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", resolve(out)]);
+  execFileSync('ffmpeg', [
+    '-y',
+    '-loglevel',
+    'error',
+    '-framerate',
+    String(FPS),
+    '-i',
+    join(frames, 'f-%05d.jpg'),
+    '-vf',
+    `scale=${FRAME.width * 2}:${FRAME.height * 2}:flags=lanczos`,
+    '-c:v',
+    'libx264',
+    '-pix_fmt',
+    'yuv420p',
+    '-crf',
+    '18',
+    '-preset',
+    'slow',
+    '-movflags',
+    '+faststart',
+    resolve(out),
+  ])
 } finally {
-  rmSync(frames, { recursive: true, force: true });
+  rmSync(frames, { recursive: true, force: true })
 }
-console.log(`saved ${resolve(out)}, ${steps.length} steps, ${total.toFixed(1)}s`);
+console.log(`saved ${resolve(out)}, ${steps.length} steps, ${total.toFixed(1)}s`)
