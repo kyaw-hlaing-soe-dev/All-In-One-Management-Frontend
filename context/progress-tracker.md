@@ -2,9 +2,12 @@
 
 ## Current phase
 
-The public landing page is implemented. Business application development begins with the Day 1 foundation decisions.
+The public landing page and demo dashboard shell are implemented. Business application development begins with the Day 1 foundation decisions.
 
 ## Completed
+
+- Added the demo workspace with twelve bilingual module destinations, responsive navigation, and a shared language preference. Each destination has a heading and space for its future module.
+- Verified production routes, browser history, unknown URLs, account navigation, drawer dismissal and focus, both languages, layout widths, and the landing demo in Chrome at 375, 768, and 1280 px. Type checking, lint, and production build passed.
 
 - The public React landing page defaults to Myanmar and remembers the English or Myanmar preference. A replayable local demo illustrates POS checkout, a Telegram cart, and order confirmation against one stock count.
 - Verified both languages, stock transitions, replay, saved language after reload, and horizontal overflow in Chrome at 375 px and 1280 px. Frontend lint and the production build passed.

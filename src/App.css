@@ -1,14 +1,14 @@
 .wrap { width: min(1160px, 90%); margin-inline: auto }
 .topbar { border-bottom: 1px solid var(--line) }
-.top-inner, .brand, nav, .actions, .ledger-head, .ledger-title, .movements li, .advance { display: flex; align-items: center }
+.top-inner, .brand, .topbar nav, .actions, .ledger-head, .ledger-title, .movements li, .advance { display: flex; align-items: center }
 .top-inner { min-height: 76px; gap: 32px; justify-content: space-between }
 .brand { gap: 10px; font: 750 24px/1.2 system-ui, sans-serif; letter-spacing: -1.2px; white-space: nowrap }
 .brand i { display: flex; align-items: end; gap: 3px; background: var(--blue-ink); border-radius: 9px; padding: 8px; height: 34px }
 .brand b { width: 4px; background: white; height: 10px; border-radius: 2px }
 .brand b:nth-child(2) { height: 15px }
 .brand b:last-child { height: 19px }
-nav { gap: 28px; margin-left: auto; font-size: .88rem; font-weight: 600 }
-nav a:hover, .actions a:last-child:hover { color: var(--blue-ink) }
+.topbar nav { gap: 28px; margin-left: auto; font-size: .88rem; font-weight: 600 }
+.topbar nav a:hover, .actions a:last-child:hover { color: var(--blue-ink) }
 .language { background: var(--white); border: 1px solid var(--line); padding: 6px 12px; border-radius: 8px }
 .hero { background: linear-gradient(115deg, var(--wash), var(--pale)); border-bottom: 1px solid var(--line) }
 .hero-inner { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(24px,5vw,72px); align-items: center; padding-block: clamp(52px,7vw,104px) }
@@ -51,9 +51,12 @@ details p { padding-top: 10px }
 footer { border-top: 1px solid var(--line); padding-block: 28px }
 @media (max-width: 780px) {
   .hero-inner, .cards, .faq { grid-template-columns: 1fr }
-  nav { display: none }
+  .topbar nav { display: none }
   .top-inner { min-height: 64px }
   .hero-inner { padding-block: 36px; gap: 32px }
   .features, .faq { padding-block: 36px }
   .pitch h1:lang(my) { font-size: clamp(28px,6vw,40px) }
 }
+
+.landing-footer { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.landing-footer > a:last-child { color: var(--blue-ink) }

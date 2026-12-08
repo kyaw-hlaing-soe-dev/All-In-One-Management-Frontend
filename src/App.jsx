@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link, Route, Routes } from 'react-router'
+import Dashboard, { Unavailable } from './app/Dashboard'
 import StockDemo from './StockDemo.jsx'
 import { copy } from './landingCopy.js'
 import './App.css'
@@ -17,12 +19,24 @@ function App() {
     try { localStorage.setItem('landing-language', lang) }
     catch { /* Language switching also works with storage disabled. */ }
   }, [lang])
+  const toggleLanguage = () => setLang(lang === 'my' ? 'en' : 'my')
+  return <Routes>
+    <Route path="/" element={<Landing lang={lang} toggleLanguage={toggleLanguage} />} />
+    <Route path="/app/:businessId/:module" element={<Dashboard lang={lang} toggleLanguage={toggleLanguage} />} />
+    <Route path="*" element={<Unavailable lang={lang} />} />
+  </Routes>
+}
+
+function Landing({ lang, toggleLanguage }) {
+  useEffect(() => {
+    document.title = lang === 'my' ? 'All in One · ဆိုင်နှင့် Telegram အရောင်းစီမံခန့်ခွဲမှု' : 'All in One · Shop and Telegram sales'
+  }, [lang])
   const text = copy[lang]
   return (
     <div id="top">
       <header className="topbar"><div className="wrap top-inner"><Brand />
         <nav aria-label={lang === 'en' ? 'Navigation' : 'လမ်းညွှန်'}><a href="#demo">{text.demo}</a><a href="#features">{text.features}</a><a href="#questions">{text.questions}</a></nav>
-        <button className="language" lang={lang === 'my' ? 'en' : 'my'} onClick={() => setLang(lang === 'my' ? 'en' : 'my')}>{lang === 'my' ? 'English' : 'မြန်မာ'} <span aria-hidden="true">⇄</span></button>
+        <button className="language" lang={lang === 'my' ? 'en' : 'my'} onClick={toggleLanguage}>{lang === 'my' ? 'English' : 'မြန်မာ'} <span aria-hidden="true">⇄</span></button>
       </div></header>
       <main>
         <div className="hero"><div className="wrap hero-inner">
@@ -36,7 +50,7 @@ function App() {
         </section>
         <section className="wrap faq" id="questions"><h2>{text.faq}</h2><div>{text.answers.map(([q, a], i) => <details key={i}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
       </main>
-      <footer className="wrap"><Brand /></footer>
+      <footer className="wrap landing-footer"><Brand /><Link to="/app/demo/dashboard">{lang === 'en' ? 'Preview dashboard' : 'နမူနာ ဒက်ရှ်ဘုတ်ကို ကြည့်ရန်'} →</Link></footer>
     </div>
   )
 }

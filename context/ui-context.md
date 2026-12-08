@@ -58,7 +58,7 @@ Distinguish unconfirmed Telegram drafts from orders created in the shared system
 
 ## Component Library
 
-The current Vite scaffold uses React and CSS. The target component stack is React with TypeScript, Tailwind CSS v4, and Lucide icons. Compose shared buttons, form fields, data tables, status badges, KPI cards, and dialogs from reusable React components. Keep feature-specific behavior in the corresponding screens and server-enforced rules in the backend.
+The workspace uses React with TypeScript, shared CSS, and Lucide icons. Tailwind CSS v4 is a future styling target. Compose shared buttons, form fields, data tables, status badges, KPI cards, and dialogs from reusable React components. Keep feature-specific behavior in the corresponding screens and server-enforced rules in the backend.
 
 Use accessible names for controls, visible keyboard focus, and keyboard dismissal and focus restoration for dialogs and drawers. Give tables and forms appropriate loading, empty, error, and success states.
 
@@ -73,4 +73,4 @@ Use accessible names for controls, visible keyboard focus, and keyboard dismissa
 
 ## Icons
 
-Use Lucide React stroke icons when the package is added. Use 14 px for compact actions, 16 px in forms and the navbar, and 20 px for navigation and KPI icons. Examples include `LayoutDashboard`, `ShoppingBag`, `Package`, `Receipt`, and `Bot`. Give icon-only buttons accessible labels.
+Use Lucide React stroke icons. Use 14 px for compact actions, 16 px in forms and the navbar, and 20 px for navigation and KPI icons. Examples include `LayoutDashboard`, `ShoppingBag`, `Package`, `Receipt`, and `Bot`. Give icon-only buttons accessible labels.

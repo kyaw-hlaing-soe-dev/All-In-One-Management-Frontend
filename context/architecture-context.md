@@ -4,12 +4,14 @@
 
 | Boundary | Verified baseline | MVP responsibility |
 | --- | --- | --- |
-| Web frontend | This repository uses React, Vite, JavaScript/JSX, and CSS. | Business onboarding, stock and order operations, POS, expenses, analytics, and platform administration UI. |
+| Web frontend | This repository uses React, Vite, React Router, strict TypeScript for the workspace, JSX for the landing page, and CSS. | Business onboarding, stock and order operations, POS, expenses, analytics, and platform administration UI. |
 | Backend | The sibling `all-in-one-management-backend` repository uses NestJS, the Express adapter, and strict TypeScript. The application exposes the scaffold root endpoint. | Authentication integration, business-scoped APIs, shared order processing, stock transactions, payment verification records, and analytics. |
 | Telegram | Integration is pending. | Bot configuration, customer sessions and carts, checkout, incoming webhook handling, and outbound notifications. |
 | Persistence | The inspected scaffolds have no selected database, ORM, or upload storage integration. | Business records, transaction history, and access-controlled storage for product images and payment proof. |
 
 The [UI context](ui-context.md) describes the target frontend stack and design patterns. The frontend manifest and Vite configuration describe the installed setup.
+
+The public preview at `/app/demo/:module` displays a local demo business. Production tenant routes require verified membership before loading business data.
 
 ## System boundaries
 
