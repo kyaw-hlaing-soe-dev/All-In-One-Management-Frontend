@@ -65,8 +65,31 @@ Illustrative signatures: DTO definitions in API_SPEC; compile actual opaque Tx t
 - Telegram ingress: persist durable inbox row keyed bot/update; acknowledge after persistence; process with retries, checkout key derived from stable cart confirmation ID. Clear cart only after committed sale (same tx or idempotent recovery).
 - Outbox: event ID, version, tenant ID, aggregate ID, timestamp, minimal payload. Claim with lease, enqueue stable job ID, mark dispatched after accepted. At-least-once; unique notification key event+destination+template. External Telegram send is not exactly-once; record uncertain delivery, avoid claiming guarantee.
 
+## Frontend Layer Boundaries
+
+1. **App layer (`src/app/`)**: Providers, router, layouts, route guards, error pages.
+2. **Feature layer (`src/features/<feature>/`)**: Self-contained vertical modules (`landing`, `auth`, `business`, `dashboard`, `products`, `inventory`, `orders`, `pos`, `payments`, `expenses`, `reports`, `employees`, `subscriptions`, `telegram`, `settings`, `admin`).
+3. **Shared layer (`src/shared/`)**: Generic UI primitives, API client, QueryClient config, reusable hooks, formatting/validation helpers, UI store, env/app config.
+4. **Generated contracts (`src/shared/api/generated/schema.ts`)**: Independent TypeScript definitions generated from `contracts/openapi.json`.
+5. **Locales (`src/locales/`)**: Translation JSON bundles and `i18next` setup.
+
+| Layer | Allowed Imports |
+| --- | --- |
+| `app` | `features/*` (public `index.ts` only), `shared`, `locales` |
+| `features/<x>` | Own files, `shared`, `locales`, approved public `features/<y>` `index.ts` |
+| `shared` | `shared` files and external libraries only |
+| `shared/api/generated` | Standalone generated types |
+| `locales` | Translation JSON resources and `i18next` |
+
+Mandatory frontend rules:
+- No circular dependencies.
+- `src/shared/**` must never import from `src/features/**`, `src/app/**`, or `src/locales/**`.
+- Features must never import private internals of another feature (`@/features/<other>/*`); only public `index.ts` exports (`@/features/<other>`) are allowed.
+- Components and pages (`**/components/**`, `**/pages/**`) must never import `@/shared/api/client` directly; route reads and mutations through feature `api/` modules and TanStack Query hooks.
+- Backend source code must never be imported into the frontend.
+
 ## Enforcement
-- ESLint no-restricted-imports/dependency-cruiser: web app -> features -> shared -> contracts; server cross-module imports only index.ts public APIs. No cycles, no Prisma in controllers/domain, no raw cross-owner writes, no imports from api into web.
+- ESLint `no-restricted-imports` in `eslint.config.js` enforces frontend layer boundaries (`app -> features (index.ts) -> shared`, `locales` isolation, no direct `apiClient` in `components`/`pages`, and no backend imports); run `pnpm lint` locally and in CI. Server cross-module imports use `index.ts` public APIs only. No cycles, no Prisma in controllers/domain, no raw cross-owner writes, no imports from api into web.
 - Add architecture tests scanning import graph and repository ownership allowlist; code review SQL and composite FK; test every tenant endpoint with two businesses; test cross-tenant IDs on writes and rows in reporting/cache/worker.
 - Public contract changes require corresponding tests, OpenAPI/DTO updates, migration compatibility and ADR update. Avoid generic repository spanning all domains.
 - Failure types: VALIDATION_ERROR, NOT_FOUND, FORBIDDEN, CONFLICT, INSUFFICIENT_STOCK, PRICE_CHANGED, INVALID_TRANSITION, ENTITLEMENT_REQUIRED, LIMIT_REACHED, IDEMPOTENCY_CONFLICT. Map centrally to API status.

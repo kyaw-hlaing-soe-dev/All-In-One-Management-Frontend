@@ -1,0 +1,14 @@
+import {
+  DEFAULT_CURRENCY,
+  DEFAULT_LANGUAGE,
+  DEFAULT_TIMEZONE,
+} from '@/shared/constants/app.constants'
+import type { Language } from '@/shared/types/common.types'
+
+export const appConfig = {
+  defaultLanguage: DEFAULT_LANGUAGE as Language,
+  supportedLanguages: ['my', 'en'] as const satisfies readonly Language[],
+  defaultCurrency: DEFAULT_CURRENCY,
+  defaultTimezone: DEFAULT_TIMEZONE,
+  demoBusinessId: 'demo',
+} as const

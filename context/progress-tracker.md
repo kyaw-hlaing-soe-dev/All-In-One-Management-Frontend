@@ -2,9 +2,15 @@
 
 ## Current phase
 
-The public landing page and demo dashboard shell are implemented. Business application development begins with the Day 1 foundation decisions.
+Frontend Day-1 project foundation is complete (`pnpm`, strict TypeScript, Tailwind CSS v4, shadcn/ui, feature-based modular structure, ESLint boundary rules, OpenAPI codegen, `react-i18next`, Vitest/RTL/MSW, Playwright, Docker/Nginx, GitHub Actions CI/Release). Application vertical slices begin with Day 1–2 authentication and onboarding integration.
 
 ## Completed
+
+- Completed the standalone frontend foundation migration (`all-in-one-management-frontend`):
+  - Switched package management to `pnpm` (`pnpm-lock.yaml`), configured strict TypeScript project references with `@/*` aliases, Tailwind CSS v4 (`src/styles/globals.css`, `src/styles/print.css`), shadcn/ui primitives (`src/shared/components/ui/`), Prettier, and ESLint module boundary rules (`eslint.config.js`).
+  - Added `src/shared/` infrastructure (`apiClient`, `ApiError`, `queryClient` with tenant/session cache clearing, MMK integer currency utilities, Yangon date formatting, Zod validation helpers, Zustand `ui.store.ts`, feedback/common components), `src/locales/` (`en` and `my` JSON bundles with `react-i18next`), `contracts/openapi.json` with `openapi-typescript` codegen, `Dockerfile` + `docker/nginx.conf` + `compose.yml`, and `.github/` CI/release workflows and templates.
+  - Migrated the bilingual landing page (`StockDemo`) into `src/features/landing/`, migrated the responsive 12-module `/app/demo/:module` workspace into `src/app/` (`providers`, `router`, `layouts`, `guards`, `errors`) + `src/features/dashboard/`, and added initial `src/features/auth/` (`/login`, `/register`, `useSession`) and `src/features/business/` (`businessKeys`) foundations.
+  - Configured Vitest + React Testing Library + MSW (`3` test files, `8` passing tests) and Playwright smoke test scaffolding (`tests/e2e/smoke.spec.ts`), and verified `lint`, `format:check`, `typecheck`, `test:ci`, `api:generate`, and `build`.
 
 - Added the demo workspace with twelve bilingual module destinations, responsive navigation, and a shared language preference. Each destination has a heading and space for its future module.
 - Verified production routes, browser history, unknown URLs, account navigation, drawer dismissal and focus, both languages, layout widths, and the landing demo in Chrome at 375, 768, and 1280 px. Type checking, lint, and production build passed.

@@ -63,5 +63,35 @@ Ranges reference every feature group in Pasted markdown.md v1.0 §4.
 ## Definition of done (each task)
 Acceptance test green, scoped queries and composite FK checks, authorization, DTO validation, typed API client and loading/empty/error UI, unit and PostgreSQL integration tests as relevant, accessibility and translation keys, code review, migrations reversible operationally, documentation updated. No mock-only checkout claimed complete. No hardcoded credentials or commercial plan pricing.
 
+## Frontend Foundation Setup Checklist
+
+### Project Foundation
+- [x] Initialize independent GitHub repository (`all-in-one-management-frontend`)
+- [x] Initialize React 19 + strict TypeScript + Vite
+- [x] Configure `pnpm` (`pnpm-lock.yaml`, `"packageManager": "pnpm@10.0.0"`)
+- [x] Configure composite strict TypeScript (`tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`) and `@/*` aliases
+- [x] Configure Tailwind CSS v4 and `shadcn/ui` primitives (`components.json`, `src/shared/components/ui/`)
+- [x] Configure ESLint and Prettier (`.prettierrc`, `.prettierignore`)
+
+### Architecture
+- [x] Create feature-based folders (`src/app`, `src/features`, `src/shared`, `src/locales`, `src/styles`)
+- [x] Configure router, providers, layouts, guards, and error boundaries
+- [x] Configure ESLint module boundary enforcement (`eslint.config.js`)
+- [x] Configure TanStack Query and Zustand (`ui.store.ts`, `query-client.ts`)
+- [x] Configure environment variables (`.env.example`, `src/shared/config/env.ts`)
+- [x] Configure OpenAPI type generation (`contracts/openapi.json` + `pnpm api:generate`)
+- [x] Configure Myanmar (`my`) and English (`en`) locales (`react-i18next`)
+
+### Quality & Infrastructure
+- [x] Configure Vitest and React Testing Library (`vitest.config.ts`, `tests/setup.ts`)
+- [x] Configure Playwright and MSW (`playwright.config.ts`, `tests/mocks/`, `tests/e2e/`)
+- [x] Create `Dockerfile`, `docker/nginx.conf`, and `compose.yml`
+
+### GitHub Workflow
+- [ ] Protect `main` branch in GitHub repository settings
+- [x] Configure PR/issue templates and `CODEOWNERS` (`.github/`)
+- [x] Configure GitHub Actions CI (`.github/workflows/ci.yml`) and release workflow (`.github/workflows/release.yml`)
+- [x] Document architecture, workflow, and guidelines in `AGENTS.md`, `README.md`, and `context/`
+
 ## Risk / contingency
 15 days highly aggressive: front-load tenure/security and commerce; if late simplify dashboard visuals, barcode/receipt polish, message customization and admin screens rather than remove integrity or tenant controls. Telegram shopping + payment + status notification is P0, not optional. Baseline manual subscription in release; automation deferred. Any source feature deferred must be recorded with ID, owner approval, risk and next date; do not silently redefine done. Release only after Q01–03.

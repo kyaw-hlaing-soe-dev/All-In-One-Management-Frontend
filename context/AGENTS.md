@@ -10,21 +10,22 @@ Read these files in order before implementing a feature or making an architectur
 4. [`context/code-standards.md`](code-standards.md) covers implementation conventions and verification.
 5. [`context/ai-workflow-rules.md`](ai-workflow-rules.md) explains how to scope, verify, and deliver work.
 6. [`context/progress-tracker.md`](progress-tracker.md) records the current phase, completed work, open decisions, and next steps.
+7. [`context/GIT_WORKFLOW.md`](GIT_WORKFLOW.md), [`context/API_INTEGRATION.md`](API_INTEGRATION.md), [`context/TESTING.md`](TESTING.md), and [`context/DEPLOYMENT.md`](DEPLOYMENT.md) cover GitHub Flow, OpenAPI contract generation, testing, and Docker/Nginx deployment.
 
 Update the progress tracker after each meaningful implementation change. If a change affects the documented architecture, scope, storage model, or standards, update the relevant context file before continuing.
 
 ## Frontend Setup
 
-The frontend uses React, Vite, JavaScript/JSX, and CSS. Check `package.json`, `vite.config.js`, and `eslint.config.js` before changing tooling. `index.html` loads `src/main.jsx`, which mounts `src/App.jsx`. Shared styles live in `src/index.css`. Put imported assets in `src/assets/` and files served by their original names in `public/`.
+The frontend (`all-in-one-management-frontend`) uses React 19, strict TypeScript, Vite, Tailwind CSS v4, shadcn/ui primitives, TanStack Query, Zustand, React Hook Form, Zod, `react-i18next`, OpenAPI TypeScript (`contracts/openapi.json`), Vitest + RTL + MSW, and Playwright. Check `package.json`, `vite.config.ts`, `tsconfig.json`, and `eslint.config.js` before changing tooling. `index.html` loads `src/main.tsx`, which mounts `src/app/app.tsx`. Shared tokens and print styles live in `src/styles/globals.css` and `src/styles/print.css`. Put imported assets in `src/assets/` and static public files in `public/`.
 
-Run `npm ci` to install locked dependencies, `npm run dev` for local development, `npm run lint` and `npm run build` for checks, and `npm run preview` to serve the built bundle. Verify changed UI flows at mobile and desktop widths, including English and Myanmar Unicode where relevant.
+Run `pnpm install --frozen-lockfile` to install locked dependencies, `pnpm dev` for local development, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:ci`, `pnpm api:generate`, and `pnpm build` for checks, and `pnpm preview` to serve the built bundle. Verify changed UI flows at mobile and desktop widths, including English (`en`) and Myanmar (`my`) Unicode where relevant.
 
 ## Commits and Pull Requests
 
-Use short, lowercase commit subjects such as `add design system`. Summarize the change and checks in the pull request, link the relevant issue when available, and include screenshots for visible UI changes.
+Use Conventional Commits (e.g., `feat(products): add variant editor`, `chore(docker): configure nginx`) per [`context/GIT_WORKFLOW.md`](GIT_WORKFLOW.md). Summarize the change and checks in the pull request, link the relevant issue when available, and include screenshots for visible UI changes.
 
 # Repository instructions for coding agents
-Scope: entire All-in-One Business Management SaaS repo. React TypeScript frontend is confirmed. Proposed stack and unresolved decisions documented in ARCHITECTURE.md. When installed at repo root, companion docs live in docs/ (or co-located in this delivery). Read them before coding. Do not implement all modules at once; follow TASKS.md and complete one vertical slice.
+Scope: All-in-One Business Management SaaS (`all-in-one-management-frontend` and sibling `all-in-one-management-backend`). React TypeScript frontend is confirmed and scaffolded. Read the `context/` documents before coding. Do not implement all modules at once; follow `context/TASKS.md` and complete one vertical slice.
 
 ## Authoritative documents
 - ARCHITECTURE.md: stack, scope, ADRs and unresolved decisions.

@@ -8,11 +8,28 @@
 
 ## Frontend
 
-- Use strict TypeScript for workspace components and navigation. The landing page uses JavaScript/JSX. Use two-space indentation, single quotes, and omit statement semicolons in JavaScript and JSX.
-- Use PascalCase for React components and their files, camelCase for functions and variables, and kebab-case for CSS classes.
-- Keep global styles and shared CSS properties in `src/index.css`. Keep component styles with their component and follow the existing asset layout.
-- Use the [UI context](ui-context.md) for tokens, typography, responsive layouts, and distinct order and payment indicators. Verify English and Myanmar Unicode copy at desktop and mobile widths.
-- Use React Router for workspace routes and Lucide for navigation icons. The workspace uses shared CSS tokens. Tailwind CSS v4 is a future tooling decision.
+- Use strict TypeScript (`strict: true`, `noUnusedLocals`, `noUnusedParameters`) across all files under `src/` and `tests/`, with `@/*` path aliases pointing to `src/*`.
+- Follow the frontend naming conventions:
+
+| Item | Convention | Example |
+| --- | --- | --- |
+| Component files | `kebab-case` | `product-table.tsx` |
+| React components | `PascalCase` | `ProductTable` |
+| Hook files | `kebab-case` | `use-products.ts` |
+| Hook functions | `camelCase` | `useProducts` |
+| Store files | `*.store.ts` | `pos-cart.store.ts` |
+| API files | `*.api.ts` | `products.api.ts` |
+| Query keys | `*.keys.ts` | `products.keys.ts` |
+| Types | `*.types.ts` | `product.types.ts` |
+| Schemas | `*.schema.ts` | `product.schema.ts` |
+| Constants | `UPPER_SNAKE_CASE` | `DEFAULT_PAGE_SIZE` |
+| Test files | `*.test.ts(x)` | `product-form.test.tsx` |
+
+- Format with Prettier (`.prettierrc`: two-space indentation, single quotes, no semicolons, trailing commas) and verify with `pnpm format:check`.
+- Keep Tailwind CSS v4 `@theme` design tokens and base resets in `src/styles/globals.css`, print receipt styles in `src/styles/print.css`, and shadcn/ui primitives in `src/shared/components/ui/`.
+- Import cross-feature modules only through their public `index.ts` (`@/features/<feature>`). Never call `apiClient` directly from components or pages, and never place private credentials in `VITE_*` variables.
+- Use the [UI context](ui-context.md) for tokens, typography, responsive layouts, and distinct order and payment indicators. Verify English (`en`) and Myanmar (`my`) Unicode copy at desktop and mobile widths.
+- Use React Router for routes, `react-i18next` for translations, TanStack Query for server state (tenant keys include `businessId`), Zustand for UI preferences and POS cart, and React Hook Form + Zod for forms.
 
 ## Backend
 
@@ -25,7 +42,7 @@
 
 | Area | Commands |
 | --- | --- |
-| Frontend | `npm run typecheck`, `npm run lint` and `npm run build`. Use `npm run dev` to verify changed UI flows in the browser. An automated frontend test runner is pending. |
+| Frontend | `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:ci`, `pnpm api:generate`, and `pnpm build`. Use `pnpm dev` for local UI testing and `pnpm test:e2e` for Playwright smoke tests. See [TESTING.md](TESTING.md). |
 | Backend | `npm run lint`, `npm run build`, `npm test`, and `npm run test:e2e` from the backend repository. The lint script runs type-aware Oxlint. |
 
 When a unit introduces authorization or stock mutations, cover business isolation, denied roles, and duplicate or concurrent operations where applicable.
@@ -33,4 +50,4 @@ When a unit introduces authorization or stock mutations, cover business isolatio
 ## Commit History
 
 - Commit each small, verified unit as you finish it so multi-step work leaves a traceable series of commits. Keep each commit focused on one change and include any tests or context updates that belong to it.
-- Use a short, lowercase, action-oriented subject that names the change, such as `validate stock at checkout`. Add a commit body when the reason, tradeoff, or requirement reference would help a reviewer follow the history.
+- Use Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `test(scope): ...`, `docs(scope): ...`, `chore(scope): ...`, `ci(scope): ...`) per [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Add a commit body when the reason, tradeoff, or requirement reference would help a reviewer follow the history.

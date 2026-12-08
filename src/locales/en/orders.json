@@ -1,0 +1,7 @@
+{
+  "title": "Orders",
+  "empty": "No orders yet",
+  "orderNumber": "Order #",
+  "status": "Order status",
+  "paymentStatus": "Payment status"
+}

@@ -4,7 +4,7 @@
 
 Use a light retail operations dashboard with neutral backgrounds, white cards, subtle borders, and brand blue for primary actions. Keep dense screens readable during frequent tasks such as order processing, stock adjustments, and POS checkout.
 
-Define shared tokens in `src/index.css`. When Tailwind CSS v4 is installed, expose utility classes through `@theme`. Feature components use shared tokens such as `bg-surface`, `text-text-body`, `border-border-card`, and `text-brand`.
+Define shared tokens in `src/styles/globals.css` with Tailwind CSS v4 `@theme` support (and printable receipt rules in `src/styles/print.css`). Feature components use shared tokens such as `bg-[var(--color-surface)]`, `text-[var(--color-text-body)]`, `border-[var(--color-border-card)]`, and `text-[var(--color-brand)]` or Tailwind theme utilities (`bg-surface`, `text-text-body`, `border-border-card`, `text-brand`).
 
 | Role | CSS token | Value |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Distinguish unconfirmed Telegram drafts from orders created in the shared system
 
 ## Component Library
 
-The workspace uses React with TypeScript, shared CSS, and Lucide icons. Tailwind CSS v4 is a future styling target. Compose shared buttons, form fields, data tables, status badges, KPI cards, and dialogs from reusable React components. Keep feature-specific behavior in the corresponding screens and server-enforced rules in the backend.
+The application uses React 19, strict TypeScript, Tailwind CSS v4, shadcn/ui primitives (`src/shared/components/ui/`), and Lucide icons. Compose shared buttons, form fields, data tables, status badges, KPI cards, feedback states, and dialogs from reusable React components in `src/shared/components/`. Keep feature-specific behavior in the corresponding screens under `src/features/` and server-enforced rules in the backend.
 
 Use accessible names for controls, visible keyboard focus, and keyboard dismissal and focus restoration for dialogs and drawers. Give tables and forms appropriate loading, empty, error, and success states.
 

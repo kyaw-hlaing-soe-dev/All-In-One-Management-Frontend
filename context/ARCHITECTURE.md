@@ -8,11 +8,11 @@ Target: Myanmar clothing, cosmetics, small retail and online sellers. One shared
 ## 2. Decisions
 | ID | Decision | Status and reason |
 |---|---|---|
-| ADR-01 | React + TypeScript SPA | Confirmed by owner |
-| ADR-02 | Vite, React Router, Tailwind, shadcn/ui | Proposed; authenticated dashboard without SSR |
-| ADR-03 | TanStack Query/Table, Zustand, React Hook Form, Zod, react-i18next, Recharts | Proposed; explicit state ownership |
+| ADR-01 | React + TypeScript SPA | Confirmed and implemented |
+| ADR-02 | Vite, React Router, Tailwind CSS v4, shadcn/ui, Lucide React | Confirmed and implemented; authenticated dashboard without SSR |
+| ADR-03 | TanStack Query/Table, Zustand, React Hook Form, Zod, react-i18next, Recharts, OpenAPI TypeScript | Confirmed and implemented; explicit state ownership |
 | ADR-04 | NestJS + TypeScript, REST/OpenAPI, Prisma, PostgreSQL | Proposed; relational consistency and one transaction |
-| ADR-05 | Modular monolith, pnpm workspace | Proposed; avoid distributed transactions |
+| ADR-05 | Separate repositories (`all-in-one-management-frontend` + `all-in-one-management-backend`), modular monolith backend, GitHub Flow | Confirmed for frontend; avoid distributed backend transactions |
 | ADR-06 | Shared schema, scoped tenant rows and composite foreign keys | Proposed; mandatory logical isolation |
 | ADR-07 | Variant-based stock, single location, deduct on confirmation | Proposed deduction policy implements BR-03 |
 | ADR-08 | Independent payment/fulfillment state; manual verification | Required by source |
@@ -21,7 +21,7 @@ Target: Myanmar clothing, cosmetics, small retail and online sellers. One shared
 | ADR-11 | Immutable price/cost snapshots, recognize completed sales | Proposed reporting policy |
 | ADR-12 | Fixed roles, server-side entitlements | Required; exact role permissions proposed |
 | ADR-13 | Private S3-compatible evidence storage, secure cookie sessions | Proposed |
-| ADR-14 | Docker Compose, reverse proxy, CI, staging + production | Proposed |
+| ADR-14 | Multi-stage Docker + Nginx, Docker Compose, GitHub Actions CI & GHCR release | Confirmed for frontend |
 
 ## 3. System topology
 ```mermaid
@@ -42,24 +42,46 @@ One API process and one optional worker from the same repository, one primary da
 
 ## 4. Repository layout
 ```text
-apps/
-  web/src/{app,features,shared,locales}/
-  api/src/{modules,common,infrastructure}/
-  api/prisma/{schema.prisma,migrations,seed.ts}
-packages/contracts/
-packages/config/
-docs/{ARCHITECTURE,BOUNDARIES,BUSINESS_RULES,DATABASE_DESIGN,API_SPEC,TASKS}.md
-AGENTS.md
-docker-compose.yml
-pnpm-workspace.yaml
-.github/workflows/
-```
-Extract documents into docs/ with AGENTS.md in root (links in this package assume co-location; adjust paths when moving). Backend module folders: domain, application, infrastructure, presentation, index.ts. Domain is framework-free; application orchestrates; repository implements application port; controllers translate validated DTOs. Simple CRUD can remain thin without redundant entities/interfaces.
+all-in-one-management-frontend/
+├── .github/workflows/{ci,release}.yml
+├── context/          # Authoritative product, architecture, API, UI, workflow & testing docs
+├── contracts/openapi.json
+├── docker/nginx.conf
+├── src/
+│   ├── app/          # Providers, router, layouts, guards, error boundaries
+│   ├── features/     # Feature modules (landing, auth, business, dashboard, products, ...)
+│   ├── shared/       # API client, generated OpenAPI types, UI primitives, hooks, lib, stores, config
+│   ├── locales/      # English (en) and Myanmar (my) translation resources + i18n setup
+│   ├── assets/
+│   ├── styles/       # globals.css (Tailwind v4 + design tokens) and print.css
+│   ├── main.tsx
+│   └── vite-env.d.ts
+├── tests/            # Vitest setup, MSW mocks, Playwright E2E tests
+├── AGENTS.md
+├── Dockerfile
+└── compose.yml
 
-## 5. React boundaries
-Feature folders: auth, business, employees, products, inventory, orders, pos, payments, expenses, dashboard, reports, subscriptions, telegram, settings, admin. Each contains api, hooks, components, pages, schemas, types and index.ts as needed. App owns router/providers/layouts/guards; shared owns generic UI/API client/utilities, never imports features. Feature cross-imports allowed only through public index and acyclic approved dependency; prefer composing at route/app level. Contracts are framework-independent DTOs, not ORM models or server entities.
-TanStack Query owns server data (keys include tenant ID); cancel in-flight requests and clear old tenant cache/cart upon change/logout. Zustand holds POS cart and UI preferences only. Forms own inputs; URL owns filters, search and pagination. Server calculates totals, permissions, stock, payment status and reports; client previews are not authoritative.
-Routes: /login, /register, /onboarding; /app/:businessId/{dashboard,pos,products,inventory,orders,payments,expenses,reports,employees,telegram,subscription,settings}; /admin/{businesses,users,subscriptions,plans}. Resource detail/edit routes nested. All screens include loading, empty, error and permission-denied states. Responsive desktop/tablet/mobile, keyboard-accessible POS, printable receipt, Myanmar Unicode font and en/my translation keys. Hide cost/profit controls for unauthorized users; API also redacts those fields.
+all-in-one-management-backend/
+└── src/{modules,common,infrastructure}/   # NestJS modular monolith (domain, application, infrastructure, presentation)
+```
+Frontend and backend live in independent repositories coordinated through `contracts/openapi.json` (see [API_INTEGRATION.md](API_INTEGRATION.md)). Documentation lives in `context/` with `AGENTS.md` at repository root. Backend module folders: domain, application, infrastructure, presentation, index.ts. Domain is framework-free; application orchestrates; repository implements application port; controllers translate validated DTOs. Simple CRUD can remain thin without redundant entities/interfaces.
+
+## 5. React boundaries & state management
+Feature folders: landing, auth, business, employees, products, inventory, orders, pos, payments, expenses, dashboard, reports, subscriptions, telegram, settings, admin (created incrementally as implemented). Each contains api, hooks, components, pages, schemas, types, tests, and index.ts as needed. App owns router/providers/layouts/guards; shared owns generic UI/API client/utilities and never imports features. Feature cross-imports allowed only through public `index.ts` and acyclic approved dependency; prefer composing at route/app level. Contracts (`src/shared/api/generated/schema.ts`) are generated OpenAPI DTOs, not ORM models or server entities.
+
+| State | Owner |
+| --- | --- |
+| Products, orders, inventory, payments, expenses, reports | TanStack Query |
+| Authentication session | Session provider + TanStack Query |
+| POS shopping cart | Zustand |
+| Sidebar and UI preferences | Zustand |
+| Form inputs | React Hook Form + Zod |
+| Search, filters, pagination | URL search parameters |
+| Local component UI state | React hooks |
+| Active language | react-i18next |
+
+TanStack Query owns server data (keys include `businessId`); cancel in-flight requests and clear old tenant cache/cart upon change/logout. Zustand holds POS cart and UI preferences only. Forms own inputs; URL owns filters, search and pagination. Server calculates totals, permissions, stock, payment status and reports; client previews are not authoritative.
+Routes: /login, /register, /onboarding; /app/:businessId/{dashboard,pos,products,inventory,orders,payments,expenses,reports,employees,telegram,subscription,settings}; /admin/{businesses,users,subscriptions,plans}. Resource detail/edit routes nested. All screens include loading, empty, error and permission-denied states. Responsive desktop/tablet/mobile, keyboard-accessible POS, printable receipt (`src/styles/print.css`), Myanmar Unicode font and en/my translation keys. Hide cost/profit controls for unauthorized users; API also redacts those fields.
 
 ## 6. Security, operations and reliability
 - Tenant context from authenticated membership, never raw client ID. Telegram resolves tenant from validated bot. Each object lookup uses tenant; platform admin operations explicit and audited.

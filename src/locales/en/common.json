@@ -1,0 +1,29 @@
+{
+  "appName": "All in One",
+  "shop": "Demo shop",
+  "account": "Demo account",
+  "backHome": "Back to home",
+  "workspaceNav": "Workspace navigation",
+  "closeNav": "Close navigation",
+  "notFoundTitle": "Page unavailable",
+  "forbiddenTitle": "Access denied",
+  "forbiddenDescription": "You do not have permission to view this page.",
+  "errorTitle": "Something went wrong",
+  "errorRetry": "Try again",
+  "currency": "MMK",
+  "languageSwitchLabel": "မြန်မာ",
+  "nav": {
+    "dashboard": "Dashboard",
+    "pos": "Point of sale",
+    "products": "Products",
+    "inventory": "Inventory",
+    "orders": "Orders",
+    "payments": "Payments",
+    "expenses": "Expenses",
+    "reports": "Reports",
+    "employees": "Employees",
+    "telegram": "Telegram",
+    "subscription": "Subscription",
+    "settings": "Settings"
+  }
+}

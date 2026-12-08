@@ -1,0 +1,53 @@
+import { useCallback, useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
+import { useSession } from '@/features/auth'
+import { clearSessionQueries, clearTenantQueries } from '@/shared/api/query-client'
+import { appConfig } from '@/shared/config/app.config'
+import { SessionContext } from './session-context'
+
+function isPublicOrDemoPath(pathname: string): boolean {
+  return (
+    pathname === '/' ||
+    pathname === '/login' ||
+    pathname === '/register' ||
+    pathname.startsWith(`/app/${appConfig.demoBusinessId}`)
+  )
+}
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
+  const shouldFetchSession = !isPublicOrDemoPath(pathname)
+  const { data: session = null, isLoading } = useSession(shouldFetchSession)
+  const [selectedBusinessId, setSelectedBusinessId] = useState<string | null>(null)
+
+  const activeBusinessId = selectedBusinessId ?? session?.businesses[0]?.id ?? null
+
+  const switchBusiness = useCallback(
+    async (nextBusinessId: string) => {
+      if (activeBusinessId && activeBusinessId !== nextBusinessId) {
+        await clearTenantQueries(activeBusinessId)
+      }
+      setSelectedBusinessId(nextBusinessId)
+    },
+    [activeBusinessId],
+  )
+
+  const clearSession = useCallback(async () => {
+    setSelectedBusinessId(null)
+    await clearSessionQueries()
+  }, [])
+
+  return (
+    <SessionContext.Provider
+      value={{
+        session,
+        isLoading: shouldFetchSession ? isLoading : false,
+        activeBusinessId,
+        switchBusiness,
+        clearSession,
+      }}
+    >
+      {children}
+    </SessionContext.Provider>
+  )
+}

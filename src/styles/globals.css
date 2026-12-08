@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme {
+  --font-sans: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
+
+  --color-surface: #ffffff;
+  --color-surface-subtle: #fcfcfd;
+  --color-surface-shell: #f8f9fa;
+  --color-row-hover: #f1f5f9;
+  --color-border-card: #e5e7eb;
+  --color-border-control: #dee2e6;
+  --color-text-body: #212529;
+  --color-label: #495057;
+  --color-muted-text: #6c757d;
+  --color-brand: #0d6efd;
+  --color-brand-hover: #0b5ed7;
+  --color-brand-soft: #eff6ff;
+  --color-success: #198754;
+  --color-warning: #f59e0b;
+  --color-danger: #dc3545;
+
+  --radius-ds-sm: 4px;
+  --radius-ds-md: 6px;
+  --radius-ds-base: 8px;
+  --radius-ds-lg: 10px;
+  --radius-ds-xl: 12px;
+}
+
+:root {
+  --brand: #0d6efd;
+  --blue-ink: #125ed1;
+  --ink: #142b46;
+  --muted: #4c637c;
+  --line: #d9e2ed;
+  --pale: #eff6ff;
+  --white: #ffffff;
+  --mint: #d9f5df;
+  --green: #156047;
+  --wash: #f7faff;
+
+  --background: #ffffff;
+  --foreground: #212529;
+  --card: #ffffff;
+  --card-foreground: #212529;
+  --popover: #ffffff;
+  --popover-foreground: #212529;
+  --primary: #0d6efd;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f9fa;
+  --secondary-foreground: #212529;
+  --muted-bg: #f1f5f9;
+  --muted-foreground: #6c757d;
+  --accent: #eff6ff;
+  --accent-foreground: #125ed1;
+  --destructive: #dc3545;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #dee2e6;
+  --ring: #0d6efd;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  :lang(my) {
+    overflow-wrap: anywhere;
+  }
+}
