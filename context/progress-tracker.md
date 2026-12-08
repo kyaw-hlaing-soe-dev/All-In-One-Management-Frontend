@@ -2,9 +2,12 @@
 
 ## Current phase
 
-Pre-implementation. The frontend and backend scaffolds are present. Product context is documented and Day 1 foundation decisions are next.
+The public landing page is implemented. Business application development begins with the Day 1 foundation decisions.
 
 ## Completed
+
+- The public React landing page defaults to Myanmar and remembers the English or Myanmar preference. A replayable local demo illustrates POS checkout, a Telegram cart, and order confirmation against one stock count.
+- Verified both languages, stock transitions, replay, saved language after reload, and horizontal overflow in Chrome at 375 px and 1280 px. Frontend lint and the production build passed.
 
 - Frontend scaffold uses React, Vite, JavaScript/JSX, CSS, and ESLint. It provides development, build, lint, and preview scripts.
 - Backend scaffold uses NestJS and strict TypeScript. It includes a root endpoint, a controller unit test, and an HTTP end-to-end test configured for Vitest.
