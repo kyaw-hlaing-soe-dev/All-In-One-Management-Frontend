@@ -159,7 +159,7 @@ Pin interaction states with a `data-preview` attribute. Override the hover, focu
 
 If the theme adds an unlayered focus rule (for an outline-style focus), add `[data-preview~="focus"]` to its selector too.
 
-Render the matrix with `StateMatrix` and `previewState` from the helpers:
+Render the matrix with `StateMatrix` and import `previewState` from `preview-state.ts`:
 
 ```tsx
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const
@@ -247,7 +247,8 @@ Copy from `assets/showcase/` into the showcase folder:
 | File                 | Purpose                                                                    |
 | -------------------- | -------------------------------------------------------------------------- |
 | `preview-states.css` | Variant overrides that pin hover, focus and active through `data-preview`. |
-| `state-matrix.tsx`   | `StateMatrix` (labeled variant × state table) and `previewState(state)`.   |
+| `state-matrix.tsx`   | `StateMatrix` (labeled variant × state table).                             |
+| `preview-state.ts`   | `previewState(state)` helper for pinning interaction states.               |
 | `color-pair.tsx`     | `ColorPair`: surface + foreground with live contrast ratio and WCAG level. |
 
 They import `cn` from `@/lib/utils`. Rewrite that path to the project's `utils` alias.
