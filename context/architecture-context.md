@@ -4,12 +4,12 @@
 
 | Boundary | Verified baseline | MVP responsibility |
 | --- | --- | --- |
-| Web frontend | This repository uses React, Vite, React Router, strict TypeScript for the workspace, JSX for the landing page, and CSS. | Business onboarding, stock and order operations, POS, expenses, analytics, and platform administration UI. |
+| Web frontend | This repository (`all-in-one-management-frontend`) uses React 19, strict TypeScript, Vite, React Router, Tailwind CSS v4, shadcn/ui primitives, TanStack Query, Zustand, React Hook Form, Zod, react-i18next, OpenAPI TypeScript (`contracts/openapi.json`), Vitest + RTL + MSW, and Playwright, managed with pnpm and GitHub Flow. | Business onboarding, stock and order operations, POS, expenses, analytics, and platform administration UI. |
 | Backend | The sibling `all-in-one-management-backend` repository uses NestJS, the Express adapter, and strict TypeScript. The application exposes the scaffold root endpoint. | Authentication integration, business-scoped APIs, shared order processing, stock transactions, payment verification records, and analytics. |
 | Telegram | Integration is pending. | Bot configuration, customer sessions and carts, checkout, incoming webhook handling, and outbound notifications. |
 | Persistence | The inspected scaffolds have no selected database, ORM, or upload storage integration. | Business records, transaction history, and access-controlled storage for product images and payment proof. |
 
-The [UI context](ui-context.md) describes the target frontend stack and design patterns. The frontend manifest and Vite configuration describe the installed setup.
+The [UI context](ui-context.md) describes the frontend stack, tokens, and design patterns. See [API_INTEGRATION.md](API_INTEGRATION.md) for the separate-repository OpenAPI type-generation workflow.
 
 The public preview at `/app/demo/:module` displays a local demo business. Production tenant routes require verified membership before loading business data.
 

@@ -1,17 +1,48 @@
-# React + Vite
+# All-In-One Management Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Independent React + TypeScript + Vite web application for the All-in-One Business Management platform (storefront demo, POS, inventory, orders, Telegram commerce operations, expenses, analytics, and platform admin).
 
-Currently, two official plugins are available:
+## Technology Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Core**: React 19, TypeScript (strict), Vite, React Router
+- **Styling & UI**: Tailwind CSS v4, shadcn/ui primitives, Lucide React icons
+- **State & Data**: TanStack Query, Zustand, React Hook Form, Zod, TanStack Table, Recharts
+- **Localization**: `react-i18next` (`my` & `en`)
+- **API Contracts**: OpenAPI snapshot (`contracts/openapi.json`) + `openapi-typescript`
+- **Testing & Quality**: Vitest, React Testing Library, MSW, Playwright, ESLint, Prettier
+- **Package Manager & Infra**: `pnpm`, GitHub Actions, Docker (multi-stage), Nginx
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+pnpm install
+cp .env.example .env.development
+pnpm dev
+```
 
-## Expanding the ESLint configuration
+The Vite dev server runs at `http://localhost:5173` and proxies `/api` requests to `http://localhost:3000`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# All-In-One-Management-Frontend
+## Scripts
+
+| Script               | Description                                                                   |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `pnpm dev`           | Start Vite development server                                                 |
+| `pnpm build`         | Type-check (`tsc -b`) and build production bundle                             |
+| `pnpm preview`       | Preview production bundle locally                                             |
+| `pnpm lint`          | Run ESLint and module boundary checks                                         |
+| `pnpm lint:fix`      | Auto-fix lint issues                                                          |
+| `pnpm format`        | Format codebase with Prettier                                                 |
+| `pnpm format:check`  | Verify formatting with Prettier                                               |
+| `pnpm typecheck`     | Run strict TypeScript check across app and config projects                    |
+| `pnpm test`          | Run Vitest in watch mode                                                      |
+| `pnpm test:ci`       | Run Vitest suite once                                                         |
+| `pnpm test:coverage` | Run Vitest with V8 coverage report                                            |
+| `pnpm test:e2e`      | Run Playwright E2E suite                                                      |
+| `pnpm api:generate`  | Regenerate `src/shared/api/generated/schema.ts` from `contracts/openapi.json` |
+| `pnpm docker:build`  | Build Docker Compose image                                                    |
+| `pnpm docker:up`     | Start containerized frontend service                                          |
+| `pnpm docker:down`   | Stop containerized frontend service                                           |
+
+## Architecture & Context
+
+See [context/ARCHITECTURE.md](context/ARCHITECTURE.md), [context/BOUNDARIES.md](context/BOUNDARIES.md), [context/AGENTS.md](context/AGENTS.md), and [AGENTS.md](AGENTS.md).
