@@ -1,0 +1,22 @@
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .print-receipt {
+    width: 100%;
+    max-width: 80mm;
+    margin: 0 auto;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
