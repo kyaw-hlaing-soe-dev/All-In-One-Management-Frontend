@@ -1,0 +1,21 @@
+services:
+  frontend:
+    container_name: all-in-one-management-frontend
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+
+    ports:
+      - '8080:80'
+
+    restart: unless-stopped
+
+    networks:
+      - business-network
+
+networks:
+  business-network:
+    external: true
