@@ -1,19 +1,28 @@
 import {
-  LayoutDashboard, Monitor, Package, Warehouse, ShoppingBag, CreditCard,
-  Receipt, ChartColumn, Users, Send, Wallet, Settings,
+  ChartColumn,
+  CreditCard,
+  LayoutDashboard,
+  Monitor,
+  Package,
+  Receipt,
+  Send,
+  Settings,
+  ShoppingBag,
+  Users,
+  Wallet,
+  Warehouse,
+  type LucideIcon,
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import type { Language } from '@/shared/types/common.types'
 
-export type Language = 'my' | 'en'
-
-interface Destination {
+export interface WorkspaceDestination {
   path: string
   icon: LucideIcon
   en: string
   my: string
 }
 
-export const destinations: Destination[] = [
+export const WORKSPACE_DESTINATIONS: readonly WorkspaceDestination[] = [
   { path: 'dashboard', icon: LayoutDashboard, en: 'Dashboard', my: 'ခြုံငုံသုံးသပ်ချက်' },
   { path: 'pos', icon: Monitor, en: 'Point of sale', my: 'အရောင်းကောင်တာ' },
   { path: 'products', icon: Package, en: 'Products', my: 'ကုန်ပစ္စည်းများ' },
@@ -27,3 +36,11 @@ export const destinations: Destination[] = [
   { path: 'subscription', icon: Wallet, en: 'Subscription', my: 'အဖွဲ့ဝင်အစီအစဉ်' },
   { path: 'settings', icon: Settings, en: 'Settings', my: 'ဆက်တင်များ' },
 ]
+
+export function findDestination(modulePath?: string): WorkspaceDestination | undefined {
+  return WORKSPACE_DESTINATIONS.find((item) => item.path === modulePath)
+}
+
+export function getDestinationTitle(destination: WorkspaceDestination, lang: Language): string {
+  return destination[lang]
+}
