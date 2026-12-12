@@ -2,7 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { useSession } from '@/features/auth'
 import { clearSessionQueries, clearTenantQueries } from '@/shared/api/query-client'
-import { appConfig } from '@/shared/config/app.config'
+import { appConfig } from '@/app/config/app.config'
 import { SessionContext } from './session-context'
 
 function isPublicOrDemoPath(pathname: string): boolean {

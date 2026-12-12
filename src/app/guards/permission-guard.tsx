@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { ForbiddenPage } from '@/app/errors/forbidden-page'
 import { useAppSession } from '@/app/providers/session-context'
-import { appConfig } from '@/shared/config/app.config'
+import { appConfig } from '@/app/config/app.config'
 
 interface PermissionGuardProps {
   permission: string

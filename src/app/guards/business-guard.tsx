@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useAppSession } from '@/app/providers/session-context'
-import { appConfig } from '@/shared/config/app.config'
+import { appConfig } from '@/app/config/app.config'
 
 export function BusinessGuard({ children }: { children: ReactNode }) {
   const { businessId } = useParams()

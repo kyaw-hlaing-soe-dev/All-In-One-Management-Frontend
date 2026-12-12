@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, beforeEach } from 'vitest'
-import App from '@/app/app'
+import App from '@/app/App'
 import { useUiStore } from '@/shared/stores/ui.store'
 
 describe('DashboardLayout workspace navigation', () => {

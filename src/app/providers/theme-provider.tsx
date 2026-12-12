@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import i18n, { persistLanguage, readStoredLanguage } from '@/locales/i18n'
+import i18n, { persistLanguage, readStoredLanguage } from '@/i18n'
 import type { Language } from '@/shared/types/common.types'
 import { LanguageContext } from './language-context'
 

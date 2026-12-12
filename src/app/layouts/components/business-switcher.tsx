@@ -1,7 +1,7 @@
 import { Store } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppSession } from '@/app/providers/session-context'
-import { appConfig } from '@/shared/config/app.config'
+import { appConfig } from '@/app/config/app.config'
 
 interface BusinessSwitcherProps {
   businessId: string

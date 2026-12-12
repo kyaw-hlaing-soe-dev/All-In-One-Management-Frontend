@@ -21,9 +21,9 @@ Read the relevant docs in `context/` before implementing a feature or changing a
 
 ## Non-Negotiable Rules
 
-1. **Feature-based modular architecture**: Keep code separated into `src/app/`, `src/features/`, `src/shared/`, `src/locales/`, and `src/styles/`.
+1. **Feature-based modular architecture**: Keep code separated into `src/i18n/`, `src/app/`, `src/features/`, `src/shared/`, `src/locales/`, and `src/styles/`.
 2. **Strict import boundaries**:
-   - `src/shared/` must never import from `src/features/`, `src/app/`, or `src/locales/`.
+   - `src/shared/` must never import from `src/features/`, `src/app/`, `src/i18n/`, or `src/locales/`.
    - Features must not import private files from another feature; cross-feature imports go through the target feature's `index.ts` only.
    - Components and pages must never call the HTTP client (`@/shared/api/client`) directly—route server reads and mutations through feature `api/` and `hooks/`.
    - Never import backend source code into the frontend.
