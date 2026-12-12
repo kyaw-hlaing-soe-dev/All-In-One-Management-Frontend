@@ -6,7 +6,7 @@ export function NotFoundPage() {
   const { t } = useTranslation('common')
 
   useEffect(() => {
-    document.title = `${t('notFoundTitle')} · All in One`
+    document.title = `${t('notFoundTitle')} · Ordexa`
   }, [t])
 
   return (
