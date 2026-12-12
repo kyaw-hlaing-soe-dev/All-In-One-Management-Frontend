@@ -1,6 +1,6 @@
-# Repository Guidelines (`all-in-one-management-frontend`)
+# Ordexa frontend guidelines
 
-This repository is the independent React + TypeScript + Vite frontend for the All-in-One Business Management platform.
+Use context/ as the documentation root. Read the [audit](context/AUDIT.md), [development guide](context/DEVELOPMENT.md) and [current scope](context/project-overview.md) first. Preserve the demo and business isolation. Ship a tested vertical slice per branch, use focused Conventional Commits and record verification and outstanding issues. Obtain approval for destructive changes, major upgrades, resets or breaking contracts.
 
 ## Documentation Map
 
@@ -16,7 +16,7 @@ Read the relevant docs in `context/` before implementing a feature or changing a
 - [context/BUSINESS_RULES.md](context/BUSINESS_RULES.md) — Business invariants and acceptance criteria.
 - [context/TESTING.md](context/TESTING.md) — Vitest + React Testing Library, MSW mocking, and Playwright E2E strategy.
 - [context/DEPLOYMENT.md](context/DEPLOYMENT.md) — Multi-stage Docker build, Nginx proxy configuration, Docker Compose, and GHCR release workflow.
-- [context/TASKS.md](context/TASKS.md) — Frontend foundation checklist and 15-day vertical delivery plan.
+- [context/TASKS.md](context/TASKS.md) — Frontend foundation checklist and 20-day vertical delivery plan.
 - [context/progress-tracker.md](context/progress-tracker.md) — Verified progress, current phase, and open decisions.
 
 ## Non-Negotiable Rules
@@ -32,7 +32,7 @@ Read the relevant docs in `context/` before implementing a feature or changing a
    - TanStack Query owns server state; every tenant-scoped query key must include `businessId`.
    - Clear cached tenant data and the POS shopping cart when switching businesses or logging out.
    - Zustand owns client UI preferences and the POS cart only. React Hook Form + Zod own form state. URL search params own search, filters, and pagination.
-   - Authoritative totals, permissions, stock deductions, and payment verifications belong to the backend API—never implement authoritative business logic in React.
+   - Authoritative totals, permissions, stock deductions, and order transitions belong to the backend API—never implement authoritative business logic in React.
 4. **Myanmar localization & money**:
    - Support English (`en`) and Myanmar Unicode (`my`) across labels, forms, and feedback states.
    - Format money in whole MMK (`Intl.NumberFormat` / integer canonical strings from JSON)—never use floating-point arithmetic for currency.
