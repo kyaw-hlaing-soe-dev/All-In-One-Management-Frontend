@@ -47,6 +47,11 @@ export const WORKSPACE_GROUPS: readonly WorkspaceGroup[] = [
     ],
   },
   {
+    en: 'Telegram',
+    my: 'Telegram',
+    items: [{ path: 'telegram', icon: Send, en: 'Telegram Bot', my: 'Telegram ဘော့တ်' }],
+  },
+  {
     en: 'Marketing',
     my: 'စျေးကွက်ရှာဖွေရေး',
     items: [
@@ -87,7 +92,6 @@ const destinations: readonly WorkspaceDestination[] = [
   { path: 'expenses', icon: Receipt, en: 'Expenses', my: 'အသုံးစရိတ်များ' },
   { path: 'reports', icon: ChartBar, en: 'Reports', my: 'အစီရင်ခံစာများ' },
   { path: 'employees', icon: Users, en: 'Employees', my: 'ဝန်ထမ်းများ' },
-  { path: 'telegram', icon: Send, en: 'Telegram', my: 'Telegram' },
   { path: 'subscription', icon: Wallet, en: 'Subscription', my: 'အဖွဲ့ဝင်အစီအစဉ်' },
 ]
 

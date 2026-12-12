@@ -37,9 +37,11 @@ describe('DashboardLayout workspace navigation', () => {
     expect(
       screen.queryByRole('link', { name: /point of sale|^inventory$/i }),
     ).not.toBeInTheDocument()
-    for (const title of ['Overview', 'Sales & Operations', 'Marketing', 'Management']) {
+    for (const title of ['Overview', 'Sales & Operations', 'Telegram', 'Marketing', 'Management']) {
       expect(screen.getAllByRole('heading', { name: title })[0]).toBeVisible()
     }
+    await user.click(screen.getAllByRole('link', { name: 'Telegram Bot' })[0])
+    expect(screen.getByRole('heading', { level: 1, name: 'Telegram Bot' })).toBeInTheDocument()
     await user.click(screen.getAllByRole('link', { name: 'Products & Inventory' })[0])
     expect(
       screen.getByRole('heading', { level: 1, name: 'Products & Inventory' }),
