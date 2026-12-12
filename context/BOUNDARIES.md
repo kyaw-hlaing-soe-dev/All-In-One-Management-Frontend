@@ -18,6 +18,6 @@ Use app-level composition when two features would depend on each other. UI passe
 
 ## Enforcement plan
 
-ESLint discovers feature directories and applies no-restricted-imports to each. Resolve deep relative paths and check cycles in CI as part of the foundation work. Add failing fixtures for a nested relative bypass, an unknown feature importing app, a component using the client, a private cross-feature import and a cycle. Positive fixtures cover shared primitives and public selectors. Run the same checks locally and in PRs.
+ESLint discovers feature directories and applies no-restricted-imports to each. The Vitest check in tests/integration/boundaries.test.ts resolves alias and relative TypeScript imports and reports private imports, layer violations, direct HTTP access and cycles. Vite handles stylesheets. Run the suite locally and in PRs.
 
 Keep businessId in each private key, including analytics and AI results. Cancel old reads before clearing cached records on logout or switch. Exercise a delayed response in a two-business test. A demo URL must never select real data.
