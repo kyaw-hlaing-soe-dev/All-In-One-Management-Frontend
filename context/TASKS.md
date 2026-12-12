@@ -14,3 +14,9 @@ The 20-day target allows overlapping work. Build against reviewed DTOs and deter
 | 8 · 18–20 | P0 · Dockerfile, nginx, workflows | Verify image, SPA routing, API proxy, coordinated release, rollback, UAT and launch documentation. |
 
 For each phase record objective, touched paths, checks, results and unresolved failures in the [tracker](progress-tracker.md). The contract, ownership and stock tests take priority over scenario comparison.
+
+## Preorder acceptance
+
+- Phase 3 · Orders and Customers — add a scoped preorder queue, filters, history, changed-price review, cancellation and conversion to a linked NEW order.
+- Phase 4 · Sales Assistant — provide bilingual opt-in, quantity review, receipt, customer-only tracking and cancellation.
+- Phase 7 · Verify duplicate submission, timeout recovery, unauthorized records, cancellation racing conversion, changed price and a competing sale. Confirm waiting preorders stay out of sales and stock totals.
