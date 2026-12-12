@@ -1,16 +1,18 @@
 import {
-  ChartColumn,
+  Bot,
+  Building2,
+  CalendarDays,
+  ChartBar,
+  ChartNoAxesCombined,
   CreditCard,
   LayoutDashboard,
-  Monitor,
   Package,
   Receipt,
   Send,
   Settings,
-  ShoppingBag,
+  ShoppingCart,
   Users,
   Wallet,
-  Warehouse,
   type LucideIcon,
 } from 'lucide-react'
 import type { Language } from '@/shared/types/common.types'
@@ -22,23 +24,75 @@ export interface WorkspaceDestination {
   my: string
 }
 
-export const WORKSPACE_DESTINATIONS: readonly WorkspaceDestination[] = [
-  { path: 'dashboard', icon: LayoutDashboard, en: 'Dashboard', my: 'ခြုံငုံသုံးသပ်ချက်' },
-  { path: 'pos', icon: Monitor, en: 'Point of sale', my: 'အရောင်းကောင်တာ' },
-  { path: 'products', icon: Package, en: 'Products', my: 'ကုန်ပစ္စည်းများ' },
-  { path: 'inventory', icon: Warehouse, en: 'Inventory', my: 'ကုန်လက်ကျန်' },
-  { path: 'orders', icon: ShoppingBag, en: 'Orders', my: 'အော်ဒါများ' },
+interface WorkspaceGroup {
+  en: string
+  my: string
+  items: readonly WorkspaceDestination[]
+}
+
+export const WORKSPACE_GROUPS: readonly WorkspaceGroup[] = [
+  {
+    en: 'Overview',
+    my: 'အနှစ်ချုပ်',
+    items: [{ path: 'dashboard', icon: LayoutDashboard, en: 'Dashboard', my: 'ခြုံငုံသုံးသပ်ချက်' }],
+  },
+  {
+    en: 'Sales & Operations',
+    my: 'အရောင်းနှင့် လုပ်ငန်းများ',
+    items: [
+      { path: 'orders', icon: ShoppingCart, en: 'Orders', my: 'အော်ဒါများ' },
+      { path: 'products', icon: Package, en: 'Products & Inventory', my: 'ကုန်ပစ္စည်းနှင့် လက်ကျန်' },
+      { path: 'customers', icon: Users, en: 'Customers', my: 'ဖောက်သည်များ' },
+      { path: 'ai-sales-assistant', icon: Bot, en: 'AI Sales Assistant', my: 'AI အရောင်းလက်ထောက်' },
+    ],
+  },
+  {
+    en: 'Marketing',
+    my: 'စျေးကွက်ရှာဖွေရေး',
+    items: [
+      {
+        path: 'ai-marketing-analyst',
+        icon: ChartNoAxesCombined,
+        en: 'AI Marketing Analyst',
+        my: 'AI စျေးကွက်ဆန်းစစ်သူ',
+      },
+      {
+        path: 'ai-marketing-planner',
+        icon: CalendarDays,
+        en: 'AI Marketing Planner',
+        my: 'AI စျေးကွက်စီမံသူ',
+      },
+      {
+        path: 'performance-analytics',
+        icon: ChartBar,
+        en: 'Performance Analytics',
+        my: 'စွမ်းဆောင်ရည် ဆန်းစစ်ချက်',
+      },
+    ],
+  },
+  {
+    en: 'Management',
+    my: 'စီမံခန့်ခွဲရေး',
+    items: [
+      { path: 'business-profile', icon: Building2, en: 'Business Profile', my: 'လုပ်ငန်းအချက်အလက်' },
+      { path: 'settings', icon: Settings, en: 'Settings', my: 'ဆက်တင်များ' },
+    ],
+  },
+]
+
+// Preserve bookmarked modules outside the current sidebar.
+const destinations: readonly WorkspaceDestination[] = [
+  ...WORKSPACE_GROUPS.flatMap((group) => group.items),
   { path: 'payments', icon: CreditCard, en: 'Payments', my: 'ငွေပေးချေမှုများ' },
   { path: 'expenses', icon: Receipt, en: 'Expenses', my: 'အသုံးစရိတ်များ' },
-  { path: 'reports', icon: ChartColumn, en: 'Reports', my: 'အစီရင်ခံစာများ' },
+  { path: 'reports', icon: ChartBar, en: 'Reports', my: 'အစီရင်ခံစာများ' },
   { path: 'employees', icon: Users, en: 'Employees', my: 'ဝန်ထမ်းများ' },
   { path: 'telegram', icon: Send, en: 'Telegram', my: 'Telegram' },
   { path: 'subscription', icon: Wallet, en: 'Subscription', my: 'အဖွဲ့ဝင်အစီအစဉ်' },
-  { path: 'settings', icon: Settings, en: 'Settings', my: 'ဆက်တင်များ' },
 ]
 
 export function findDestination(modulePath?: string): WorkspaceDestination | undefined {
-  return WORKSPACE_DESTINATIONS.find((item) => item.path === modulePath)
+  return destinations.find((item) => item.path === modulePath)
 }
 
 export function getDestinationTitle(destination: WorkspaceDestination, lang: Language): string {

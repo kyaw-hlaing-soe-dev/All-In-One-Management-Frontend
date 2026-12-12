@@ -34,13 +34,33 @@ describe('DashboardLayout workspace navigation', () => {
       </MemoryRouter>,
     )
 
-    await user.click(screen.getAllByRole('link', { name: 'Products' })[0])
-    expect(screen.getByRole('heading', { level: 1, name: 'Products' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: /point of sale|^inventory$/i }),
+    ).not.toBeInTheDocument()
+    for (const title of ['Overview', 'Sales & Operations', 'Marketing', 'Management']) {
+      expect(screen.getAllByRole('heading', { name: title })[0]).toBeVisible()
+    }
+    await user.click(screen.getAllByRole('link', { name: 'Products & Inventory' })[0])
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Products & Inventory' }),
+    ).toBeInTheDocument()
 
     const collapseBtn = screen.getAllByRole('button', { name: 'Workspace navigation' })[0]
     expect(collapseBtn).toHaveAttribute('aria-expanded', 'true')
     await user.click(collapseBtn)
     expect(collapseBtn).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('opens the combined products page for inventory bookmarks', async () => {
+    window.localStorage.setItem('landing-language', 'en')
+    render(
+      <MemoryRouter initialEntries={['/app/demo/inventory']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Products & Inventory' }),
+    ).toBeVisible()
   })
 
   it('renders unavailable page for unknown business or module', () => {
