@@ -2,7 +2,7 @@
 
 ## Separate Repository Contract Workflow
 
-The backend repository (`all-in-one-management-backend`) owns the OpenAPI specification (`contracts/openapi.json`). This frontend repository commits a versioned snapshot and generates TypeScript types locally:
+The backend will own the shared specification. The current snapshots diverge. Follow the [compatibility plan](API_SPEC.md) before importing a backend release. Generate TypeScript from the reviewed local snapshot with the following command.
 
 ```sh
 pnpm api:generate

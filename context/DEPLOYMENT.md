@@ -1,22 +1,13 @@
-# Deployment
+# Frontend delivery
 
-## Docker Build & Nginx
+The multi-stage Dockerfile installs the pnpm lock on Node 22 and serves the Vite build from Nginx. nginx/default.conf provides SPA fallback, /health, asset caching and /api/ forwarding. Only public configuration belongs in VITE variables. The current tag workflow publishes GHCR images. CI runs build and schema drift checks.
 
-The production image is built with a multi-stage `Dockerfile`:
+## Integration gap
 
-1. **Builder (`node:22-alpine`)**: Enables Corepack, installs locked dependencies (`pnpm install --frozen-lockfile`), injects `VITE_API_BASE_URL` (default `/api/v1`), and builds static assets (`pnpm build`).
-2. **Production (`nginx:alpine`)**: Serves `dist/` using `docker/nginx.conf` on port `80` with gzip compression, security headers, `/health` probe endpoint, immutable asset caching under `/assets/`, SPA fallback to `/index.html`, and `/api/` reverse proxying to `http://backend:3000`.
+Local compose.yml exposes port 8080 on an external business-network. Nginx expects backend:3000. The backend's api service uses its own default network. An external network alone cannot resolve that mismatch. Align service DNS and network membership before container smoke tests. Verify direct SPA navigation, upstream availability, forwarded scheme, security headers on index.html, cache behavior and API failures.
 
-## Local Docker Compose
+## Proposed production release
 
-Ensure the shared external Docker network exists before starting:
+The backend repository owns production Compose, migrations and the release procedure. Frontend main merges should publish a SHA-tagged image after protected CI. Pass its digest to a restricted SSH release command using a pinned host identity. Serialize both repositories on the same host lock. Keep the current API digest when deploying only the SPA. Verify TLS, /health, API readiness, real session and deep links. Restore the last compatible image pair if verification fails.
 
-```sh
-docker network create business-network
-pnpm docker:build
-pnpm docker:up
-```
-
-## Release Pipeline
-
-Tagging a tested commit on `main` with `v*` (e.g., `v0.1.0`) triggers `.github/workflows/release.yml` to build and push versioned images to GitHub Container Registry (`ghcr.io`). TLS termination in production is handled by an upstream reverse proxy.
+Use an Ubuntu reverse proxy with Let's Encrypt and private service networks. Keep PostgreSQL off public ports. Image build, rollback and off-site recovery testing remain pending.

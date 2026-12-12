@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import '@/locales/i18n'
+import '@/i18n'
 import '@/styles/globals.css'
 import '@/styles/print.css'
-import App from '@/app/app'
+import App from '@/app/App'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) {

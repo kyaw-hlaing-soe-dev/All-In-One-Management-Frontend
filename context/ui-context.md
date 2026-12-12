@@ -2,7 +2,7 @@
 
 ## Theme
 
-Use a light retail operations dashboard with neutral backgrounds, white cards, subtle borders, and brand blue for primary actions. Keep dense screens readable during frequent tasks such as order processing, stock adjustments, and POS checkout.
+Use the existing light theme as the baseline for a retail dashboard with neutral backgrounds, white cards, subtle borders, and brand blue for primary actions. Keep dense screens readable during frequent tasks such as order processing, stock adjustments, and report review.
 
 Define shared tokens in `src/styles/globals.css` with Tailwind CSS v4 `@theme` support (and printable receipt rules in `src/styles/print.css`). Feature components use shared tokens such as `bg-[var(--color-surface)]`, `text-[var(--color-text-body)]`, `border-[var(--color-border-card)]`, and `text-[var(--color-brand)]` or Tailwind theme utilities (`bg-surface`, `text-text-body`, `border-border-card`, `text-brand`).
 
@@ -23,6 +23,8 @@ Define shared tokens in `src/styles/globals.css` with Tailwind CSS v4 `@theme` s
 | Success | `--color-success` | `#198754` |
 | Warning | `--color-warning` | `#f59e0b` |
 | Error and destructive actions | `--color-danger` | `#dc3545` |
+
+Add dark equivalents through semantic CSS variables. Check focus, contrast, chart labels and reduced motion in both themes.
 
 ## Typography
 
@@ -46,15 +48,7 @@ Test English and Myanmar Unicode labels at 375 px and at 1280 px or wider. Check
 
 ## Status Indicators
 
-Keep order and payment status in separate labeled fields and controls. Show a text label on every badge. Use stock availability and payment proof review as separate indicators.
-
-| Category | Status labels | Treatment |
-| --- | --- | --- |
-| Order | Pending, Confirmed, Processing, Shipped, Delivered, Cancelled | Neutral for Pending, blue for Confirmed, amber for Processing, cyan for Shipped, green for Delivered, red for Cancelled. |
-| Payment | Unpaid, Partially Paid, Paid, Refunded | Neutral for Unpaid, blue for Partially Paid, green for Paid, purple for Refunded. Use an amber review indicator when a submitted screenshot awaits manual verification. |
-| Stock | In stock, Low stock, Out of stock | Green, amber, and red respectively. Pair the badge with the available quantity where useful. |
-
-Distinguish unconfirmed Telegram drafts from orders created in the shared system. Keep drafts out of recorded sales and stock deductions. Use separate action labels for changing an order status and verifying a payment.
+Use text and color together. Show NEW in neutral, CONFIRMED in blue, PACKED in amber, DELIVERED in green and CANCELLED in red. Separate Telegram drafts from recorded orders. Pair stock badges with available quantities. Distinguish draft plans, owner review and dated evidence.
 
 ## Component Library
 
@@ -67,9 +61,9 @@ Use accessible names for controls, visible keyboard focus, and keyboard dismissa
 - **Dashboard shell.** Show the active business name and MMK in the sticky navbar alongside the language selector and account controls. Where a user can switch businesses, clear prior business data from view while the new context loads. Show navigation for the user's authorized areas.
 - **Responsive navigation.** Use a collapsible desktop sidebar and a mobile drawer. Use workspace padding of 16 px on mobile and 24 px on desktop.
 - **Operational lists.** Put search and relevant filters above tables. Keep row actions consistent. On mobile, use a scrollable table or stacked rows that retain identifiers, statuses, and essential actions.
-- **Mini POS.** Keep product search, cart quantities, totals, and the checkout action easy to reach. Stack the catalog and cart on narrow screens.
-- **Finance and reporting.** Group headline metrics and date filters above charts or recent transactions. Use distinct series colors for sales and expenses. Display business scope, the period, and MMK alongside totals.
-- **Telegram and payment review.** Show the source on order rows. In order details, group delivery information, payment proof, and order history so staff can review them without losing their place.
+- **Analytics.** Group live metrics with date filters, shop, period and MMK. Provide accessible summaries and distinguish unavailable values from zero.
+- **Telegram.** Show order source, history and human handover state to authorized users.
+- **Marketing.** Keep observation dates, sources and limitations visible beside findings. Separate plan suggestions from actual performance.
 
 ## Icons
 
