@@ -11,6 +11,6 @@ The 20-day target allows overlapping work. Build against reviewed DTOs and deter
 | 5 · 6–12 | P1 · marketing-analyst | Show dated sources, engagement, confidence limits and missing content. Exercise empty, timeout and error states. |
 | 6 · 11–15 | P1 · marketing-planner | Generate and review seven-day plans, budgets, scripts and captions. Distinguish optional scenarios from observed results. |
 | 7 · 15–17 | P0 · dashboard, analytics, locales, styles, tests | Reconcile real metrics, test both languages and themes, mobile navigation, accessibility and full browser workflows. |
-| 8 · 18–20 | P0 · Dockerfile, docker, workflows | Verify image, SPA routing, API proxy, coordinated release, rollback, UAT and launch documentation. |
+| 8 · 18–20 | P0 · Dockerfile, nginx, workflows | Verify image, SPA routing, API proxy, coordinated release, rollback, UAT and launch documentation. |
 
 For each phase record objective, touched paths, checks, results and unresolved failures in the [tracker](progress-tracker.md). The contract, ownership and stock tests take priority over scenario comparison.

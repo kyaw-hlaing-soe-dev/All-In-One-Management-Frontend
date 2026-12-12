@@ -1,6 +1,6 @@
 # Frontend delivery
 
-The multi-stage Dockerfile installs the pnpm lock on Node 22 and serves the Vite build from Nginx. docker/nginx.conf provides SPA fallback, /health, asset caching and /api/ forwarding. Only public configuration belongs in VITE variables. The current tag workflow publishes GHCR images. CI runs build and schema drift checks.
+The multi-stage Dockerfile installs the pnpm lock on Node 22 and serves the Vite build from Nginx. nginx/default.conf provides SPA fallback, /health, asset caching and /api/ forwarding. Only public configuration belongs in VITE variables. The current tag workflow publishes GHCR images. CI runs build and schema drift checks.
 
 ## Integration gap
 

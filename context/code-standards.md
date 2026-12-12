@@ -36,7 +36,7 @@
 - Follow the sibling repository's strict TypeScript and NodeNext ESM setup, including its `.js` suffixes for relative imports in TypeScript. Use Prettier with single quotes and trailing commas where supported.
 - Keep controllers focused on transport and delegate shared rules to services. Validate request and webhook input at the boundary. Derive business scope and permissions from verified identity or bot context.
 - Enforce business isolation and role access on reads and writes. Keep stock changes and movement history consistent in the shared order flow. Keep auth secrets and bot tokens out of client bundles, logs, and version control.
-- Add unit tests beside backend source as `*.spec.ts`. Put end-to-end tests in `tests/e2e/` as `*.e2e-spec.ts`. Use Vitest and the existing Supertest setup for HTTP tests.
+- Add unit tests beside backend source as `*.spec.ts`. Put end-to-end tests in `test/e2e/` as `*.e2e-spec.ts`. Use Vitest and the existing Supertest setup for HTTP tests.
 
 ## Verification
 

@@ -19,7 +19,7 @@ RUN pnpm build
 # Production stage
 FROM nginx:alpine AS production
 
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 

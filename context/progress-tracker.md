@@ -12,3 +12,9 @@ The public bilingual preview and shell are reusable. The backend serves a greeti
 - Locate Strivo source if available. Confirm the desired dashboard metrics and sales recognition date before chart work.
 - Coordinate backend database inventory, provider selection, Monid coverage, data retention, usage limits and staging access. No credentials belong in this repository.
 - Confirm remote rename timing, branch protection and release ownership. The proposed production Compose owner is the backend.
+
+## Structure update
+
+Moved application configuration into src/app/config, renamed the entry component to App.tsx and moved i18next setup to src/i18n/index.ts. Translation resources stay in src/locales. The business-profile and sales-assistant directories replace the business and telegram paths. ESLint discovers feature folders. Nginx now uses nginx/default.conf.
+
+Lint, formatting, TypeScript production build, eight Vitest tests, the Chrome smoke test and Compose configuration validation passed. The large-bundle warning persists. Production Docker execution remains unverified.
