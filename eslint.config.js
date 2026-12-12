@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -6,24 +7,11 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
-const featureModules = [
-  'landing',
-  'auth',
-  'business',
-  'dashboard',
-  'products',
-  'inventory',
-  'orders',
-  'pos',
-  'payments',
-  'expenses',
-  'reports',
-  'employees',
-  'subscriptions',
-  'telegram',
-  'settings',
-  'admin',
-]
+const featureModules = readdirSync(new URL('./src/features/', import.meta.url), {
+  withFileTypes: true,
+})
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
 
 const backendRestriction = {
   group: ['*backend*', '@prisma/client'],
@@ -53,7 +41,7 @@ const sharedLayerPatterns = [
     message: 'Shared layer must never import the app layer.',
   },
   {
-    group: ['@/locales', '@/locales/*', '../locales/*', '../../locales/*'],
+    group: ['@/locales', '@/locales/**', '@/i18n', '@/i18n/**', '**/locales/**', '**/i18n'],
     message: 'Shared layer must never import locale bundles directly.',
   },
   backendRestriction,
@@ -166,7 +154,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/locales/**/*.{ts,tsx}'],
+    files: ['src/{locales,i18n}/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',
