@@ -6,7 +6,7 @@ export function ForbiddenPage() {
   const { t } = useTranslation('common')
 
   useEffect(() => {
-    document.title = `${t('forbiddenTitle')} · All in One`
+    document.title = `${t('forbiddenTitle')} · Ordexa`
   }, [t])
 
   return (

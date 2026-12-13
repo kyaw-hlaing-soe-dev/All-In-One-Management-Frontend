@@ -21,7 +21,7 @@ export function RegisterPage() {
   const registerMutation = useRegister()
 
   useEffect(() => {
-    document.title = `${t('createAccount')} · All in One`
+    document.title = `${t('createAccount')} · Ordexa`
   }, [t])
 
   const {

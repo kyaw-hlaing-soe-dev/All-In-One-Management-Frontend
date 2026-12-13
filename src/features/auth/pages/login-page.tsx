@@ -6,7 +6,7 @@ export function LoginPage() {
   const { t } = useTranslation('auth')
 
   useEffect(() => {
-    document.title = `${t('signIn')} · All in One`
+    document.title = `${t('signIn')} · Ordexa`
   }, [t])
 
   return <LoginForm />

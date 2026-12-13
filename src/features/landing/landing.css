@@ -1,0 +1,358 @@
+.telegram-mascot-body {
+  transform-origin: 48px 78px;
+}
+
+.telegram-mascot-hand {
+  transform-origin: 62px 59px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .telegram-mascot-body {
+    animation: mascot-hop 1.3s ease-in-out 3;
+  }
+
+  .telegram-mascot-hand {
+    animation: mascot-wave 0.65s ease-in-out 6;
+  }
+}
+
+@keyframes mascot-hop {
+  25% {
+    transform: translate(-3px, -6px) rotate(-7deg);
+  }
+  60% {
+    transform: translate(3px, -3px) rotate(5deg);
+  }
+}
+
+@keyframes mascot-wave {
+  30% {
+    transform: rotate(-18deg);
+  }
+  70% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes landing-story-word {
+  from {
+    opacity: 0;
+    translate: 0 0.55em;
+  }
+  24%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -0.2em;
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 1% contain 80%) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+    .landing-story {
+      height: 360svh;
+      view-timeline-name: --landing-story;
+    }
+
+    .landing-story-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      place-items: center;
+    }
+
+    .landing-story-stage p {
+      grid-area: 1 / 1;
+    }
+
+    .landing-story-stage span {
+      display: inline-block;
+      max-width: 100%;
+      white-space: pre-wrap;
+      animation: landing-story-word 1s linear both;
+      animation-timeline: --landing-story;
+      animation-range: contain var(--word-start) contain var(--line-end);
+    }
+  }
+}
+
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../../assets/bebas-neue.woff2') format('woff2');
+  font-display: swap;
+}
+
+.demo-strip,
+.shop-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: white;
+  background: var(--brand);
+}
+
+.demo-strip span {
+  padding: 0.1em 0.8em;
+  border-radius: 2rem;
+  background: #ffffff30;
+  text-transform: uppercase;
+  font-size: 0.8em;
+}
+
+#shop-navigation a:last-child,
+.shop-action {
+  background: var(--ink);
+  border-radius: 3rem;
+  padding-inline: 1.4rem;
+}
+
+.shop-action {
+  min-height: 3.25rem;
+}
+#shop-navigation a:last-child:hover,
+.shop-action:hover,
+.demo-strip:hover {
+  background: var(--color-brand-hover);
+}
+.shop-action svg,
+.demo-strip svg {
+  transition: transform 0.2s;
+}
+:is(.shop-action, .demo-strip):hover svg {
+  transform: translateX(4px);
+}
+
+.shop-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  align-items: center;
+  max-width: 80rem;
+  margin: auto;
+  padding: 4rem 2rem 6rem;
+  min-height: min(48rem, 78svh);
+  gap: 2rem;
+}
+
+#top main {
+  overflow: clip;
+}
+
+.shop-hero::after,
+.demo-heading::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: #f4f4f5;
+  pointer-events: none;
+}
+
+.shop-hero::after {
+  inset: -12% -35vw 0 57%;
+  border-radius: 15% 0 0 40% / 45% 0 0 35%;
+  transform: skewX(-9deg);
+}
+
+.shop-intro > p {
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #64646e;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.shop-intro h1:lang(en),
+#top main h2:lang(en) {
+  font:
+    400 clamp(3.4rem, 6.6vw, 5.8rem)/0.98 'Bebas Neue',
+    sans-serif;
+  text-wrap: balance;
+}
+
+.shop-intro h1:lang(my) {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  text-wrap: balance;
+  line-height: 1.65;
+}
+
+.shop-intro h1 span {
+  display: block;
+}
+.shop-orbit {
+  position: relative;
+  aspect-ratio: 1;
+}
+.shop-orbit > svg:first-child {
+  width: 100%;
+}
+.shop-orbit > svg:nth-child(2) {
+  position: absolute;
+  inset: 34% auto auto 33%;
+  width: 36%;
+  filter: drop-shadow(0 7px 8px #19133224);
+}
+
+.shop-orbit div {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 16%;
+  aspect-ratio: 1;
+  border: 3px solid white;
+  border-radius: 18%;
+  color: white;
+  box-shadow: 0 12px 22px #15132b24;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+
+.shop-orbit div svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1.8;
+}
+.shop-orbit div:nth-of-type(1) {
+  left: 23%;
+  top: 23%;
+  background: #ff9e13;
+}
+.shop-orbit div:nth-of-type(2) {
+  left: 81%;
+  top: 30%;
+  background: #209ed6;
+  width: 20%;
+}
+.shop-orbit div:nth-of-type(3) {
+  left: 55%;
+  top: 7%;
+  background: #12b68d;
+  width: 12%;
+}
+.shop-orbit div:nth-of-type(4) {
+  left: 89%;
+  top: 60%;
+  background: #7145ea;
+  width: 12%;
+}
+.shop-orbit div:nth-of-type(5) {
+  left: 70%;
+  top: 77%;
+  background: #ffbe24;
+  color: #222;
+}
+.shop-orbit div:nth-of-type(6) {
+  left: 20%;
+  top: 72%;
+  background: #09a583;
+  width: 18%;
+}
+.shop-orbit div:nth-of-type(7) {
+  left: 11%;
+  top: 43%;
+  background: #fa4357;
+  width: 11%;
+}
+.shop-orbit div:nth-of-type(8) {
+  left: 42%;
+  top: 93%;
+  background: #5840df;
+  width: 11%;
+}
+
+.demo-heading {
+  position: relative;
+  max-width: 76rem;
+  margin: auto;
+  padding-top: 1rem;
+}
+.demo-heading::before {
+  width: 55rem;
+  height: 40rem;
+  border-radius: 50%;
+  left: -32rem;
+  top: -3rem;
+}
+.demo-heading p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+#top main h2:lang(en) {
+  font-size: clamp(3rem, 5vw, 4.6rem);
+}
+#top main h2:lang(my) {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  line-height: 1.65;
+}
+.demo-heading h2::before,
+#features h2::before,
+.shop-benefit::before {
+  content: '';
+  display: block;
+  width: 6rem;
+  height: 0.45rem;
+  background: #ff5055;
+  margin-bottom: 1.5rem;
+}
+#features h2::before {
+  margin-inline: auto;
+  background: #15b780;
+}
+.shop-benefit {
+  padding: 2rem 1rem;
+}
+.shop-benefit:nth-child(2)::before {
+  background: #15b780;
+}
+.shop-benefit:nth-child(3)::before {
+  background: var(--brand);
+}
+
+@media (max-width: 48rem) {
+  .shop-hero {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  .shop-hero::after {
+    inset: 55% -40% 4% 12%;
+    border-radius: 55% 0 0 50%;
+  }
+  .shop-orbit {
+    width: min(90%, 22rem);
+    margin: auto;
+  }
+  .shop-intro h1:lang(en) {
+    font-size: clamp(2.75rem, 12vw, 4.5rem);
+  }
+  .demo-strip {
+    font-size: 0.77rem;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.shop-hero) {
+    scroll-behavior: smooth;
+  }
+  .shop-orbit div {
+    animation: shop-arrive 0.55s ease-out backwards;
+  }
+  .shop-orbit div:nth-child(even) {
+    animation-delay: 0.14s;
+  }
+}
+
+@keyframes shop-arrive {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}

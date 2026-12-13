@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useParams } from 'react-router'
+import { Navigate, useLocation, useParams } from 'react-router'
 import { X } from 'lucide-react'
 import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
+import { APP_PATHS } from '@/app/router/paths'
 import { findDestination } from '@/app/router/navigation'
 import { WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
@@ -16,7 +17,7 @@ export function DashboardLayout() {
   const { businessId, module } = useParams()
   const { lang, toggleLanguage } = useLanguage()
   const { t } = useTranslation('common')
-  const { key } = useLocation()
+  const { key, search, hash } = useLocation()
 
   const collapsed = useUiStore((state) => state.sidebarCollapsed)
   const toggleSidebar = useUiStore((state) => state.toggleSidebar)
@@ -30,7 +31,7 @@ export function DashboardLayout() {
   useEffect(() => {
     drawerRef.current?.close?.()
     if (isValidWorkspace && page) {
-      document.title = `${page[lang]} · All in One`
+      document.title = `${page[lang]} · Ordexa`
     }
   }, [key, lang, page, isValidWorkspace])
 
@@ -45,6 +46,15 @@ export function DashboardLayout() {
     return () => breakpoint.removeEventListener('change', onResize)
   }, [])
 
+  if (businessId === appConfig.demoBusinessId && module === 'inventory') {
+    return (
+      <Navigate
+        replace
+        to={{ pathname: APP_PATHS.appModule(businessId, 'products'), search, hash }}
+      />
+    )
+  }
+
   if (!isValidWorkspace || !page || !businessId) {
     return <NotFoundPage />
   }
@@ -52,8 +62,8 @@ export function DashboardLayout() {
   return (
     <div
       className={cn(
-        'grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] bg-[var(--color-surface-subtle)] text-sm text-[var(--color-text-body)]',
-        collapsed ? 'md:grid-cols-[68px_minmax(0,1fr)]' : 'md:grid-cols-[224px_minmax(0,1fr)]',
+        'dashboard-layout grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] bg-[var(--color-surface-subtle)] text-sm text-[var(--color-text-body)]',
+        collapsed ? 'md:grid-cols-[68px_minmax(0,1fr)]' : 'md:grid-cols-[272px_minmax(0,1fr)]',
       )}
     >
       <AppHeader
@@ -70,7 +80,7 @@ export function DashboardLayout() {
         id="desktop-nav"
         className={cn(
           'group sticky top-[60px] hidden h-[calc(100dvh-60px)] self-start border-r border-[var(--color-border-card)] bg-[var(--color-surface-shell)] md:block',
-          collapsed && 'focus-within:z-10 focus-within:w-[224px]',
+          collapsed && 'focus-within:z-10 focus-within:w-[272px]',
         )}
       >
         <AppSidebar businessId={businessId} lang={lang} collapsed={collapsed} />
@@ -93,13 +103,13 @@ export function DashboardLayout() {
             }
           }
         }}
-        className="fixed inset-[0_auto_0_0] m-0 h-dvh max-h-none w-[min(280px,85vw)] border-0 bg-[var(--color-surface-shell)] p-0 text-inherit backdrop:bg-[#142b46]/42"
+        className="fixed inset-[0_auto_0_0] m-0 flex-col open:flex h-dvh max-h-none w-[min(300px,90vw)] border-0 bg-[var(--color-surface-shell)] p-0 text-inherit backdrop:bg-black/40"
       >
         <button
           type="button"
           aria-label={t('closeNav')}
           onClick={() => drawerRef.current?.close?.()}
-          className="mt-3 mr-3 ml-auto grid min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)]"
+          className="absolute top-2 right-2 grid min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)]"
         >
           <X className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
