@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { WORKSPACE_GROUPS } from '@/app/router/navigation'
 import { APP_PATHS } from '@/app/router/paths'
+import { OrdexaLogo } from '@/shared/components/ordexa-logo'
 import { cn } from '@/shared/lib/utils'
 import type { Language } from '@/shared/types/common.types'
 
@@ -23,7 +24,8 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
       className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden md:[&>div]:w-[240px] px-3"
       aria-label={t('workspaceNav')}
     >
-      <div className="px-2.5 py-4 max-md:pr-10">
+      <div className="flex items-center gap-2.5 py-4 max-md:pr-10">
+        <OrdexaLogo />
         <div className={labelClass}>
           <strong className="text-lg tracking-tight">Ordexa</strong>
           <p className="text-xs leading-5 text-muted-text">

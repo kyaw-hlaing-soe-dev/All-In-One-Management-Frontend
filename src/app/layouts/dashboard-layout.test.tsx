@@ -47,7 +47,12 @@ describe('DashboardLayout workspace navigation', () => {
     ).toBeInTheDocument()
 
     expect(screen.queryByText(/demo shop|^MMK$/i)).not.toBeInTheDocument()
-    expect(screen.getByRole('complementary').querySelector('img, [aria-expanded]')).toBeNull()
+    const sidebar = screen.getByRole('complementary')
+    expect(sidebar.querySelector('img')).toHaveAttribute(
+      'src',
+      expect.stringContaining('favicon.svg'),
+    )
+    expect(sidebar.querySelector('[aria-expanded]')).toBeNull()
   })
 
   it('opens the combined products page for inventory bookmarks', async () => {

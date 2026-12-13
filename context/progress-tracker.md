@@ -28,3 +28,5 @@ The architecture test now runs with the frontend suite. Nine tests, typecheck, l
 Moved workspace controls into the sidebar and mobile drawer. All 10 tests, TypeScript and layout lint passed. Chrome verified hover expansion without content movement and mobile language switching. Touch-only tablet behavior remains unverified.
 
 Removed the sidebar logo, shop and currency row, and desktop toggle. All 10 tests, TypeScript and layout lint passed. Chrome verified desktop hover, a mobile drawer language change and an expanded sidebar with tablet touch emulation. Physical tablet testing remains open.
+
+Restored the Ordexa sidebar logo while keeping the shop row and desktop toggle hidden. All 10 tests passed, including the updated logo assertion.
