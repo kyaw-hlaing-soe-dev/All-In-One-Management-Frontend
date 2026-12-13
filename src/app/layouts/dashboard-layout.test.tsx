@@ -21,6 +21,7 @@ describe('DashboardLayout workspace navigation', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'ခြုံငုံသုံးသပ်ချက်' })).toBeInTheDocument()
 
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument()
   })

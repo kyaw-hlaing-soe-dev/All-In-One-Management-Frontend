@@ -22,3 +22,7 @@ Lint, formatting, TypeScript production build, eight Vitest tests, the Chrome sm
 ## Boundary checks and preorder scope
 
 The architecture test now runs with the frontend suite. Nine tests, typecheck, lint and formatting passed. The [preorder process](BUSINESS_RULES.md#customer-preorders) assumes out-of-stock requests with manual owner conversion. Live submission requires verified identity, server persistence and the Orders contract. Future-dated in-stock requests remain a product decision.
+
+## Dashboard navigation
+
+Moved workspace controls into the sidebar and mobile drawer. All 10 tests, TypeScript and layout lint passed. Chrome verified hover expansion without content movement and mobile language switching. Touch-only tablet behavior remains unverified.

@@ -13,12 +13,17 @@ interface AppSidebarProps {
   onSelect?: () => void
 }
 
-export function AppSidebar({ businessId, lang, collapsed = false, onSelect }: AppSidebarProps) {
+export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebarProps) {
   const { t } = useTranslation('common')
 
-  const labelClass = collapsed ? 'sr-only group-focus-within:not-sr-only' : undefined
+  const labelClass = collapsed
+    ? 'opacity-0 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100'
+    : undefined
   return (
-    <nav className="h-full overflow-y-auto px-3" aria-label={t('workspaceNav')}>
+    <nav
+      className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden md:[&>div]:w-[240px] px-3"
+      aria-label={t('workspaceNav')}
+    >
       <div className="flex items-center gap-2.5 py-4 max-md:pr-10">
         <OrdexaLogo />
         <div className={labelClass}>
@@ -47,9 +52,9 @@ export function AppSidebar({ businessId, lang, collapsed = false, onSelect }: Ap
               title={names[lang]}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-10 items-center gap-3 rounded-ds-sm px-2.5 py-1.5 leading-[1.8] text-[var(--color-label)] transition-colors hover:bg-[var(--color-row-hover)]',
-                  collapsed && 'justify-center group-focus-within:justify-start',
-                  isActive && 'bg-brand font-semibold text-on-brand hover:bg-brand-hover',
+                  'flex min-h-10 items-center gap-3 rounded-ds-sm px-2.5 py-1.5 leading-[1.8] text-[var(--color-label)] transition-colors hover:bg-[var(--pale)] hover:text-brand focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+                  isActive &&
+                    'bg-brand font-semibold text-on-brand hover:bg-brand-hover hover:text-on-brand',
                 )
               }
             >

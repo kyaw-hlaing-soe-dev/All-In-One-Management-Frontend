@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation, useParams } from 'react-router'
-import { X } from 'lucide-react'
+import { Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
 import { APP_PATHS } from '@/app/router/paths'
@@ -10,7 +10,7 @@ import { WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { cn } from '@/shared/lib/utils'
 import { useUiStore } from '@/shared/stores/ui.store'
-import { AppHeader } from './components/app-header'
+import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
 
 export function DashboardLayout() {
@@ -22,6 +22,7 @@ export function DashboardLayout() {
   const collapsed = useUiStore((state) => state.sidebarCollapsed)
   const toggleSidebar = useUiStore((state) => state.toggleSidebar)
 
+  const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose
   const drawerRef = useRef<HTMLDialogElement>(null)
   const openerRef = useRef<HTMLButtonElement>(null)
 
@@ -62,28 +63,30 @@ export function DashboardLayout() {
   return (
     <div
       className={cn(
-        'dashboard-layout grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] bg-[var(--color-surface-subtle)] text-sm text-[var(--color-text-body)]',
+        'dashboard-layout grid min-h-dvh grid-cols-[minmax(0,1fr)] bg-[var(--color-surface-subtle)] text-sm text-[var(--color-text-body)]',
         collapsed ? 'md:grid-cols-[68px_minmax(0,1fr)]' : 'md:grid-cols-[272px_minmax(0,1fr)]',
       )}
     >
-      <AppHeader
-        businessId={businessId}
-        lang={lang}
-        collapsed={collapsed}
-        onToggleCollapse={toggleSidebar}
-        onOpenMobileDrawer={() => drawerRef.current?.showModal?.()}
-        onToggleLanguage={toggleLanguage}
-        mobileTriggerRef={openerRef}
-      />
-
       <aside
         id="desktop-nav"
         className={cn(
-          'group sticky top-[60px] hidden h-[calc(100dvh-60px)] self-start border-r border-[var(--color-border-card)] bg-[var(--color-surface-shell)] md:block',
-          collapsed && 'focus-within:z-10 focus-within:w-[272px]',
+          'group sticky top-0 z-10 hidden h-dvh overflow-hidden motion-safe:transition-[width] duration-200 self-start border-r border-[var(--color-border-card)] bg-[var(--color-surface-shell)] md:flex md:flex-col',
+          collapsed ? 'w-[68px] hover:w-[272px] has-[:focus-visible]:w-[272px]' : 'w-[272px]',
         )}
       >
-        <AppSidebar businessId={businessId} lang={lang} collapsed={collapsed} />
+        <button
+          type="button"
+          aria-label={t('workspaceNav')}
+          aria-expanded={!collapsed}
+          aria-controls="desktop-nav"
+          onClick={toggleSidebar}
+          className="mx-4 my-2 hidden min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)] md:inline-grid"
+        >
+          <CollapseIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+        </button>
+
+        <AppSidebar collapsed={collapsed} businessId={businessId} lang={lang} />
+        <SidebarControls businessId={businessId} lang={lang} onToggleLanguage={toggleLanguage} />
       </aside>
 
       <dialog
@@ -118,9 +121,21 @@ export function DashboardLayout() {
           lang={lang}
           onSelect={() => drawerRef.current?.close?.()}
         />
+        <SidebarControls businessId={businessId} lang={lang} onToggleLanguage={toggleLanguage} />
       </dialog>
 
       <main className="p-4 md:p-6">
+        <button
+          ref={openerRef}
+          type="button"
+          aria-label={t('workspaceNav')}
+          aria-haspopup="dialog"
+          onClick={() => drawerRef.current?.showModal?.()}
+          className="mb-3 inline-grid min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)] md:hidden"
+        >
+          <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
+        </button>
+
         <WorkspaceModulePage title={page[lang]} />
       </main>
     </div>
