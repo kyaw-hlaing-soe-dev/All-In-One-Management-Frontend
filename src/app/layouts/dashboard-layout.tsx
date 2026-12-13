@@ -6,6 +6,7 @@ import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
 import { findDestination } from '@/app/router/navigation'
 import { WorkspaceModulePage } from '@/features/dashboard'
+import { OrdersPage } from '@/features/orders'
 import { appConfig } from '@/app/config/app.config'
 import { cn } from '@/shared/lib/utils'
 import { useUiStore } from '@/shared/stores/ui.store'
@@ -111,7 +112,11 @@ export function DashboardLayout() {
       </dialog>
 
       <main className="p-4 md:p-6">
-        <WorkspaceModulePage title={page[lang]} />
+        {module === 'orders' ? (
+          <OrdersPage businessId={businessId} />
+        ) : (
+          <WorkspaceModulePage title={page[lang]} />
+        )}
       </main>
     </div>
   )
