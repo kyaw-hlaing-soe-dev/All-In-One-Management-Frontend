@@ -18,27 +18,14 @@ export interface VideoProps {
   video: ResearchVideo
   reportId: string
 }
-export function VideoInfo({ video: v }: { video: ResearchVideo }) {
+function VideoMetrics({ video: v }: { video: ResearchVideo }) {
   const { t, lang } = useCopy()
   return (
-    <>
-      <div className="flex gap-4">
-        <VideoPoster video={v} width="w-24" />
-        <div className="min-w-0 space-y-1">
-          <strong>{v.title[lang]}</strong>
-          <p>
-            {v.creator} · {v.format[lang]}
-          </p>
-          <p className="text-[13px] text-muted-text">
-            {t('published')} {v.publishedAt ? formatYangonDate(v.publishedAt, lang) : '—'}
-          </p>
-          <p className="text-[13px] text-muted-text">
-            {t('collected')}{' '}
-            {v.metrics.collectedAt ? formatYangonDate(v.metrics.collectedAt, lang) : '—'}
-          </p>
-          <strong className="text-[13px]">{t('source_' + v.source)}</strong>
-        </div>
-      </div>
+    <details>
+      <summary className="py-2">
+        {t('views')} {v.metrics.views?.toLocaleString(lang) ?? '—'} · {t('engagement')}{' '}
+        {percent(videoRate(v))}
+      </summary>
       <dl className="flex flex-wrap justify-between gap-2 border-y py-3 text-[13px] tabular-nums">
         {(['views', 'likes', 'comments', 'shares', 'engagement'] as const).map((k) => (
           <div key={k}>
@@ -53,17 +40,16 @@ export function VideoInfo({ video: v }: { video: ResearchVideo }) {
           </div>
         ))}
       </dl>
-      {v.url && (
-        <a
-          className="block break-all underline"
-          href={v.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {v.url}
-        </a>
-      )}
-    </>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-text">
+        <span>
+          {t('published')} {v.publishedAt ? formatYangonDate(v.publishedAt, lang) : '—'}
+        </span>
+        <span>
+          {t('collected')}{' '}
+          {v.metrics.collectedAt ? formatYangonDate(v.metrics.collectedAt, lang) : '—'}
+        </span>
+      </div>
+    </details>
   )
 }
 
@@ -129,41 +115,83 @@ export function VideoDetail({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="analyst top-0 left-auto right-0 w-full max-w-xl h-dvh translate-x-0 translate-y-0 rounded-none overflow-y-auto text-sm [overflow-wrap:anywhere] content-start">
-        <DialogTitle className="pr-8">{v.title[lang]}</DialogTitle>
-        <DialogDescription>{t('source_' + v.source)}</DialogDescription>
-        <VideoInfo video={v} />
-        {v.source !== 'user' && (
-          <dl className="space-y-3">
-            <dt className="text-base font-semibold">{t('structure')}</dt>
-            {(['hook', 'presentation', 'technique', 'cta'] as const).map(
-              (key) =>
-                v[key] && (
-                  <div key={key}>
-                    <dt className="font-medium">{t(key)}</dt>
-                    <dd>{v[key][lang]}</dd>
-                  </div>
-                ),
-            )}
-            <dt className="font-medium">{t('caption')}</dt>
-            <dd>
-              {v.title[lang]} {v.tags}
-            </dd>
-            <dt className="font-medium">{t('comments')}</dt>
-            <dd>{v.observations.join(' · ') || t('unknown')}</dd>
-          </dl>
-        )}
-        <div className="space-y-2 rounded-ds-base bg-surface-shell p-4">
-          {v.interpretation && (
+      <DialogContent className="analyst top-0 left-auto right-0 h-dvh w-full max-w-xl translate-x-0 translate-y-0 grid-rows-[auto_minmax(0,1fr)] gap-0 rounded-none p-0 text-sm [overflow-wrap:anywhere]">
+        <header className="border-b p-5 pr-14">
+          <DialogTitle className="leading-snug">{v.title[lang]}</DialogTitle>
+          <DialogDescription className="mt-1">
+            {t('source_' + v.source)}
+            {v.source !== 'user' && <> · {v.creator}</>}
+          </DialogDescription>
+        </header>
+        <div className="space-y-5 overflow-y-auto overscroll-contain p-5">
+          <div className="flex items-start gap-4">
+            <VideoPoster video={v} width="w-20 sm:w-24" />
+            <div className="min-w-0 space-y-2">
+              {v.source !== 'user' && <h3 className="text-base font-semibold">{v.format[lang]}</h3>}
+              {v.adaptation && <p>{v.adaptation[lang]}</p>}
+              {v.url && (
+                <a
+                  className="block break-all underline"
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {v.url}
+                </a>
+              )}
+              {v.source === 'user' && <p>{v.relevance[lang]}</p>}
+            </div>
+          </div>
+          <VideoActions reportId={reportId} video={v} />
+          {v.source !== 'user' && (
             <>
-              <strong>{t(v.source === 'demo' ? 'simulated' : 'interpret')}</strong>
-              <p>{v.interpretation[lang]}</p>
+              <section className="space-y-2 rounded-ds-md bg-surface-shell p-4">
+                <h3 className="font-semibold">
+                  {t(v.source === 'demo' ? 'simulated' : 'interpret')}
+                </h3>
+                {v.interpretation && <p>{v.interpretation[lang]}</p>}
+                <p>{v.relevance[lang]}</p>
+              </section>
+              {v.observations.length > 0 && (
+                <section>
+                  <h3 className="font-semibold">{t('comments')}</h3>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {v.observations.map((comment, index) => (
+                      <blockquote className="rounded-ds-md border px-3 py-2 leading-7" key={index}>
+                        “{comment}”
+                      </blockquote>
+                    ))}
+                  </div>
+                </section>
+              )}
             </>
           )}
-          <p>{v.relevance[lang]}</p>
-          {v.adaptation && <p>{v.adaptation[lang]}</p>}
+          <div className="divide-y border-y">
+            <VideoMetrics video={v} />
+            {v.source !== 'user' && (
+              <details>
+                <summary className="py-3">{t('structure')}</summary>
+                <dl className="space-y-3 pb-3">
+                  {(['hook', 'presentation', 'technique', 'cta'] as const).map(
+                    (key) =>
+                      v[key] && (
+                        <div key={key}>
+                          <dt className="font-semibold">{t(key)}</dt>
+                          <dd>{v[key][lang]}</dd>
+                        </div>
+                      ),
+                  )}
+                  <div>
+                    <dt className="font-semibold">{t('caption')}</dt>
+                    <dd>
+                      {v.title[lang]} {v.tags}
+                    </dd>
+                  </div>
+                </dl>
+              </details>
+            )}
+          </div>
         </div>
-        <VideoActions reportId={reportId} video={v} />
       </DialogContent>
     </Dialog>
   )
