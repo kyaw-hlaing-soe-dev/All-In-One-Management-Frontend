@@ -12,6 +12,10 @@ import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
 
+const PerformancePage = lazy(async () => ({
+  default: (await import('@/features/performance-analytics')).PerformancePage,
+}))
+
 const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
 }))
@@ -59,7 +63,10 @@ export function DashboardLayout() {
     return <NotFoundPage />
   }
 
-  const hasPageHeader = module === 'dashboard' || module === 'ai-marketing-analyst'
+  const hasPageHeader =
+    module === 'performance-analytics' ||
+    module === 'dashboard' ||
+    module === 'ai-marketing-analyst'
   const menuButton = (
     <button
       ref={openerRef}
@@ -119,6 +126,16 @@ export function DashboardLayout() {
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
         {module === 'dashboard' ? (
           <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
+        ) : module === 'performance-analytics' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <PerformancePage
+              key={businessId}
+              businessId={businessId}
+              title={page[lang]}
+              menuButton={menuButton}
+              lang={lang}
+            />
+          </Suspense>
         ) : module === 'ai-marketing-analyst' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <MarketingAnalystPage

@@ -130,3 +130,9 @@ Dashboard and AI Marketing Analyst now use the shared PageHeader for the title, 
 ## Shared workspace cards
 
 Dashboard and AI Marketing Analyst use WorkspaceCard for consistent borders, corner radius, responsive padding and optional footer dividers. The Analyst retains its expandable help and video evidence. Lint, TypeScript, formatting, the production build, 25 unit tests and 16 Dashboard and Analyst browser tests passed. The existing build size warning remains.
+
+## Performance Analytics
+
+The Marketing route now renders a bilingual overview for shop-owned TikTok videos using PageHeader, WorkspaceCard, Select, Dialog and shared feedback components. URL parameters retain period, metric and sort. The chart loads only for daily measurements. The page accepts business-scoped data and shows a disconnected state until an authorized account and performance API are available. The current contract lacks these endpoints. Only browser tests supply sample performance records.
+
+Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome tests across Performance Analytics, Dashboard, Analyst and the landing flow passed. Verified English and Myanmar at 320, 375, 768, 1024, 1280 and 1440 px, missing values, chart selection, sorting, expansion, drawer focus, loading, empty and retry states. The main bundle size warning persists. The local auth proxy was unavailable during the cross-business check.

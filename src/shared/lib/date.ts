@@ -24,3 +24,23 @@ export function formatYangonDateTime(value: Date | string, lang: Language = 'en'
     minute: '2-digit',
   })
 }
+
+/** Keep Myanmar numerals on browsers without Myanmar month and weekday names. */
+export function formatWorkspaceDate(
+  value: Date | string,
+  lang: Language,
+  style: 'full' | 'short' | 'axis' = 'short',
+) {
+  const date = typeof value === 'string' ? new Date(value) : value
+  if (lang === 'my' && !Intl.DateTimeFormat.supportedLocalesOf('my-MM').length) {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: DEFAULT_TIMEZONE,
+      numberingSystem: 'mymr',
+      day: 'numeric',
+      month: 'numeric',
+      year: style === 'axis' ? undefined : 'numeric',
+    }).format(date)
+  }
+  if (style === 'full') return formatYangonDate(date, lang, { weekday: 'long', month: 'long' })
+  return formatYangonDate(date, lang, style === 'axis' ? { year: undefined } : undefined)
+}
