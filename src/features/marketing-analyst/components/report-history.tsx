@@ -69,7 +69,7 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
         </p>
       </div>
       <div className="flex flex-wrap gap-1">
-        <Button asChild variant="secondary">
+        <Button asChild variant="ghost">
           <Link to={'?report=' + encodeURIComponent(report.id)}>{t('open')}</Link>
         </Button>
         {!compact && !mode && (
@@ -130,7 +130,7 @@ export function ReportHistory({ compact = false }: { compact?: boolean }) {
   } = useReports()
   const { t } = useCopy()
   return (
-    <section>
+    <section className="mx-auto max-w-3xl">
       <h2 className="type-subsection">{t(compact ? 'recent' : 'history')}</h2>
       {!reports.length && (
         <EmptyState className="mt-4" title={t('noReports')} description={t('emptyHistory')} />
@@ -147,7 +147,7 @@ export function SavedVideos({ compact = false }: { compact?: boolean }) {
   } = useReports()
   const { t } = useCopy()
   return (
-    <section className="space-y-4">
+    <section className="mx-auto max-w-5xl space-y-4">
       <h2 className="type-subsection">{t(compact ? 'inspiration' : 'bookmarks')}</h2>
       {!saved.length && <EmptyState title={t('noVideos')} />}
       <div className={compact ? 'analyst-evidence' : 'analyst-videos'}>

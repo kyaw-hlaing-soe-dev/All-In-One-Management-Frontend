@@ -53,15 +53,35 @@ function VideoMetrics({ video: v }: { video: ResearchVideo }) {
   )
 }
 
-export function VideoActions({
+export function VideoBookmark({
   video,
   reportId,
   compact = false,
 }: VideoProps & { compact?: boolean }) {
-  const { t } = useCopy()
+  const { t, lang } = useCopy()
   const { library, change } = useReports()
-  const [feedback, setFeedback] = useState('')
   const saved = library.saved.some((s) => s.reportId === reportId && s.video.id === video.id)
+  const label = t(saved ? 'unsave' : 'saveVideo')
+  return (
+    <Button
+      variant={compact ? 'ghost' : 'secondary'}
+      size={compact ? 'icon' : 'default'}
+      title={label}
+      aria-label={compact ? label + ' · ' + video.title[lang] : label}
+      disabled={change.isPending}
+      aria-pressed={saved}
+      onClick={() => change.mutate({ type: 'bookmark', id: reportId, video, saved: !saved })}
+    >
+      <Bookmark size={17} fill={saved ? 'currentColor' : 'none'} />
+      {!compact && label}
+    </Button>
+  )
+}
+
+function VideoActions({ video, reportId }: VideoProps) {
+  const { t } = useCopy()
+  const { change } = useReports()
+  const [feedback, setFeedback] = useState('')
   async function copy() {
     if (!video.url) return
     try {
@@ -73,38 +93,19 @@ export function VideoActions({
   }
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {video.url ? (
-        <Button asChild variant={compact ? 'outline' : 'default'} title={t('watch')}>
+      {video.url && (
+        <Button asChild>
           <a href={video.url} target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={15} />
-            <span>{t('watch')}</span>
+            <ExternalLink size={16} />
+            {t('watch')}
           </a>
         </Button>
-      ) : (
-        !compact && (
-          <div className="space-y-1">
-            <Button variant="outline" title={t('watch')} disabled>
-              <ExternalLink size={15} />
-              <span>{t('watch')}</span>
-            </Button>
-            <p className="text-caption text-muted-text">{t('noOriginal')}</p>
-          </div>
-        )
       )}
-      <Button
-        variant="secondary"
-        title={t(saved ? 'unsave' : 'saveVideo')}
-        disabled={change.isPending}
-        aria-pressed={saved}
-        onClick={() => change.mutate({ type: 'bookmark', id: reportId, video, saved: !saved })}
-      >
-        <Bookmark size={15} fill={saved ? 'currentColor' : 'none'} />
-        <span>{t(saved ? 'unsave' : 'saveVideo')}</span>
-      </Button>
+      <VideoBookmark video={video} reportId={reportId} />
       {video.url && (
-        <Button title={t('copy')} variant="ghost" disabled={!video.url} onClick={copy}>
-          <Copy size={15} />
-          <span>{t('copy')}</span>
+        <Button variant="ghost" onClick={copy}>
+          <Copy size={16} />
+          {t('copy')}
         </Button>
       )}
       {feedback && <span role="status">{t(feedback)}</span>}
@@ -132,47 +133,49 @@ export function VideoDetail({
         </header>
         <div className="space-y-6 overflow-y-auto overscroll-contain p-panel">
           <div className="flex items-start gap-4">
-            <VideoPoster video={v} width="w-20 sm:w-24" />
-            <div className="min-w-0 space-y-2">
-              {v.source !== 'user' && <h3 className="type-card">{v.format[lang]}</h3>}
-              {v.presentation && <p className="type-secondary">{v.presentation[lang]}</p>}
-              {v.adaptation && (
-                <div className="space-y-1">
-                  <h3 className="font-semibold">{t('idea')}</h3>
-                  <p>{v.adaptation[lang]}</p>
-                </div>
-              )}
-              {v.url && (
-                <a
-                  className="block break-all underline"
-                  href={v.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {v.url}
-                </a>
-              )}
+            <VideoPoster video={v} width="w-24 sm:w-32" />
+            <div className="min-w-0 space-y-2 self-center">
+              <h3 className="type-card">{v.format[lang]}</h3>
+              {v.presentation && <p>{v.presentation[lang]}</p>}
+              {!v.url && <p className="text-caption text-muted-text">{t('noOriginal')}</p>}
               {v.source === 'user' && <p>{v.relevance[lang]}</p>}
             </div>
           </div>
           <VideoActions reportId={reportId} video={v} />
+          {v.url && (
+            <a
+              className="block break-all text-caption text-muted-text underline"
+              href={v.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {v.url}
+            </a>
+          )}
           {v.source !== 'user' && (
             <>
-              <section className="space-y-2 rounded-ds-md bg-surface-shell p-4">
-                <h3 className="font-semibold">
-                  {t(v.source === 'demo' ? 'simulated' : 'interpret')}
-                </h3>
+              <section className="space-y-2 border-t pt-5">
+                <h3 className="type-card">{t('whyVideo')}</h3>
                 {v.interpretation && <p>{v.interpretation[lang]}</p>}
                 <p>{v.relevance[lang]}</p>
               </section>
+              {v.adaptation && (
+                <section className="space-y-2">
+                  <h3 className="type-card">{t('idea')}</h3>
+                  <p>{v.adaptation[lang]}</p>
+                </section>
+              )}
               {v.observations.length > 0 && (
                 <section>
                   <h3 className="font-semibold">
                     {t(v.source === 'demo' ? 'demoComments' : 'comments')}
                   </h3>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-2 grid gap-2">
                     {v.observations.map((comment, index) => (
-                      <blockquote className="border-l-2 pl-3" key={index}>
+                      <blockquote
+                        className="border-l-2 pl-3 leading-[var(--body-leading)]"
+                        key={index}
+                      >
                         “{comment}”
                       </blockquote>
                     ))}
@@ -182,7 +185,7 @@ export function VideoDetail({
             </>
           )}
           <div className="divide-y border-y">
-            <VideoMetrics video={v} />
+            {v.source !== 'user' && <VideoMetrics video={v} />}
             {v.source !== 'user' && (
               <details>
                 <summary className="py-3">{t('structure')}</summary>
