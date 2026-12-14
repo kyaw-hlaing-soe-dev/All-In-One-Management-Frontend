@@ -72,9 +72,7 @@ export function filterOrdersByDate(
   startDate: string,
   endDate: string,
 ): Order[] {
-  return orders.filter((order) =>
-    isOrderInDateFilter(order.createdAt, preset, startDate, endDate),
-  )
+  return orders.filter((order) => isOrderInDateFilter(order.createdAt, preset, startDate, endDate))
 }
 
 export function filterOrders(orders: Order[], filters: OrderFilters): Order[] {

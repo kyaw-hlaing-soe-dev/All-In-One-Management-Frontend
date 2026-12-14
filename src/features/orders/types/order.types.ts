@@ -5,12 +5,7 @@ export type PaymentStatus = 'COD' | 'Prepaid' | 'Refunded'
 export type OrderSource = 'Telegram Bot' | 'Manual'
 
 export type PaymentMethod =
-  | 'KPay'
-  | 'WavePay'
-  | 'CB Pay'
-  | 'AYA Pay'
-  | 'Cash on Delivery'
-  | 'Bank Transfer'
+  'KPay' | 'WavePay' | 'CB Pay' | 'AYA Pay' | 'Cash on Delivery' | 'Bank Transfer'
 
 export type PaymentVerificationStatus = 'Pending' | 'Verified' | 'Not Required'
 
