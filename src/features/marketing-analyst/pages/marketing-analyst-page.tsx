@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { Notification } from '../components/notification'
 import { Card } from '@/shared/components/ui/card'
@@ -103,35 +104,39 @@ function AnalystView(props: Props) {
   }
 }
 
-export function MarketingAnalystPage(props: Props) {
+export function MarketingAnalystPage({ menuButton, ...props }: Props & { menuButton?: ReactNode }) {
   const { query, change } = useLibrary(props.businessId)
   const { t } = useCopy()
   return (
-    <div className="analyst mx-auto max-w-[1320px] space-y-6 pb-12 [overflow-wrap:anywhere]">
-      <AnalystHeader />
-      {query.isPending ? (
-        <LoadingState label={t('loading')} />
-      ) : query.isError ? (
-        <ErrorState
-          title={t('storage')}
-          description={t('check')}
-          retryLabel={t('retry')}
-          onRetry={() => void query.refetch()}
-        />
-      ) : (
-        <LibraryContext.Provider value={{ library: query.data, change }}>
-          {change.isError && (
+    <>
+      <AnalystHeader menuButton={menuButton} />
+      <div className="p-panel md:p-6">
+        <div className="analyst mx-auto max-w-[1320px] space-y-6 pb-12 [overflow-wrap:anywhere]">
+          {query.isPending ? (
+            <LoadingState label={t('loading')} />
+          ) : query.isError ? (
             <ErrorState
-              title={t('write')}
+              title={t('storage')}
               description={t('check')}
               retryLabel={t('retry')}
-              onRetry={() => change.variables && change.mutate(change.variables)}
+              onRetry={() => void query.refetch()}
             />
+          ) : (
+            <LibraryContext.Provider value={{ library: query.data, change }}>
+              {change.isError && (
+                <ErrorState
+                  title={t('write')}
+                  description={t('check')}
+                  retryLabel={t('retry')}
+                  onRetry={() => change.variables && change.mutate(change.variables)}
+                />
+              )}
+              <AnalystView {...props} />
+              <Notification />
+            </LibraryContext.Provider>
           )}
-          <AnalystView {...props} />
-          <Notification />
-        </LibraryContext.Provider>
-      )}
-    </div>
+        </div>
+      </div>
+    </>
   )
 }

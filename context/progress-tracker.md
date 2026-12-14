@@ -104,3 +104,25 @@ All 13 Playwright scenarios passed in installed Chrome using a temporary channel
 Removed suggested products and example placeholders. Owners can type directly or open their own catalog when multiple products are available. The existing single-product shop default remains. Category and product name now have equal dimensions side by side and stack at full width on phones. Four visible choices replace the objective dropdown. All topics remains the default. Management now matches the four other sidebar headings at weight 200.
 
 Installed Chrome passed all 15 scenarios. English and Myanmar checks measured equal field widths and heights at 320, 375, 768 and 1280 px, checked keyboard selection, preserved input after category changes and verified the selected objective in the resulting report. Lint, formatting, TypeScript, 22 Vitest tests, schema generation with no diff and production build passed. The existing Vite main chunk size warning remains.
+
+## Dashboard audit · 14 December 2026
+
+The dashboard shares a heading and empty dashed box with unfinished modules. The demo needs a daily summary, outstanding work and recent activity. Preserve the workspace navigation, language switch and tenant guard. Use explicitly labeled sample data and keep operational rows read-only until the order and inventory destinations support actions. Defer sales charts pending confirmed recognition rules.
+
+## Dashboard demo · 14 December 2026
+
+On `feat/dashboard`, the workspace layout now renders `src/features/dashboard` at `/app/demo/dashboard`. English and Myanmar resources are registered through i18n. A labeled fixture supplies whole-MMK summaries for today, the last seven days and this month. The URL selects the summary period. Pending tasks, stock and the latest five orders always show the current snapshot. Shared navigation and Analyst behavior are unchanged.
+
+Lint, formatting, typecheck, 24 Vitest tests and the production build passed using the project scripts through npm because pnpm was unavailable. The main chunk still exceeds 500 kB. Playwright ran against local Vite and installed Chrome. All 19 browser tests passed, followed by all five dashboard tests after adding mobile menu focus coverage. Checked both languages at 375, 768, 1280 and 1440 px, keyboard selection, URL history, failed module recovery and demo isolation. The browser lacked full Myanmar date support, so the dashboard falls back to a numeric Yangon date with Myanmar digits.
+
+The local auth proxy could not connect to /api/v1/auth/me during the browser run. Live auth, sales totals and operational workflows remain unverified. Confirm the server contract and sales recognition rules before replacing fixtures.
+
+## Dashboard top bar and cards · 14 December 2026
+
+Removed the dashboard sample badge and runtime fixture. The existing workspace URL and business guard remain. The top bar groups navigation, date and period controls. White cards separate summaries, tasks, stock and orders. Missing values display a dash with a localized accessible label. Only tests supply example records. The API contract still lacks a dashboard endpoint.
+
+Checked the production bundle for sample records. Lint, formatting, TypeScript, build, 25 unit tests and five Chrome dashboard and smoke tests passed. The existing bundle size warning and unavailable local auth API remain.
+
+## Shared workspace header · 14 December 2026
+
+Dashboard and AI Marketing Analyst now use the shared PageHeader for the title, menu and controls. Removed the Analyst mobile positioning overrides. Both retain their own actions and the Analyst retains its simulated source disclosure. Chrome compared the bar, heading and menu geometry at 320, 375, 768 and 1280 px in English and Myanmar. All 21 Playwright tests and 25 unit tests passed, along with lint, formatting, TypeScript and build. The existing chunk size warning and unavailable local auth service remain.
