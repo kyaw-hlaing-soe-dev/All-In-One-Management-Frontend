@@ -1,3 +1,5 @@
+import enBusiness from '../locales/en/business.json'
+import myBusiness from '../locales/my/business.json'
 import myPerformance from '../locales/my/performance.json'
 import enPerformance from '../locales/en/performance.json'
 import myDashboard from '../locales/my/dashboard.json'
@@ -51,6 +53,7 @@ if (!i18n.isInitialized) {
       en: {
         common: enCommon,
         analyst: enAnalyst,
+        business: enBusiness,
         dashboard: enDashboard,
         performance: enPerformance,
         auth: enAuth,
@@ -61,6 +64,7 @@ if (!i18n.isInitialized) {
       my: {
         common: myCommon,
         analyst: myAnalyst,
+        business: myBusiness,
         dashboard: myDashboard,
         performance: myPerformance,
         auth: myAuth,
