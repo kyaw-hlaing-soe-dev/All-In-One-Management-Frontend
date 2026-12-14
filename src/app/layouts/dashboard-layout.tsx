@@ -68,6 +68,7 @@ export function DashboardLayout() {
   }
 
   const hasPageHeader =
+    module === 'orders' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
     module === 'ai-marketing-analyst'
@@ -150,7 +151,7 @@ export function DashboardLayout() {
           </Suspense>
         ) : module === 'orders' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <OrdersPage key={businessId} businessId={businessId} />
+            <OrdersPage menuButton={menuButton} key={businessId} businessId={businessId} />
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />
