@@ -122,3 +122,7 @@ The local auth proxy could not connect to /api/v1/auth/me during the browser run
 Removed the dashboard sample badge and runtime fixture. The existing workspace URL and business guard remain. The top bar groups navigation, date and period controls. White cards separate summaries, tasks, stock and orders. Missing values display a dash with a localized accessible label. Only tests supply example records. The API contract still lacks a dashboard endpoint.
 
 Checked the production bundle for sample records. Lint, formatting, TypeScript, build, 25 unit tests and five Chrome dashboard and smoke tests passed. The existing bundle size warning and unavailable local auth API remain.
+
+## Shared workspace header · 14 December 2026
+
+Dashboard and AI Marketing Analyst now use the shared PageHeader for the title, menu and controls. Removed the Analyst mobile positioning overrides. Both retain their own actions and the Analyst retains its simulated source disclosure. Chrome compared the bar, heading and menu geometry at 320, 375, 768 and 1280 px in English and Myanmar. All 21 Playwright tests and 25 unit tests passed, along with lint, formatting, TypeScript and build. The existing chunk size warning and unavailable local auth service remain.

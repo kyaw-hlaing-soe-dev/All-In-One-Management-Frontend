@@ -77,3 +77,40 @@ test('mobile menu returns focus and preserves the period', async ({ page }) => {
   await page.getByRole('option', { name: 'Today' }).click()
   await expect(page).toHaveURL(/dashboard\?source=demo$/)
 })
+
+for (const lang of ['en', 'my']) {
+  test('matching workspace headers in ' + lang, async ({ page }, info) => {
+    await page.addInitScript((language) => localStorage.setItem('landing-language', language), lang)
+    const widths = [320, 375, 768, 1280]
+    async function measure(module: string) {
+      await page.goto('/app/demo/' + module)
+      const title = page.locator('main h1')
+      await expect(title).toBeVisible()
+      await page.locator('body').evaluate((body) => body.ownerDocument.fonts.ready)
+      const layouts = []
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 820 })
+        const bar = page
+          .locator('main [role="group"]')
+          .filter({ has: page.locator('h1') })
+          .first()
+        await expect(bar).toBeVisible()
+        const menu = bar.locator('button[aria-haspopup="dialog"]')
+        if (width < 768) await expect(menu).toBeVisible()
+        else await expect(menu).toBeHidden()
+        await bar.screenshot({ path: info.outputPath(module + '-' + width + '.png') })
+        const heading = await title.boundingBox()
+        layouts.push({
+          bar: await bar.boundingBox(),
+          left: heading?.x,
+          top: heading?.y,
+          height: heading?.height,
+          menu: await menu.boundingBox(),
+        })
+      }
+      return layouts
+    }
+    const dashboard = await measure('dashboard')
+    expect(await measure('ai-marketing-analyst')).toEqual(dashboard)
+  })
+}
