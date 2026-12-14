@@ -98,3 +98,9 @@ The overview keeps three actions visible, each with a reason, filming example, r
 Compared Chrome screenshots at 375 and 1280 px across 15 states before and after the redesign. Refined the title and filters at 320 px and moved New Analysis beside the library heading. A separate Chrome run checked the complete journey at 320, 375, 390, 430, 768, 1024, 1280 and 1440 px without horizontal overflow. English and Myanmar Playwright checks verify rendered weights and generate a report through the form. Browser coverage includes saving directly from a recommendation, preserving the draft on drawer close and copying a supplied URL with a stub clipboard.
 
 All 13 Playwright scenarios passed in installed Chrome using a temporary channel configuration. Lint, formatting, TypeScript, 22 Vitest tests, schema regeneration with no diff and production build passed. Vite still warns about the main chunk (651.16 kB minified). Live retrieval, physical phones and real system clipboard permissions were not tested.
+
+## Product entry and focus selection — 14 December 2026
+
+Removed suggested products and example placeholders. Owners can type directly or open their own catalog when multiple products are available. The existing single-product shop default remains. Category and product name now have equal dimensions side by side and stack at full width on phones. Four visible choices replace the objective dropdown. All topics remains the default. Management now matches the four other sidebar headings at weight 200.
+
+Installed Chrome passed all 15 scenarios. English and Myanmar checks measured equal field widths and heights at 320, 375, 768 and 1280 px, checked keyboard selection, preserved input after category changes and verified the selected objective in the resulting report. Lint, formatting, TypeScript, 22 Vitest tests, schema generation with no diff and production build passed. The existing Vite main chunk size warning remains.

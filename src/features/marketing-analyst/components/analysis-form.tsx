@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { categories, objectives, requestSchema } from '../schemas/analysis.schema'
 import { useCopy } from '../hooks/use-analyst'
@@ -83,25 +83,32 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
                   </Button>
                 </div>
               ) : (
-                <div>
+                <div className="min-w-0">
                   <label className="block font-semibold" htmlFor="analyst-category">
                     {t('category')}
                   </label>
-                  <select
-                    id="analyst-category"
-                    className="field-control mt-2 block min-h-12"
-                    required
-                    aria-invalid={!!errors.category}
-                    aria-describedby={errors.category ? 'category-error' : undefined}
-                    {...register('category')}
-                  >
-                    <option value="">{t('choose')}</option>
-                    {categories.map((key) => (
-                      <option key={key} value={key}>
-                        {t(key)}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative mt-2">
+                    <select
+                      id="analyst-category"
+                      className="field-control block min-h-12 appearance-none pr-10 invalid:text-placeholder forced-colors:appearance-auto"
+                      required
+                      aria-invalid={!!errors.category}
+                      aria-describedby={errors.category ? 'category-error' : undefined}
+                      {...register('category')}
+                    >
+                      <option value="">{t('choose')}</option>
+                      {categories.map((key) => (
+                        <option key={key} value={key}>
+                          {t(key)}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden
+                      size={16}
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary forced-colors:hidden"
+                    />
+                  </div>
                   {errors.category && (
                     <p id="category-error" role="alert" className="mt-2 text-danger">
                       {t('choose')}
@@ -111,20 +118,25 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               )}
               <ProductInput products={shop?.products} />
             </div>
-            <label className="block font-semibold">
-              {t('goal')}
-              <select
-                required
-                className="field-control mt-2 block min-h-12"
-                {...register('objective')}
-              >
+            <fieldset className="min-w-0">
+              <legend className="font-semibold">{t('goal')}</legend>
+              <div className="grid auto-rows-fr overflow-hidden rounded-ds-md border border-border-card sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2 sm:overflow-visible sm:rounded-none sm:border-0">
                 {objectives.map((key) => (
-                  <option value={key} key={key}>
-                    {t(key)}
-                  </option>
+                  <label
+                    key={key}
+                    className="flex min-h-control cursor-pointer items-center gap-3 border-border-card px-3 py-2 font-normal text-text-secondary hover:bg-row-hover has-checked:bg-surface-shell has-checked:font-semibold has-checked:text-text-primary max-sm:not-last:border-b sm:min-h-12 sm:rounded-ds-md sm:border sm:has-checked:border-brand"
+                  >
+                    <input
+                      type="radio"
+                      className="size-4 shrink-0"
+                      value={key}
+                      {...register('objective')}
+                    />
+                    {t('focus_' + key)}
+                  </label>
                 ))}
-              </select>
-            </label>
+              </div>
+            </fieldset>
             <AnalysisOptions />
             <Button className="w-full" size="lg" type="submit" disabled={isSubmitting}>
               {t('analyze')}

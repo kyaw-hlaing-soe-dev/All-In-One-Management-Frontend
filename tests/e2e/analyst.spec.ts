@@ -37,7 +37,12 @@ test('opens evidence, filters bookmarks and manages a saved report', async ({ pa
   await analyze.click()
   await expect(page.getByRole('alert')).toHaveText(['Choose a category', 'Enter a product name'])
   await page.getByLabel('Product category').selectOption('fashion')
-  await page.getByRole('button', { name: 'Oversized T-shirts' }).click()
+  await expect(page.getByRole('button', { name: /Try an example/ })).toHaveCount(0)
+  await expect(page.getByLabel('Product name')).toHaveAttribute(
+    'placeholder',
+    'Enter a product name',
+  )
+  await page.getByLabel('Product name').fill('Oversized T-shirts')
   await expect(page.getByLabel('Product name')).toHaveValue('Oversized T-shirts')
   await page.getByText(/More options/).click()
   const urls = page.getByLabel('TikTok video URLs')
@@ -304,3 +309,56 @@ test('keeps supplied links separate and lets owners save a clip from its card', 
   await expect(dialog.getByRole('status')).toHaveText('Link copied')
   expect(await page.evaluate(() => sessionStorage.getItem('copied'))).toBe(url)
 })
+
+for (const lang of ['my', 'en']) {
+  test(
+    'keeps product fields aligned and focus choices visible in ' + lang,
+    async ({ page }, testInfo) => {
+      await page.addInitScript(
+        (language) => localStorage.setItem('landing-language', language),
+        lang,
+      )
+      await page.goto(path)
+      const category = page.locator('#analyst-category')
+      const product = page.locator('#analyst-products')
+      const choices = page.getByRole('radio')
+      await category.selectOption('fashion')
+      await expect(product).toHaveValue('')
+      await expect(product).toHaveAttribute(
+        'placeholder',
+        lang === 'my' ? 'ပစ္စည်းအမည် ထည့်ပါ' : 'Enter a product name',
+      )
+      await expect(page.getByText(/နမူနာ သုံးမယ်|Try an example/)).toHaveCount(0)
+      await expect(choices).toHaveCount(4)
+      await expect(choices.first()).toBeChecked()
+      for (const width of [320, 375, 768, 1280]) {
+        await page.setViewportSize({ width, height: 850 })
+        await page.locator('main').evaluate((el) => el.ownerDocument.fonts.ready.then(() => true))
+        const left = await category.boundingBox()
+        const right = await product.boundingBox()
+        if (!left || !right) throw new Error('Missing product controls')
+        expect(left.height).toEqual(right.height)
+        expect(left.width).toEqual(right.width)
+        if (width >= 768) expect(left.y).toEqual(right.y)
+        else expect(left.x).toEqual(right.x)
+        await checkWidth(page)
+        await page.screenshot({
+          path: testInfo.outputPath('form-' + lang + '-' + width + '.png'),
+          fullPage: true,
+        })
+      }
+      await choices.first().press('ArrowRight')
+      await expect(choices.nth(1)).toBeChecked()
+      await choices.nth(2).click()
+      await expect(choices.nth(2)).toBeChecked()
+      await product.fill('Tea')
+      await category.selectOption('food')
+      await expect(product).toHaveValue('Tea')
+      await expect(choices.nth(2)).toBeChecked()
+      await page.locator('form button[type=submit]').click()
+      await expect(page.getByRole('article').first()).toHaveAccessibleName(
+        lang === 'my' ? 'ပို့ပေးတဲ့ မြို့နယ်တွေကို ပြောပါ' : 'List the townships you serve',
+      )
+    },
+  )
+}
