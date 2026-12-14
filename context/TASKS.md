@@ -20,3 +20,8 @@ For each phase record objective, touched paths, checks, results and unresolved f
 - Phase 3 · Orders and Customers — add a scoped preorder queue, filters, history, changed-price review, cancellation and conversion to a linked NEW order.
 - Phase 4 · Sales Assistant — provide bilingual opt-in, quantity review, receipt, customer-only tracking and cancellation.
 - Phase 7 · Verify duplicate submission, timeout recovery, unauthorized records, cancellation racing conversion, changed price and a competing sale. Confirm waiting preorders stay out of sales and stock totals.
+
+## Phase 5 demo
+
+- [x] Deliver bilingual Analyst configuration, simulated research, evidence, recommendations and workspace-scoped saved reports and videos.
+- [ ] Connect approved catalog defaults and authenticated NestJS research, report and reference operations when the server contract is available. Verify permission failures, timeouts and retention with staging data.

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation, useParams } from 'react-router'
 import { Menu, X } from 'lucide-react'
@@ -10,6 +11,10 @@ import { WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
+
+const MarketingAnalystPage = lazy(async () => ({
+  default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
+}))
 
 export function DashboardLayout() {
   const { businessId, module } = useParams()
@@ -103,12 +108,18 @@ export function DashboardLayout() {
           aria-label={t('workspaceNav')}
           aria-haspopup="dialog"
           onClick={() => drawerRef.current?.showModal?.()}
-          className="mb-3 inline-grid min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)] md:hidden"
+          className="relative z-[1] mb-3 inline-grid min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)] md:hidden"
         >
           <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
 
-        <WorkspaceModulePage title={page[lang]} />
+        {module === 'ai-marketing-analyst' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <MarketingAnalystPage key={businessId} businessId={businessId} />
+          </Suspense>
+        ) : (
+          <WorkspaceModulePage title={page[lang]} />
+        )}
       </main>
     </div>
   )

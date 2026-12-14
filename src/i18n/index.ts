@@ -1,3 +1,5 @@
+import enAnalyst from '../locales/en/analyst.json'
+import myAnalyst from '../locales/my/analyst.json'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import enCommon from '../locales/en/common.json'
@@ -42,12 +44,14 @@ if (!i18n.isInitialized) {
     resources: {
       en: {
         common: enCommon,
+        analyst: enAnalyst,
         auth: enAuth,
         products: enProducts,
         orders: enOrders,
       },
       my: {
         common: myCommon,
+        analyst: myAnalyst,
         auth: myAuth,
         products: myProducts,
         orders: myOrders,
