@@ -33,10 +33,10 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
   }
   function select(key: keyof typeof options) {
     return (
-      <label className="min-w-0 max-w-full grow text-[13px] text-muted-text">
+      <label className="min-w-0 max-w-full grow text-sm text-label">
         {t(key)}
         <select
-          className="analyst-field text-text-body"
+          className="field-control mt-2 block text-text-body"
           value={get(key)}
           onChange={(e) => update(key, e.target.value)}
         >
@@ -71,7 +71,7 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
     setParams(next, { replace: true })
   }
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end gap-3">
         <Button variant="secondary" aria-pressed={!filtered} onClick={reset}>
           {t('allVideos')}

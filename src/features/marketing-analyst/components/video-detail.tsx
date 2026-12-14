@@ -26,7 +26,7 @@ function VideoMetrics({ video: v }: { video: ResearchVideo }) {
         {t('views')} {v.metrics.views?.toLocaleString(lang) ?? '—'} · {t('engagement')}{' '}
         {percent(videoRate(v))}
       </summary>
-      <dl className="flex flex-wrap justify-between gap-2 border-y py-3 text-[13px] tabular-nums">
+      <dl className="flex flex-wrap justify-between gap-2 border-y py-3 text-caption tabular-nums">
         {(['views', 'likes', 'comments', 'shares', 'engagement'] as const).map((k) => (
           <div key={k}>
             <dt className="text-muted-text">
@@ -40,7 +40,7 @@ function VideoMetrics({ video: v }: { video: ResearchVideo }) {
           </div>
         ))}
       </dl>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-text">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-caption text-muted-text">
         <span>
           {t('published')} {v.publishedAt ? formatYangonDate(v.publishedAt, lang) : '—'}
         </span>
@@ -115,19 +115,19 @@ export function VideoDetail({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="analyst top-0 left-auto right-0 h-dvh w-full max-w-xl translate-x-0 translate-y-0 grid-rows-[auto_minmax(0,1fr)] gap-0 rounded-none p-0 text-sm [overflow-wrap:anywhere]">
-        <header className="border-b p-5 pr-14">
-          <DialogTitle className="leading-snug">{v.title[lang]}</DialogTitle>
+      <DialogContent className="analyst top-0 left-auto right-0 h-dvh max-h-dvh overflow-hidden w-full max-w-xl translate-x-0 translate-y-0 grid-rows-[auto_minmax(0,1fr)] gap-0 rounded-none p-0 text-sm [overflow-wrap:anywhere]">
+        <header className="max-h-[40dvh] overflow-y-auto border-b p-panel pr-14">
+          <DialogTitle>{v.title[lang]}</DialogTitle>
           <DialogDescription className="mt-1">
             {t('source_' + v.source)}
             {v.source !== 'user' && <> · {v.creator}</>}
           </DialogDescription>
         </header>
-        <div className="space-y-5 overflow-y-auto overscroll-contain p-5">
+        <div className="space-y-6 overflow-y-auto overscroll-contain p-panel">
           <div className="flex items-start gap-4">
             <VideoPoster video={v} width="w-20 sm:w-24" />
             <div className="min-w-0 space-y-2">
-              {v.source !== 'user' && <h3 className="text-base font-semibold">{v.format[lang]}</h3>}
+              {v.source !== 'user' && <h3 className="type-card">{v.format[lang]}</h3>}
               {v.adaptation && <p>{v.adaptation[lang]}</p>}
               {v.url && (
                 <a

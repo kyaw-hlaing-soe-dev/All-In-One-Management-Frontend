@@ -21,8 +21,8 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
   return (
     <div className="space-y-6">
       <div className="analyst-home grid items-start gap-6">
-        <section className="min-w-0 space-y-5">
-          <h2 className="text-xl font-semibold">{t('heading')}</h2>
+        <section className="min-w-0 space-y-6">
+          <h2 className="type-section">{t('heading')}</h2>
           {children}
         </section>
         <aside className="space-y-4">
@@ -39,7 +39,7 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
                       aria-label={t('source_' + video.source) + ' · ' + video.title[lang]}
                     >
                       <VideoPoster video={video} width="w-full" />
-                      <span className="mt-2 block text-center text-[13px]">
+                      <span className="mt-2 block text-center text-caption">
                         {video.format[lang]}
                       </span>
                     </button>
@@ -60,7 +60,7 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
             </Link>
           </Card>
           <details className="text-muted-text">
-            <summary className="text-[13px]">{t('discover')}</summary>
+            <summary className="text-caption">{t('discover')}</summary>
             <p className="py-3">{t('intro')}</p>
             <ul className="space-y-3">
               {benefits.map((Icon, i) => (
@@ -68,7 +68,7 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
                   <Icon size={18} className="mt-1 shrink-0" />
                   <div>
                     <strong className="font-medium text-text-body">{t('benefit' + (i + 1))}</strong>
-                    <p className="text-[13px]">{t('explain' + (i + 1))}</p>
+                    <p className="text-caption">{t('explain' + (i + 1))}</p>
                   </div>
                 </li>
               ))}

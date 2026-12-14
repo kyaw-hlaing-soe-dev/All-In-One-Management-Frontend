@@ -27,7 +27,7 @@ function ManualSources({ report }: ReportProps) {
   const hasSources = [profiles, notes, keywords, urls].some((v) => v.trim())
   if (!hasSources && !report.limitations.partial) return null
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-text">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-caption text-muted-text">
       {report.limitations.partial && (
         <details className="text-warning">
           <summary>{t('partial')}</summary>
@@ -90,10 +90,10 @@ export function AnalysisReportPage({ report }: ReportProps) {
     )
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0 space-y-1">
-          <h2 className="text-xl font-bold">{report.title}</h2>
-          <details className="max-w-2xl text-[13px] text-muted-text">
+      <div className="analyst-report-header">
+        <div className="min-w-0">
+          <h2 className="type-page">{report.title}</h2>
+          <details className="max-w-2xl text-caption text-muted-text">
             <summary className="w-fit py-1">
               {t(request.category)} · {report.videos.length.toLocaleString(lang)} TikTok{' '}
               {t('videosShort')}
@@ -119,7 +119,7 @@ export function AnalysisReportPage({ report }: ReportProps) {
           </details>
           {report.title !== request.products && <p>{request.products}</p>}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="analyst-report-actions">
           <Button asChild variant="outline">
             <Link aria-label={t('start')} to="?view=new">
               <Plus size={16} />
@@ -140,12 +140,12 @@ export function AnalysisReportPage({ report }: ReportProps) {
         </div>
       </div>
       <ManualSources report={report} />
-      <nav aria-label={report.title} className="flex gap-3 overflow-x-auto border-b sm:gap-6">
+      <nav aria-label={report.title} className="analyst-report-nav">
         {Object.keys(sections).map((key) => (
           <Button
             variant="ghost"
             aria-label={t(key)}
-            className="shrink-0 rounded-none border-b-2 border-transparent px-1 text-muted-text max-sm:text-[13px] aria-[current=page]:border-brand aria-[current=page]:text-brand"
+            className="shrink-0 focus-visible:-outline-offset-4 rounded-none border-b-2 border-transparent px-1 text-muted-text max-sm:text-caption aria-[current=page]:border-brand aria-[current=page]:text-brand"
             key={key}
             aria-current={key === current ? 'page' : undefined}
             onClick={() =>

@@ -58,10 +58,10 @@ function Product({ video }: { video: ResearchVideo }) {
 }
 
 const palettes = [
-  'bg-[#e4e8ef] text-[#435875]',
-  'bg-[#e1eae6] text-[#376459]',
-  'bg-[#f5e8df] text-[#975239]',
-  'bg-[#eee6dd] text-[#745337]',
+  'bg-surface-shell text-text-secondary',
+  'bg-success/10 text-success',
+  'bg-warning/10 text-warning',
+  'bg-info/10 text-info',
 ]
 
 export function DemoPoster({ video }: { video: ResearchVideo }) {

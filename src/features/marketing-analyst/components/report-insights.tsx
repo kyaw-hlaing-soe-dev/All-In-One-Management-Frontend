@@ -14,8 +14,8 @@ export function PopularContent({ report }: ReportProps) {
   const max = Math.max(1, ...report.trends.map((x) => x.engagement ?? 0))
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">{t('average')}</h2>
-      <p className="text-muted-text">
+      <h2 className="type-subsection">{t('average')}</h2>
+      <p className="type-secondary">
         {t('formula')} <EngagementHelp />
       </p>
       <div className="space-y-3 rounded-ds-lg bg-surface-shell p-4">
@@ -40,8 +40,8 @@ export function PopularContent({ report }: ReportProps) {
       <div className="analyst-grid">
         {report.trends.map((row) => (
           <Card key={row.format.en} className="space-y-3 p-4">
-            <h3 className="font-semibold text-base">{row.format[lang]}</h3>
-            <p className="text-muted-text">
+            <h3 className="type-card">{row.format[lang]}</h3>
+            <p className="type-secondary">
               {t('videos')} · {row.evidence.length} / {percent(row.engagement)} {t('engagement')}
             </p>
             <p>{row.why[lang]}</p>
@@ -60,28 +60,23 @@ export function PopularContent({ report }: ReportProps) {
 export function CustomerInsights({ report }: ReportProps) {
   const { t, lang } = useCopy()
   return (
-    <div className="analyst-grid">
+    <div className="analyst-insight-list">
       {report.customers.map((row) => (
-        <Card key={row.discovery.en} className="space-y-3 p-5">
-          <div className="text-muted-text">
+        <Card key={row.discovery.en} className="analyst-insight-card">
+          <div className="type-caption text-muted-text">
             {t('comments')} · {row.comments}
           </div>
-          <h3 className="text-base font-semibold">{row.discovery[lang]}</h3>
+          <h3 className="type-card">{row.discovery[lang]}</h3>
           {row.examples.map((example) => (
-            <blockquote
-              lang="my"
-              className="flex items-start gap-2 rounded-ds-lg rounded-tl-none bg-surface-shell p-3 leading-7"
-              key={example}
-            >
-              <MessageCircle size={16} className="mt-1.5 shrink-0 text-muted-text" />“{example}”
+            <blockquote lang="my" className="analyst-customer-question" key={example}>
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>“{example}”</span>
             </blockquote>
           ))}
-          <details>
-            <summary>{t('why')}</summary>
-            <p>{row.why[lang]}</p>
-          </details>
-          <p>
-            <strong>{t('idea')}</strong> · {row.action[lang]}
+          <p className="text-muted-text">{row.why[lang]}</p>
+          <p className="analyst-insight-action">
+            <span>{t('idea')}</span>
+            {row.action[lang]}
           </p>
           <Evidence report={report} ids={row.evidence} />
         </Card>
@@ -93,42 +88,58 @@ export function CustomerInsights({ report }: ReportProps) {
 export function Competitors({ report }: ReportProps) {
   const { t, lang } = useCopy()
   return (
-    <div className="analyst-grid">
+    <div className="analyst-insight-list">
       {report.competitors.map((shop) => (
-        <Card key={shop.name} className="space-y-4 p-5">
-          <h3 className="flex items-center gap-3 text-lg font-semibold">
-            <span className="rounded-full bg-brand-soft p-2 text-brand">
-              <UserRound size={21} />
+        <Card key={shop.name} className="analyst-insight-card analyst-competitor-card">
+          <div className="analyst-competitor-heading">
+            <span className="analyst-competitor-icon">
+              <UserRound size={20} aria-hidden="true" />
             </span>
-            {shop.name}
-          </h3>
-          {shop.profile && (
-            <a className="underline" target="_blank" rel="noopener noreferrer" href={shop.profile}>
-              {t('profile')}
-            </a>
-          )}
-          <p>
-            {t('videos')} · {shop.evidence.length}
-            <br />
+            <div className="min-w-0">
+              <h3 className="type-card">{shop.name}</h3>
+              {shop.profile && (
+                <a
+                  className="text-sm text-brand underline underline-offset-4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={shop.profile}
+                >
+                  {t('profile')}
+                </a>
+              )}
+            </div>
+          </div>
+          <dl className="analyst-competitor-metrics">
+            <div>
+              <dt>{t('engagement')}</dt>
+              <dd>{percent(shop.engagement)}</dd>
+            </div>
+            <div>
+              <dt>{t('typical')}</dt>
+              <dd>{compactCount(averageViews(report, shop.evidence))}</dd>
+            </div>
+            <div>
+              <dt>{t('videos')}</dt>
+              <dd>{shop.evidence.length}</dd>
+            </div>
+          </dl>
+          <p className="text-caption text-muted-text">
             {shop.formats.map((f) => f[lang]).join(' / ')}
-            <br />
-            {t('average')} · {percent(shop.engagement)} <EngagementHelp />
-            <br />
-            {t('typical')} · {compactCount(averageViews(report, shop.evidence))}
           </p>
-          <details>
-            <summary className="text-brand">{t('details')}</summary>
-            <dl className="space-y-2 pt-3">
-              <dt className="font-semibold">{t('strength')}</dt>
-              <dd>{shop.discovery[lang]}</dd>
-              <dt className="font-semibold">{t('response')}</dt>
-              <dd>
-                {shop.response[lang]} {shop.why[lang]}
-              </dd>
-              <dt className="font-semibold">{t('different')}</dt>
-              <dd>{shop.action[lang]}</dd>
-            </dl>
-          </details>
+          <div className="analyst-competitor-findings">
+            <p>
+              <span>{t('strength')}</span>
+              {shop.discovery[lang]}
+            </p>
+            <p>
+              <span>{t('response')}</span>
+              {shop.response[lang]} {shop.why[lang]}
+            </p>
+            <p className="analyst-insight-action">
+              <span>{t('different')}</span>
+              {shop.action[lang]}
+            </p>
+          </div>
           <Evidence report={report} ids={shop.evidence} />
         </Card>
       ))}

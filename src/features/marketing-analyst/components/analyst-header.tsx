@@ -65,10 +65,10 @@ export function AnalystHeader() {
           )}
           {analystApi.mode === 'demo' && (
             <details className="analyst-demo relative">
-              <summary className="cursor-pointer rounded-ds-sm bg-amber-50 px-2 py-1 text-[13px] text-warning">
+              <summary className="cursor-pointer rounded-ds-sm bg-warning/5 px-2 py-1 text-caption text-warning">
                 {t('demo')}
               </summary>
-              <p className="absolute right-0 z-10 mt-2 w-60 rounded-ds-md border bg-surface p-3 shadow-sm">
+              <p className="absolute right-0 z-10 mt-2 w-60 max-w-[90vw] rounded-ds-md border bg-surface p-3 shadow-panel">
                 {t('demoNote')} {t('local')}
               </p>
             </details>

@@ -29,13 +29,13 @@ export function ProductInput({ products = [] }: ShopDefaults) {
   }
   return (
     <div className="space-y-2">
-      <label className="font-medium" htmlFor="analyst-products">
+      <label className="block font-medium" htmlFor="analyst-products">
         {t('products')}
       </label>
       <div className="relative">
         <Input
           id="analyst-products"
-          className="h-12 aria-invalid:border-danger"
+          className="min-h-12"
           maxLength={180}
           required
           {...register('products')}
@@ -47,7 +47,7 @@ export function ProductInput({ products = [] }: ShopDefaults) {
           <button
             type="button"
             title={t('chooseExample')}
-            className="absolute inset-y-1 right-1 flex max-w-[80%] items-center gap-1 rounded-ds-sm bg-surface-shell px-3 text-[13px] text-muted-text hover:bg-brand-soft hover:text-brand"
+            className="absolute inset-y-1 right-1 flex max-w-[80%] items-center gap-1 rounded-ds-sm bg-surface-shell px-3 text-caption text-muted-text hover:bg-brand-soft hover:text-brand"
             onClick={() => add(example)}
           >
             <Plus size={14} className="shrink-0" />

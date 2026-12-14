@@ -22,7 +22,7 @@ export function Notification() {
   return (
     <div
       role="status"
-      className="fixed bottom-5 right-4 z-[60] flex max-w-[90vw] items-center gap-2 rounded-ds-md border bg-surface px-4 py-3 shadow-md"
+      className="fixed bottom-5 right-4 z-[60] flex max-w-[90vw] items-center gap-2 rounded-ds-md border bg-surface px-4 py-3 shadow-panel"
     >
       <Check size={16} className="text-success" />
       {t(key)}

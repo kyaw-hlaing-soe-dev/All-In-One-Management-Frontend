@@ -69,7 +69,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
     <FormProvider {...form}>
       <form
         aria-label={t('quick')}
-        className="space-y-5"
+        className="space-y-6"
         onSubmit={handleSubmit(submit)}
         noValidate
       >
@@ -79,7 +79,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               <span className="h-1 flex-1 rounded bg-brand" />
               <span className={'h-1 flex-1 rounded ' + (choosing ? 'bg-brand-soft' : 'bg-brand')} />
             </div>
-            <h2 className="text-xl font-semibold">{t(choosing ? 'selling' : 'productQuestion')}</h2>
+            <h2 className="type-section">{t(choosing ? 'selling' : 'productQuestion')}</h2>
           </div>
         )}
         {(!focused || choosing) && (
@@ -152,7 +152,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
             <ProductInput products={shop?.products} />
             <label className="block font-medium">
               {t(focused ? 'goal' : 'objective')}
-              <select className="analyst-field" {...register('objective')}>
+              <select className="field-control mt-2 block" {...register('objective')}>
                 {objectives.map((key) => (
                   <option value={key} key={key}>
                     {t(key)}
@@ -161,7 +161,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               </select>
             </label>
             <AnalysisOptions />
-            <Button className="w-full font-bold" size="lg" type="submit">
+            <Button className="w-full" size="lg" type="submit">
               <Search size={16} />
               {t('analyze')}
             </Button>

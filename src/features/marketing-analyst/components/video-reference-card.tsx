@@ -22,9 +22,9 @@ export function VideoReferenceCard({
           className="flex min-w-0 items-center gap-2 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
         >
           <VideoPoster video={video} width={featured ? 'w-14 sm:w-20' : 'w-10'} />
-          <span className="min-w-0 text-[13px]">
+          <span className="min-w-0 text-caption">
             {!featured && (
-              <span className="block text-[13px] text-muted-text">
+              <span className="block text-caption text-muted-text">
                 {t(video.source === 'demo' ? 'label' : 'source_' + video.source)}
               </span>
             )}
@@ -37,10 +37,10 @@ export function VideoReferenceCard({
     <VideoDetail {...props}>
       <button
         type="button"
-        className="group flex w-full min-w-0 items-start gap-3 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
+        className="group font-normal flex w-full min-w-0 items-start gap-3 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
       >
         <VideoPoster video={video} width="w-24" />
-        <span className="min-w-0 flex-1 space-y-1 text-[13px] leading-relaxed">
+        <span className="min-w-0 flex-1 space-y-1 text-caption">
           <span className="block text-muted-text">{t('source_' + video.source)}</span>
           <strong className="block text-sm group-hover:text-brand">{video.title[lang]}</strong>
           <span className="block text-muted-text">

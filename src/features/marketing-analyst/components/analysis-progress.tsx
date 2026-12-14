@@ -6,7 +6,7 @@ export function AnalysisProgress({ step }: { step: number }) {
   const { t } = useCopy()
   const current = Math.min(step, 3)
   return (
-    <div className="mx-auto max-w-xl space-y-5 py-8">
+    <div className="mx-auto max-w-xl space-y-6 py-8">
       {analystApi.mode === 'demo' && <p className="text-center font-medium">{t('simulating')}</p>}
       <LoadingState label={t('step' + current)} />
       <progress className="w-full" aria-label={t('step' + current)} value={current + 1} max={4} />

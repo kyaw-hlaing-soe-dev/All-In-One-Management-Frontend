@@ -98,7 +98,7 @@ export function MarketingAnalystPage(props: Props) {
   const { query, change } = useLibrary(props.businessId)
   const { t } = useCopy()
   return (
-    <div className="analyst mx-auto max-w-[1320px] space-y-5 pb-12 [overflow-wrap:anywhere]">
+    <div className="analyst mx-auto max-w-[1320px] space-y-6 pb-12 [overflow-wrap:anywhere]">
       <AnalystHeader />
       {query.isPending ? (
         <LoadingState label={t('loading')} />
