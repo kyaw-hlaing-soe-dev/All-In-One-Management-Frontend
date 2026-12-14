@@ -6,13 +6,13 @@ export function ForbiddenPage() {
   const { t } = useTranslation('common')
 
   useEffect(() => {
-    document.title = `${t('forbiddenTitle')} · All in One`
+    document.title = `${t('forbiddenTitle')} · Ordexa`
   }, [t])
 
   return (
     <main className="p-6 text-[var(--color-text-body)]">
-      <h1 className="text-xl font-semibold">{t('forbiddenTitle')}</h1>
-      <p className="mt-2 text-sm text-[var(--color-muted-text)]">{t('forbiddenDescription')}</p>
+      <h1 className="type-page">{t('forbiddenTitle')}</h1>
+      <p className="mt-2 type-secondary">{t('forbiddenDescription')}</p>
       <Link to="/" className="mt-3 inline-block text-sm text-[var(--blue-ink)] underline">
         {t('backHome')}
       </Link>

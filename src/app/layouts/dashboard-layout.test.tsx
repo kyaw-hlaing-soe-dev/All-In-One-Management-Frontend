@@ -3,12 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, beforeEach } from 'vitest'
 import App from '@/app/App'
-import { useUiStore } from '@/shared/stores/ui.store'
 
 describe('DashboardLayout workspace navigation', () => {
   beforeEach(() => {
     window.localStorage.clear()
-    useUiStore.setState({ sidebarCollapsed: false })
   })
 
   it('renders the demo dashboard in Myanmar by default and switches to English', async () => {
@@ -21,11 +19,12 @@ describe('DashboardLayout workspace navigation', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'ခြုံငုံသုံးသပ်ချက်' })).toBeInTheDocument()
 
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument()
   })
 
-  it('navigates between demo workspace modules and toggles sidebar collapse', async () => {
+  it('navigates between demo workspace modules without a desktop toggle or shop details', async () => {
     window.localStorage.setItem('landing-language', 'en')
     const user = userEvent.setup()
     render(
@@ -34,13 +33,38 @@ describe('DashboardLayout workspace navigation', () => {
       </MemoryRouter>,
     )
 
-    await user.click(screen.getAllByRole('link', { name: 'Products' })[0])
-    expect(screen.getByRole('heading', { level: 1, name: 'Products' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: /point of sale|^inventory$/i }),
+    ).not.toBeInTheDocument()
+    for (const title of ['Overview', 'Sales & Operations', 'Telegram', 'Marketing', 'Management']) {
+      expect(screen.getAllByRole('heading', { name: title })[0]).toBeVisible()
+    }
+    await user.click(screen.getAllByRole('link', { name: 'Telegram Bot' })[0])
+    expect(screen.getByRole('heading', { level: 1, name: 'Telegram Bot' })).toBeInTheDocument()
+    await user.click(screen.getAllByRole('link', { name: 'Products & Inventory' })[0])
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Products & Inventory' }),
+    ).toBeInTheDocument()
 
-    const collapseBtn = screen.getAllByRole('button', { name: 'Workspace navigation' })[0]
-    expect(collapseBtn).toHaveAttribute('aria-expanded', 'true')
-    await user.click(collapseBtn)
-    expect(collapseBtn).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText(/demo shop|^MMK$/i)).not.toBeInTheDocument()
+    const sidebar = screen.getByRole('complementary')
+    expect(sidebar.querySelector('img')).toHaveAttribute(
+      'src',
+      expect.stringContaining('favicon.svg'),
+    )
+    expect(sidebar.querySelector('[aria-expanded]')).toBeNull()
+  })
+
+  it('opens the combined products page for inventory bookmarks', async () => {
+    window.localStorage.setItem('landing-language', 'en')
+    render(
+      <MemoryRouter initialEntries={['/app/demo/inventory']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Products & Inventory' }),
+    ).toBeVisible()
   })
 
   it('renders unavailable page for unknown business or module', () => {

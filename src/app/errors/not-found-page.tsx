@@ -6,12 +6,12 @@ export function NotFoundPage() {
   const { t } = useTranslation('common')
 
   useEffect(() => {
-    document.title = `${t('notFoundTitle')} · All in One`
+    document.title = `${t('notFoundTitle')} · Ordexa`
   }, [t])
 
   return (
     <main className="p-6 text-[var(--color-text-body)]">
-      <h1 className="text-xl font-semibold">{t('notFoundTitle')}</h1>
+      <h1 className="type-page">{t('notFoundTitle')}</h1>
       <Link to="/" className="mt-3 inline-block text-sm text-[var(--blue-ink)] underline">
         {t('backHome')}
       </Link>

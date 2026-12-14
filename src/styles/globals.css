@@ -1,87 +1,203 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@font-face {
+  font-family: Roboto;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans Myanmar';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/noto-sans-myanmar/files/noto-sans-myanmar-myanmar-wght-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../assets/bebas-neue.woff2') format('woff2');
+  font-display: swap;
+}
+
 @theme {
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-sm--line-height: var(--body-leading);
+  --text-xs--line-height: var(--body-leading);
+  --text-caption: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-section: 1.375rem;
+  --text-page: 1.75rem;
+  --spacing: 0.25rem;
+  --spacing-control: 2.75rem;
+  --spacing-panel: 1rem;
+  --shadow-panel: 0 4px 16px rgb(16 16 18 / 10%);
   --font-sans: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
 
   --color-surface: #ffffff;
-  --color-surface-subtle: #fcfcfd;
-  --color-surface-shell: #f8f9fa;
-  --color-row-hover: #f1f5f9;
-  --color-border-card: #e5e7eb;
-  --color-border-control: #dee2e6;
-  --color-text-body: #212529;
-  --color-label: #495057;
-  --color-muted-text: #6c757d;
-  --color-brand: #0d6efd;
-  --color-brand-hover: #0b5ed7;
-  --color-brand-soft: #eff6ff;
-  --color-success: #198754;
-  --color-warning: #f59e0b;
-  --color-danger: #dc3545;
+  --color-surface-subtle: var(--color-surface);
+  --color-surface-shell: #f5f5f6;
+  --color-row-hover: #f1f0f7;
+  --color-border-card: #e3e3e7;
+  --color-border-control: #797984;
+  --color-text-primary: #101012;
+  --color-text-body: #27272a;
+  --color-text-secondary: #454550;
+  --color-disabled: #686874;
+  --color-label: #202029;
+  --color-muted-text: #595963;
+  --color-placeholder: #53535e;
+  --color-brand: #5741de;
+  --color-brand-hover: #4029ba;
+  --color-brand-soft: #efecff;
+  --color-success: #066647;
+  --color-warning: #834300;
+  --color-danger: #b51d37;
+  --color-info: #005e75;
+  --color-purple: #7236ae;
+  --color-on-brand: #ffffff;
 
-  --radius-ds-sm: 4px;
-  --radius-ds-md: 6px;
-  --radius-ds-base: 8px;
-  --radius-ds-lg: 10px;
-  --radius-ds-xl: 12px;
+  --radius-ds-sm: 8px;
+  --radius-ds-md: 10px;
+  --radius-ds-base: 12px;
+  --radius-ds-lg: 14px;
+  --radius-ds-xl: 16px;
 }
 
 :root {
-  --brand: #0d6efd;
-  --blue-ink: #125ed1;
-  --ink: #142b46;
-  --muted: #4c637c;
-  --line: #d9e2ed;
-  --pale: #eff6ff;
-  --white: #ffffff;
-  --mint: #d9f5df;
-  --green: #156047;
-  --wash: #f7faff;
+  color-scheme: light;
 
-  --background: #ffffff;
-  --foreground: #212529;
-  --card: #ffffff;
-  --card-foreground: #212529;
-  --popover: #ffffff;
-  --popover-foreground: #212529;
-  --primary: #0d6efd;
-  --primary-foreground: #ffffff;
-  --secondary: #f8f9fa;
-  --secondary-foreground: #212529;
-  --muted-bg: #f1f5f9;
-  --muted-foreground: #6c757d;
-  --accent: #eff6ff;
-  --accent-foreground: #125ed1;
-  --destructive: #dc3545;
-  --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #dee2e6;
-  --ring: #0d6efd;
+  --brand: var(--color-brand);
+  --blue-ink: var(--color-brand-hover);
+  --ink: var(--color-text-body);
+  --muted: var(--color-muted-text);
+  --line: var(--color-border-card);
+  --pale: var(--color-brand-soft);
+  --white: var(--color-surface);
+  --mint: color-mix(in srgb, var(--color-success) 12%, transparent);
+  --green: var(--color-success);
+  --wash: var(--color-surface-subtle);
+  --background: var(--color-surface-subtle);
+  --foreground: var(--color-text-body);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text-body);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text-body);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-on-brand);
+  --secondary: var(--color-surface-shell);
+  --secondary-foreground: var(--color-text-body);
+  --muted-bg: var(--color-row-hover);
+  --muted-foreground: var(--color-muted-text);
+  --accent: var(--color-brand-soft);
+  --accent-foreground: var(--color-brand-hover);
+  --destructive: var(--color-danger);
+  --destructive-foreground: var(--color-on-brand);
+  --border: var(--color-border-card);
+  --input: var(--color-border-control);
+  --ring: var(--color-brand);
+}
+
+/* Include dashboard dialogs rendered outside the layout through portals. */
+:root:has(.dashboard-layout) {
+  --color-brand: var(--color-text-primary);
+  --color-brand-hover: #303033;
+  --color-brand-soft: #e7e7e8;
+  --color-row-hover: #ededee;
+  --color-purple: var(--color-label);
+  accent-color: var(--color-brand);
 }
 
 @layer base {
+  :root {
+    --body-leading: 1.55;
+    --heading-leading: 1.3;
+    --control-leading: 1.45;
+  }
+
+  [lang='my'] {
+    --body-leading: 1.8;
+    --heading-leading: 1.55;
+    --control-leading: 1.65;
+  }
+
+  legend {
+    margin-bottom: calc(2 * var(--spacing));
+  }
+  :is(input, textarea)::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
   * {
     box-sizing: border-box;
     border-color: var(--border);
   }
 
   html {
-    font-family: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
+    font-family: var(--font-sans);
     color: var(--ink);
-    background: var(--white);
+    background: var(--background);
     font-synthesis: none;
-    -webkit-font-smoothing: antialiased;
   }
 
   body {
     margin: 0;
-    line-height: 1.6;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--body-leading);
   }
 
-  button {
-    font: inherit;
+  :is(h1, h2, h3, h4) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--heading-leading);
+    overflow-wrap: anywhere;
+  }
+  strong,
+  b {
+    font-weight: var(--font-weight-bold);
+  }
+  :is(label, legend, button, summary) {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--control-leading);
+  }
+  :is(input, select, textarea) {
+    font-weight: var(--font-weight-normal);
+  }
+  button,
+  summary {
     cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :is(th, td) {
+    padding: calc(3 * var(--spacing)) var(--spacing-panel);
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: var(--text-caption);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-label);
+    text-align: start;
+  }
+  td {
+    font-size: var(--text-sm);
+  }
+  :is(th, td).tabular-nums {
+    text-align: end;
   }
 
   a:focus-visible,
@@ -90,11 +206,72 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid var(--brand);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
 
+  :is(a, button, summary):lang(my) {
+    text-underline-offset: 0.35em;
+  }
   :lang(my) {
     overflow-wrap: anywhere;
+    letter-spacing: normal;
+  }
+}
+
+@layer components {
+  .type-page,
+  .type-section,
+  .type-subsection,
+  .type-card {
+    color: var(--color-text-primary);
+    line-height: var(--heading-leading);
+    font-weight: var(--font-weight-semibold);
+  }
+  .type-page {
+    font-size: var(--text-page);
+    font-weight: var(--font-weight-bold);
+  }
+  .type-section {
+    font-size: var(--text-section);
+  }
+  .type-subsection {
+    font-size: var(--text-lg);
+  }
+  .type-card {
+    font-size: var(--text-base);
+  }
+  .type-secondary {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--body-leading);
+  }
+  .field-control {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--spacing-control);
+    padding: calc(2 * var(--spacing)) calc(3 * var(--spacing));
+    background: var(--color-surface);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-ds-md);
+    color: var(--color-text-body);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--control-leading);
+  }
+  .field-control[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+  .field-control:disabled {
+    background: var(--secondary);
+    color: var(--color-disabled);
+  }
+  @media (width < 40rem) {
+    .type-page {
+      font-size: var(--text-2xl);
+    }
+    .field-control {
+      font-size: var(--text-base);
+    }
   }
 }

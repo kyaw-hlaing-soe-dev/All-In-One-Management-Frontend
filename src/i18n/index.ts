@@ -1,3 +1,9 @@
+import myPerformance from '../locales/my/performance.json'
+import enPerformance from '../locales/en/performance.json'
+import myDashboard from '../locales/my/dashboard.json'
+import enDashboard from '../locales/en/dashboard.json'
+import enAnalyst from '../locales/en/analyst.json'
+import myAnalyst from '../locales/my/analyst.json'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import enCommon from '../locales/en/common.json'
@@ -42,12 +48,18 @@ if (!i18n.isInitialized) {
     resources: {
       en: {
         common: enCommon,
+        analyst: enAnalyst,
+        dashboard: enDashboard,
+        performance: enPerformance,
         auth: enAuth,
         products: enProducts,
         orders: enOrders,
       },
       my: {
         common: myCommon,
+        analyst: myAnalyst,
+        dashboard: myDashboard,
+        performance: myPerformance,
         auth: myAuth,
         products: myProducts,
         orders: myOrders,

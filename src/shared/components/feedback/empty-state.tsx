@@ -18,10 +18,8 @@ export function EmptyState({ title, description, action, className }: EmptyState
       )}
     >
       <Inbox className="h-6 w-6 text-[var(--color-muted-text)]" aria-hidden="true" />
-      <h3 className="text-sm font-semibold text-[var(--color-text-body)]">{title}</h3>
-      {description ? (
-        <p className="max-w-md text-sm text-[var(--color-muted-text)]">{description}</p>
-      ) : null}
+      <h3 className="type-card">{title}</h3>
+      {description ? <p className="max-w-md type-secondary">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   )

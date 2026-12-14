@@ -21,13 +21,13 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'flex min-h-44 flex-col items-center justify-center gap-2 rounded-ds-lg border border-[#fecaca] bg-[#fef2f2] p-6 text-center',
+        'flex min-h-44 flex-col items-center justify-center gap-2 rounded-ds-lg border border-danger/35 bg-danger/10 p-6 text-center',
         className,
       )}
     >
       <AlertTriangle className="h-6 w-6 text-[var(--color-danger)]" aria-hidden="true" />
-      <h3 className="text-sm font-semibold text-[var(--color-text-body)]">{title}</h3>
-      <p className="max-w-md text-sm text-[var(--color-label)]">{description}</p>
+      <h3 className="type-card">{title}</h3>
+      <p className="max-w-md type-secondary">{description}</p>
       {onRetry ? (
         <Button type="button" variant="outline" size="sm" onClick={onRetry} className="mt-2">
           {retryLabel}

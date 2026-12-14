@@ -3,13 +3,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button } from '@/shared/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/shared/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/shared/components/ui/card'
 import { Input } from '@/shared/components/ui/input'
 import { isApiError } from '@/shared/api/api-error'
 import { useLogin } from '../hooks/use-session'
@@ -35,7 +29,7 @@ export function LoginForm() {
   return (
     <Card className="w-full max-w-md rounded-ds-xl">
       <CardHeader>
-        <CardTitle className="text-xl">{t('loginTitle')}</CardTitle>
+        <h1 className="type-page">{t('loginTitle')}</h1>
         <CardDescription>{t('loginSubtitle')}</CardDescription>
       </CardHeader>
       <CardContent>
@@ -55,7 +49,7 @@ export function LoginForm() {
               aria-invalid={Boolean(errors.email)}
             />
             {errors.email ? (
-              <p className="text-xs text-[var(--color-danger)]">{errors.email.message}</p>
+              <p className="text-caption text-danger">{errors.email.message}</p>
             ) : null}
           </div>
 
@@ -74,7 +68,7 @@ export function LoginForm() {
               aria-invalid={Boolean(errors.password)}
             />
             {errors.password ? (
-              <p className="text-xs text-[var(--color-danger)]">{errors.password.message}</p>
+              <p className="text-caption text-danger">{errors.password.message}</p>
             ) : null}
           </div>
 
@@ -90,11 +84,17 @@ export function LoginForm() {
             {t('signIn')}
           </Button>
 
-          <div className="flex items-center justify-between pt-2 text-xs text-[var(--color-muted-text)]">
-            <Link to="/register" className="text-[var(--color-brand)] hover:underline">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-sm text-[var(--color-muted-text)]">
+            <Link
+              to="/register"
+              className="text-brand font-medium underline underline-offset-4 hover:text-brand-hover"
+            >
               {t('createAccount')}
             </Link>
-            <Link to="/app/demo/dashboard" className="text-[var(--color-brand)] hover:underline">
+            <Link
+              to="/app/demo/dashboard"
+              className="text-brand font-medium underline underline-offset-4 hover:text-brand-hover"
+            >
               {t('previewDemo')}
             </Link>
           </div>
