@@ -135,12 +135,10 @@
   display: grid;
   gap: var(--spacing-panel);
   align-items: start;
-  padding: var(--spacing-panel);
   overflow-wrap: anywhere;
 }
 @container (min-width: 760px) {
   .analyst-insight-card {
-    padding: calc(6 * var(--spacing));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 2rem;
   }

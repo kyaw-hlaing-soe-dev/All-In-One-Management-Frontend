@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Card } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import { useCopy, useReports } from '../hooks/use-analyst'
 import { ReportHistory, SavedVideos } from '../components/report-history'
 import { Evidence } from '../components/evidence'
@@ -11,22 +11,24 @@ export function AnalystHome({ children }: { children: ReactNode }) {
   const clips = latest?.recommendations.flatMap((item) => item.evidence.slice(0, 1)).slice(0, 3)
   return (
     <div className="mx-auto max-w-2xl space-y-6 sm:pt-4">
-      <Card className="shadow-sm">
-        <header className="px-panel pt-5 sm:px-7 sm:pt-7">
-          <h2 className="type-section font-bold">{t('heading')}</h2>
-        </header>
-        <div className="p-panel sm:p-7">{children}</div>
-        <details className="rounded-b-ds-lg border-t bg-surface-shell px-panel py-1 text-text-secondary sm:px-7">
-          <summary className="font-medium">{t('discover')}</summary>
-          <ul className="list-disc space-y-1 pb-4 pl-5 text-sm">
-            {[1, 2, 3].map((n) => (
-              <li key={n}>{t('explain' + n)}</li>
-            ))}
-          </ul>
-        </details>
-      </Card>
+      <WorkspaceCard
+        contentClassName="space-y-4"
+        footer={
+          <details className="py-1 text-text-secondary">
+            <summary className="font-medium">{t('discover')}</summary>
+            <ul className="list-disc space-y-1 pb-4 pl-5 text-sm">
+              {[1, 2, 3].map((n) => (
+                <li key={n}>{t('explain' + n)}</li>
+              ))}
+            </ul>
+          </details>
+        }
+      >
+        <h2 className="type-section font-bold">{t('heading')}</h2>
+        {children}
+      </WorkspaceCard>
       {latest && (
-        <Card className="p-panel sm:p-6">
+        <WorkspaceCard>
           <ReportHistory compact />
           {!!clips?.length && (
             <details>
@@ -36,12 +38,12 @@ export function AnalystHome({ children }: { children: ReactNode }) {
               <Evidence report={latest} ids={clips} />
             </details>
           )}
-        </Card>
+        </WorkspaceCard>
       )}
       {!!library.saved.length && (
-        <Card className="p-panel sm:p-6">
+        <WorkspaceCard>
           <SavedVideos compact />
-        </Card>
+        </WorkspaceCard>
       )}
     </div>
   )

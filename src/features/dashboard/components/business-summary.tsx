@@ -1,7 +1,7 @@
 import { Banknote, ShoppingBag, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { MoneyDisplay } from '@/shared/components/common/money-display'
-import { Card } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import type { Summary } from '../dashboard.types'
 
 const icons = { sales: Banknote, orders: ShoppingBag, customers: Users }
@@ -17,9 +17,10 @@ export function BusinessSummary({ summary }: { summary?: Summary }) {
       {(['sales', 'orders', 'customers'] as const).map((key) => {
         const Icon = icons[key]
         return (
-          <Card
+          <WorkspaceCard
             key={key}
-            className="min-w-0 p-panel first:col-span-2 @xl:first:col-span-1 @4xl:p-5"
+            contentClassName="h-full"
+            className="min-w-0 first:col-span-2 @xl:first:col-span-1"
           >
             <dl className="flex h-full flex-col justify-between gap-2">
               <dt className="type-secondary flex items-center justify-between gap-2 font-medium">
@@ -39,7 +40,7 @@ export function BusinessSummary({ summary }: { summary?: Summary }) {
                 )}
               </dd>
             </dl>
-          </Card>
+          </WorkspaceCard>
         )
       })}
     </div>

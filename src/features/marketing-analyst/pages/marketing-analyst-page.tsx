@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { Notification } from '../components/notification'
-import { Card } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import { AnalystHeader } from '../components/analyst-header'
 import { Button } from '@/shared/components/ui/button'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
@@ -57,8 +57,7 @@ function Research({ businessId, shop }: Props) {
       }}
     />
   )
-  if (view === 'new')
-    return <Card className="mx-auto max-w-xl p-panel shadow-sm sm:p-7">{form}</Card>
+  if (view === 'new') return <WorkspaceCard className="mx-auto max-w-xl">{form}</WorkspaceCard>
   if (active && failed)
     return (
       <section className="mx-auto max-w-xl space-y-4">
@@ -68,7 +67,7 @@ function Research({ businessId, shop }: Props) {
           retryLabel={t('retry')}
           onRetry={() => start.variables && start.mutate(start.variables)}
         />
-        <Card className="p-panel sm:p-7">{form}</Card>
+        <WorkspaceCard>{form}</WorkspaceCard>
       </section>
     )
   return <AnalystHome>{form}</AnalystHome>
