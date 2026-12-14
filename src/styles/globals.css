@@ -16,27 +16,49 @@
     format('woff2');
 }
 
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../assets/bebas-neue.woff2') format('woff2');
+  font-display: swap;
+}
+
 @theme {
-  --font-weight-medium: 600;
-  --font-weight-semibold: 650;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-sm--line-height: var(--body-leading);
+  --text-xs--line-height: var(--body-leading);
+  --text-caption: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-section: 1.375rem;
+  --text-page: 1.75rem;
+  --spacing: 0.25rem;
+  --spacing-control: 2.75rem;
+  --spacing-panel: 1rem;
+  --shadow-panel: 0 4px 16px rgb(16 16 18 / 10%);
   --font-sans: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
 
   --color-surface: #ffffff;
-  --color-surface-subtle: #ffffff;
+  --color-surface-subtle: var(--color-surface);
   --color-surface-shell: #f5f5f6;
   --color-row-hover: #f1f0f7;
   --color-border-card: #e3e3e7;
-  --color-border-control: #888893;
-  --color-text-body: #101012;
+  --color-border-control: #797984;
+  --color-text-primary: #101012;
+  --color-text-body: #27272a;
+  --color-text-secondary: #454550;
+  --color-disabled: #686874;
   --color-label: #202029;
-  --color-muted-text: #34343d;
+  --color-muted-text: #595963;
+  --color-placeholder: #53535e;
   --color-brand: #5741de;
   --color-brand-hover: #4029ba;
   --color-brand-soft: #efecff;
-  --color-success: #087651;
+  --color-success: #066647;
   --color-warning: #834300;
-  --color-danger: #c1223d;
-  --color-info: #006c84;
+  --color-danger: #b51d37;
+  --color-info: #005e75;
   --color-purple: #7236ae;
   --color-on-brand: #ffffff;
 
@@ -49,6 +71,7 @@
 
 :root {
   color-scheme: light;
+
   --brand: var(--color-brand);
   --blue-ink: var(--color-brand-hover);
   --ink: var(--color-text-body);
@@ -82,7 +105,7 @@
 
 /* Include dashboard dialogs rendered outside the layout through portals. */
 :root:has(.dashboard-layout) {
-  --color-brand: var(--color-text-body);
+  --color-brand: var(--color-text-primary);
   --color-brand-hover: #303033;
   --color-brand-soft: #e7e7e8;
   --color-row-hover: #ededee;
@@ -91,8 +114,23 @@
 }
 
 @layer base {
+  :root {
+    --body-leading: 1.55;
+    --heading-leading: 1.3;
+    --control-leading: 1.45;
+  }
+
+  [lang='my'] {
+    --body-leading: 1.8;
+    --heading-leading: 1.55;
+    --control-leading: 1.65;
+  }
+
+  legend {
+    margin-bottom: calc(2 * var(--spacing));
+  }
   :is(input, textarea)::placeholder {
-    color: var(--color-muted-text);
+    color: var(--color-placeholder);
     opacity: 1;
   }
 
@@ -115,20 +153,51 @@
 
   body {
     margin: 0;
-    font-weight: 550;
-    line-height: 1.6;
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--body-leading);
   }
 
-  :is(h1, h2, h3, strong) {
-    font-weight: 700;
+  :is(h1, h2, h3, h4) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--heading-leading);
+    overflow-wrap: anywhere;
   }
-
-  :is(label, button, summary, a) {
-    font-weight: 600;
+  strong,
+  b {
+    font-weight: var(--font-weight-bold);
   }
-
-  button {
+  :is(label, legend, button, summary) {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--control-leading);
+  }
+  :is(input, select, textarea) {
+    font-weight: var(--font-weight-normal);
+  }
+  button,
+  summary {
     cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :is(th, td) {
+    padding: calc(3 * var(--spacing)) var(--spacing-panel);
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: var(--text-caption);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-label);
+    text-align: start;
+  }
+  td {
+    font-size: var(--text-sm);
+  }
+  :is(th, td).tabular-nums {
+    text-align: end;
   }
 
   a:focus-visible,
@@ -141,8 +210,68 @@
     outline-offset: 3px;
   }
 
+  :is(a, button, summary):lang(my) {
+    text-underline-offset: 0.35em;
+  }
   :lang(my) {
     overflow-wrap: anywhere;
-    line-height: 1.8;
+    letter-spacing: normal;
+  }
+}
+
+@layer components {
+  .type-page,
+  .type-section,
+  .type-subsection,
+  .type-card {
+    color: var(--color-text-primary);
+    line-height: var(--heading-leading);
+    font-weight: var(--font-weight-semibold);
+  }
+  .type-page {
+    font-size: var(--text-page);
+    font-weight: var(--font-weight-bold);
+  }
+  .type-section {
+    font-size: var(--text-section);
+  }
+  .type-subsection {
+    font-size: var(--text-lg);
+  }
+  .type-card {
+    font-size: var(--text-base);
+  }
+  .type-secondary {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--body-leading);
+  }
+  .field-control {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--spacing-control);
+    padding: calc(2 * var(--spacing)) calc(3 * var(--spacing));
+    background: var(--color-surface);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-ds-md);
+    color: var(--color-text-body);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--control-leading);
+  }
+  .field-control[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+  .field-control:disabled {
+    background: var(--secondary);
+    color: var(--color-disabled);
+  }
+  @media (width < 40rem) {
+    .type-page {
+      font-size: var(--text-2xl);
+    }
+    .field-control {
+      font-size: var(--text-base);
+    }
   }
 }
