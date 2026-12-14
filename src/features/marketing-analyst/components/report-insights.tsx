@@ -1,7 +1,7 @@
 import { Card } from '@/shared/components/ui/card'
 import { useCopy } from '../hooks/use-analyst'
 import type { AnalysisReport } from '../types/analysis.types'
-import { Lightbulb, MessageCircle, UserRound } from 'lucide-react'
+import { MessageCircle, UserRound } from 'lucide-react'
 import { EngagementHelp } from './video-preview'
 import { compactCount, percent } from '../utils/engagement'
 import { Evidence } from './evidence'
@@ -9,51 +9,6 @@ import { Evidence } from './evidence'
 export interface ReportProps {
   report: AnalysisReport
 }
-export function Recommendations({ report }: ReportProps) {
-  const { t, lang } = useCopy()
-  return (
-    <section className="space-y-4">
-      <div className="flex items-center gap-2 text-muted-text" aria-label={t('discovery')}>
-        <Lightbulb size={18} className="shrink-0 text-warning" />
-        <p>{report.recommendations[0]?.discovery[lang] ?? report.summary[lang]}</p>
-      </div>
-      <h2 className="text-xl font-semibold">{t('next')}</h2>
-      <div className="analyst-recommendations">
-        {report.recommendations.map((r) => (
-          <Card key={r.priority} className="flex min-w-0 flex-col gap-3 p-4">
-            <h3 className="flex items-center gap-2 text-base font-semibold">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-medium text-brand">
-                <span className="sr-only">{t('priority')}</span>
-                {r.priority}
-              </span>
-              {r.action[lang]}
-            </h3>
-            <p className="mb-auto text-muted-text">{r.idea[lang].split(/(?<=။)|(?<=\.) /)[0]}</p>
-            <details>
-              <summary className="text-[13px] font-medium text-brand">{t('details')}</summary>
-              <div className="space-y-2 pt-2">
-                <p>
-                  {r.discovery[lang]} {r.why[lang]}
-                </p>
-                <p>{r.idea[lang]}</p>
-                <span className="text-success">{t(r.effort)}</span>
-              </div>
-            </details>
-            {r.basis === 'hypothesis' && r.evidence.length > 0 && <span>{t('suggestion')}</span>}
-            <Evidence report={report} ids={r.evidence} />
-          </Card>
-        ))}
-      </div>
-      <details>
-        <summary className="font-medium">{t('extra')}</summary>
-        <div className="mt-4">
-          <CustomerInsights report={report} />
-        </div>
-      </details>
-    </section>
-  )
-}
-
 export function PopularContent({ report }: ReportProps) {
   const { t, lang } = useCopy()
   const max = Math.max(1, ...report.trends.map((x) => x.engagement ?? 0))

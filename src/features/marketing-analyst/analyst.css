@@ -6,8 +6,7 @@
   font-size: clamp(1.375rem, 2vw, 1.625rem);
   line-height: 1.55;
 }
-.analyst-videos,
-.analyst-recommendations {
+.analyst-videos {
   display: grid;
   gap: 1rem;
   grid-template-columns: minmax(0, 1fr);
@@ -22,8 +21,7 @@
     grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
     gap: 2rem;
   }
-  .analyst-videos,
-  .analyst-recommendations {
+  .analyst-videos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -191,5 +189,37 @@
   .analyst-heading .analyst-nav-link {
     font-size: 13px;
     padding-inline: 0.5rem;
+  }
+}
+
+.analyst-recommendations {
+  display: grid;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+.analyst-recommendations [aria-pressed='true'] {
+  background: var(--color-surface-shell);
+  font-weight: 700;
+}
+@container (min-width: 760px) {
+  .analyst-recommendations {
+    grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+    gap: 2rem;
+    max-width: 66rem;
+    margin-inline: auto;
+    padding-block: 2rem;
+  }
+  .analyst-recommendations > :last-child {
+    border-left: 1px solid var(--border);
+    padding-left: 2rem;
+  }
+}
+@container (max-width: 759px) {
+  .analyst-recommendations > :last-child {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .analyst-recommendations [aria-pressed='true'] svg {
+    rotate: 90deg;
   }
 }
