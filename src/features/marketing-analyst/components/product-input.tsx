@@ -29,16 +29,13 @@ export function ProductInput({ products = [] }: ShopDefaults) {
   }
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-baseline">
-        <label className="font-semibold" htmlFor="analyst-products">
-          {t('products')}
-        </label>{' '}
-        <span className="ml-2 text-caption font-normal text-muted-text">{t('required')}</span>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <label className="block font-semibold" htmlFor="analyst-products">
+        {t('products')}
+      </label>
+      <div>
         <Input
           id="analyst-products"
-          className="min-h-12 min-w-[min(100%,12rem)] flex-1"
+          className="min-h-12"
           maxLength={180}
           required
           {...register('products')}
@@ -50,11 +47,13 @@ export function ProductInput({ products = [] }: ShopDefaults) {
           <button
             type="button"
             title={t('chooseExample')}
-            className="flex min-h-control max-w-full items-center gap-1 rounded-ds-sm bg-surface-shell px-3 text-caption text-muted-text hover:bg-brand-soft hover:text-brand"
+            className="flex min-h-control max-w-full items-center gap-1 text-caption underline underline-offset-4"
             onClick={() => add(example)}
           >
             <Plus size={14} className="shrink-0" />
-            <span className="text-left">{example}</span>
+            <span className="text-left">
+              {t('example')} · {example}
+            </span>
           </button>
         )}
       </div>

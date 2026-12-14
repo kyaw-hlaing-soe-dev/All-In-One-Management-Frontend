@@ -42,7 +42,7 @@ it('uses shop defaults, keeps input on failure and recovers from empty results',
       </QueryClientProvider>
     </MemoryRouter>,
   )
-  expect(await screen.findByRole('radio', { name: 'Food' })).toBeChecked()
+  expect(await screen.findByRole('combobox', { name: 'Product category' })).toHaveValue('food')
   expect(screen.getByLabelText('Product name')).toHaveValue('လက်ဖက်')
   await user.click(screen.getByRole('button', { name: 'Analyze My Market' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Analysis could not finish')
