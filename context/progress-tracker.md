@@ -104,3 +104,7 @@ All 13 Playwright scenarios passed in installed Chrome using a temporary channel
 Removed suggested products and example placeholders. Owners can type directly or open their own catalog when multiple products are available. The existing single-product shop default remains. Category and product name now have equal dimensions side by side and stack at full width on phones. Four visible choices replace the objective dropdown. All topics remains the default. Management now matches the four other sidebar headings at weight 200.
 
 Installed Chrome passed all 15 scenarios. English and Myanmar checks measured equal field widths and heights at 320, 375, 768 and 1280 px, checked keyboard selection, preserved input after category changes and verified the selected objective in the resulting report. Lint, formatting, TypeScript, 22 Vitest tests, schema generation with no diff and production build passed. The existing Vite main chunk size warning remains.
+
+## Dashboard audit · 14 December 2026
+
+The dashboard shares a heading and empty dashed box with unfinished modules. The demo needs a daily summary, outstanding work and recent activity. Preserve the workspace navigation, language switch and tenant guard. Use explicitly labeled sample data and keep operational rows read-only until the order and inventory destinations support actions. Defer sales charts pending confirmed recognition rules.
