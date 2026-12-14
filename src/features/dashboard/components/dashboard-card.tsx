@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Card } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 
 interface DashboardCardProps {
   title: string
@@ -10,12 +10,12 @@ interface DashboardCardProps {
 
 export function DashboardCard({ title, icon: Icon, children }: DashboardCardProps) {
   return (
-    <Card className="p-panel only:col-span-full @4xl:p-5">
-      <h2 className="type-subsection mb-3 flex items-center gap-2">
+    <WorkspaceCard className="only:col-span-full">
+      <h2 className="type-subsection mb-3 font-bold flex items-center gap-2">
         <Icon aria-hidden size={20} className="shrink-0 text-text-secondary" />
         {title}
       </h2>
       {children}
-    </Card>
+    </WorkspaceCard>
   )
 }

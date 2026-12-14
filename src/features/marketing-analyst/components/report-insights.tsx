@@ -1,4 +1,4 @@
-import { Card } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import { EmptyState } from '@/shared/components/feedback/empty-state'
 import { useCopy } from '../hooks/use-analyst'
 import type { AnalysisReport } from '../types/analysis.types'
@@ -25,7 +25,11 @@ export function PopularContent({ report }: ReportProps) {
         {ranked.map((row, index) => {
           const example = report.videos.find((v) => row.evidence.includes(v.id))
           return (
-            <Card role="article" key={row.format.en} className="analyst-insight-card">
+            <WorkspaceCard
+              role="article"
+              key={row.format.en}
+              contentClassName="analyst-insight-card"
+            >
               <div className="space-y-2">
                 <h4 className="type-card font-bold">
                   {row.engagement !== null && (
@@ -53,7 +57,7 @@ export function PopularContent({ report }: ReportProps) {
                 </p>
                 <Evidence report={report} ids={row.evidence} />
               </div>
-            </Card>
+            </WorkspaceCard>
           )
         })}
       </div>
@@ -69,7 +73,11 @@ export function CustomerInsights({ report }: ReportProps) {
       <h3 className="type-subsection font-bold pt-3">{t('benefit2')}</h3>
       <div className="analyst-insight-list">
         {report.customers.map((row) => (
-          <Card role="article" key={row.discovery.en} className="analyst-insight-card">
+          <WorkspaceCard
+            role="article"
+            key={row.discovery.en}
+            contentClassName="analyst-insight-card"
+          >
             <div className="space-y-2">
               <h4 className="type-card font-bold">{row.discovery[lang]}</h4>
               <p className="text-caption text-muted-text">
@@ -96,7 +104,7 @@ export function CustomerInsights({ report }: ReportProps) {
                 <Evidence report={report} ids={row.evidence} />
               </details>
             </div>
-          </Card>
+          </WorkspaceCard>
         ))}
       </div>
     </section>
@@ -109,7 +117,7 @@ export function Competitors({ report }: ReportProps) {
   return (
     <div className="analyst-insight-list">
       {report.competitors.map((shop) => (
-        <Card role="article" key={shop.name} className="analyst-insight-card">
+        <WorkspaceCard role="article" key={shop.name} contentClassName="analyst-insight-card">
           <div className="space-y-3">
             <div className="min-w-0">
               <h3 className="type-card font-bold">{shop.name}</h3>
@@ -162,7 +170,7 @@ export function Competitors({ report }: ReportProps) {
               </p>
             </details>
           </div>
-        </Card>
+        </WorkspaceCard>
       ))}
     </div>
   )

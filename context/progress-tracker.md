@@ -126,3 +126,7 @@ Checked the production bundle for sample records. Lint, formatting, TypeScript, 
 ## Shared workspace header · 14 December 2026
 
 Dashboard and AI Marketing Analyst now use the shared PageHeader for the title, menu and controls. Removed the Analyst mobile positioning overrides. Both retain their own actions and the Analyst retains its simulated source disclosure. Chrome compared the bar, heading and menu geometry at 320, 375, 768 and 1280 px in English and Myanmar. All 21 Playwright tests and 25 unit tests passed, along with lint, formatting, TypeScript and build. The existing chunk size warning and unavailable local auth service remain.
+
+## Shared workspace cards
+
+Dashboard and AI Marketing Analyst use WorkspaceCard for consistent borders, corner radius, responsive padding and optional footer dividers. The Analyst retains its expandable help and video evidence. Lint, TypeScript, formatting, the production build, 25 unit tests and 16 Dashboard and Analyst browser tests passed. The existing build size warning remains.

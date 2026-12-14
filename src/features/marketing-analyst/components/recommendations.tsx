@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import { Button } from '@/shared/components/ui/button'
 import { useCopy } from '../hooks/use-analyst'
 import type { MarketingRecommendation } from '../types/analysis.types'
@@ -15,35 +15,39 @@ function RecommendationItem({
   const hasEvidence = item.evidence.length > 0
   return (
     <li>
-      <Card role="article" aria-label={item.action[lang]} className="shadow-sm">
-        <div className="space-y-3 p-panel sm:p-6">
-          <header className="space-y-1">
-            <h4 className="type-subsection font-bold">
-              {item.priority.toLocaleString(lang)}. {item.action[lang]}
-            </h4>
-            {item.basis === 'hypothesis' && (
-              <p className="text-caption text-warning">{t('suggestion')}</p>
-            )}
-            <p className="max-w-prose font-light text-text-secondary">
-              {!findings.includes(item.discovery[lang]) && item.discovery[lang] + ' '}
-              {item.why[lang]}
-            </p>
-          </header>
-          <p className="max-w-prose">
-            <strong className="block text-sm text-text-primary">{t('idea')}</strong>
-            {item.idea[lang]}
+      <WorkspaceCard
+        role="article"
+        aria-label={item.action[lang]}
+        contentClassName="space-y-3"
+        footer={
+          hasEvidence ? (
+            <div className="space-y-3 py-panel">
+              <p className="text-caption font-semibold text-text-secondary">
+                {t(report.source === 'demo' ? 'demoVideos' : 'evidence')}
+              </p>
+              <Evidence report={report} ids={item.evidence} featured />
+            </div>
+          ) : null
+        }
+      >
+        <header className="space-y-1">
+          <h4 className="type-subsection font-bold">
+            {item.priority.toLocaleString(lang)}. {item.action[lang]}
+          </h4>
+          {item.basis === 'hypothesis' && (
+            <p className="text-caption text-warning">{t('suggestion')}</p>
+          )}
+          <p className="max-w-prose font-light text-text-secondary">
+            {!findings.includes(item.discovery[lang]) && item.discovery[lang] + ' '}
+            {item.why[lang]}
           </p>
-        </div>
-        {hasEvidence && (
-          <div className="space-y-3 border-t p-panel sm:px-6">
-            <p className="text-caption font-semibold text-text-secondary">
-              {t(report.source === 'demo' ? 'demoVideos' : 'evidence')}
-            </p>
-            <Evidence report={report} ids={item.evidence} featured />
-          </div>
-        )}
+        </header>
+        <p className="max-w-prose">
+          <strong className="block text-sm text-text-primary">{t('idea')}</strong>
+          {item.idea[lang]}
+        </p>
         <span className="sr-only">{t(item.effort)}</span>
-      </Card>
+      </WorkspaceCard>
     </li>
   )
 }
@@ -60,7 +64,7 @@ export function Recommendations({ report }: ReportProps) {
 
   return (
     <div className="space-y-7 pt-3">
-      <Card className="space-y-2 border-0 bg-surface-shell p-panel sm:px-6">
+      <WorkspaceCard contentClassName="space-y-2">
         <h3 className="type-card font-bold">{t('discovery')}</h3>
         {findings.length > 0 && (
           <ul className="list-disc space-y-1 pl-5">
@@ -70,7 +74,7 @@ export function Recommendations({ report }: ReportProps) {
           </ul>
         )}
         {(!findings.length || report.source !== 'demo') && <p>{report.summary[lang]}</p>}
-      </Card>
+      </WorkspaceCard>
       {!!report.recommendations.length && (
         <section className="space-y-4">
           <h3 className="type-section font-bold">{t('next')}</h3>
