@@ -67,6 +67,20 @@ describe('DashboardLayout workspace navigation', () => {
     ).toBeVisible()
   })
 
+  it('opens the orders page from workspace navigation', async () => {
+    window.localStorage.setItem('landing-language', 'en')
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/app/demo/dashboard']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getAllByRole('link', { name: 'Orders' })[0])
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Orders' })).toBeVisible()
+  })
+
   it('renders unavailable page for unknown business or module', () => {
     window.localStorage.setItem('landing-language', 'en')
     render(

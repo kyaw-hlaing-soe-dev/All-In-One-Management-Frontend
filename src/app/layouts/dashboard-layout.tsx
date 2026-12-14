@@ -20,6 +20,10 @@ const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
 }))
 
+const OrdersPage = lazy(async () => ({
+  default: (await import('@/features/orders')).OrdersPage,
+}))
+
 export function DashboardLayout() {
   const { businessId, module } = useParams()
   const { lang, toggleLanguage } = useLanguage()
@@ -143,6 +147,10 @@ export function DashboardLayout() {
               key={businessId}
               businessId={businessId}
             />
+          </Suspense>
+        ) : module === 'orders' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <OrdersPage key={businessId} businessId={businessId} />
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />
