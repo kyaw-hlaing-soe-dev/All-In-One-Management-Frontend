@@ -24,4 +24,5 @@ For each phase record objective, touched paths, checks, results and unresolved f
 ## Phase 5 demo
 
 - [x] Deliver bilingual Analyst configuration, simulated research, evidence, recommendations and workspace-scoped saved reports and videos.
+- [x] Simplify the Analyst form and show one recommendation with its evidence at a time. Check bilingual typography, contrast, keyboard navigation and mobile layouts in Chrome.
 - [ ] Connect approved catalog defaults and authenticated NestJS research, report and reference operations when the server contract is available. Verify permission failures, timeouts and retention with staging data.
