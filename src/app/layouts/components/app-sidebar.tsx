@@ -37,8 +37,7 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
         <div key={group.en} className="space-y-0.5 border-t border-border-card py-3">
           <h2
             className={cn(
-              'px-2.5 pb-1 text-caption text-text-secondary',
-              group.en === 'Management' ? 'font-semibold' : 'font-extralight',
+              'px-2.5 pb-1 text-caption font-extralight text-text-secondary',
               labelClass,
             )}
           >

@@ -46,23 +46,16 @@ for (const lang of ['en', 'my']) {
       const section = sidebar.locator('h2').first()
       await expect(section).toHaveCSS('opacity', '1')
       await expect(sidebar).toHaveCSS('width', '272px')
-      for (const name of ['Overview', 'Sales & Operations', 'Telegram', 'Marketing'].map(
-        (name, index) =>
-          lang === 'en'
-            ? name
-            : ['အနှစ်ချုပ်', 'အရောင်းနှင့် လုပ်ငန်းများ', 'Telegram', 'စျေးကွက်ရှာဖွေရေး'][index],
-      )) {
+      const groups =
+        lang === 'en'
+          ? ['Overview', 'Sales & Operations', 'Telegram', 'Marketing', 'Management']
+          : ['အနှစ်ချုပ်', 'အရောင်းနှင့် လုပ်ငန်းများ', 'Telegram', 'စျေးကွက်ရှာဖွေရေး', 'စီမံခန့်ခွဲရေး']
+      for (const name of groups) {
         await expect(sidebar.getByRole('heading', { name, exact: true })).toHaveCSS(
           'font-weight',
           '200',
         )
       }
-      await expect(
-        sidebar.getByRole('heading', {
-          name: lang === 'en' ? 'Management' : 'စီမံခန့်ခွဲရေး',
-          exact: true,
-        }),
-      ).toHaveCSS('font-weight', '600')
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       expect(await contrast(section)).toBeGreaterThanOrEqual(7)
       expect(await contrast(sidebar.locator('[aria-current="page"]'))).toBeGreaterThanOrEqual(7)
