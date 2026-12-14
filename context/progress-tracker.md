@@ -56,3 +56,15 @@ Audited the demo at 05d1867. Preserve Home or focused New Analysis → category,
 The main finding is absent when recommendations exist. Report dates and source are collapsed, mobile sections scroll out of sight, format metrics appear twice and competitor numbers precede advice. Home repeats the latest report, the example covers the input and compact video actions hide their names. The loading skeleton suggests content unrelated to the current step.
 
 Use the existing light surfaces, Roboto and Noto Sans Myanmar roles. Keep the form left aligned beside one sample or latest report. Lead the overview with the finding and three choices, then show the selected filming idea and matching clips. Put comparison details after practical guidance. Verify both languages, small screens, failure recovery, persistence and focus in Chrome.
+
+## Minimal Analyst workspace — 14 December 2026
+
+On `feat/marketing-analysis`, Home shows the quick form beside a sample or up to three recent reports. Product suggestions no longer cover the input. The focused route, defaults, optional source validation and simulated stages remain available. History groups rename and confirmed deletion under report actions. Bookmarks remain independent.
+
+The overview shows up to three distinct discoveries in recommendation order, excluding hypotheses. The first three actions are visible, with one filming example and its evidence in focus. Format comparisons rank the supplied average engagement values within the sample. Customer questions sit beside suggested responses. Competitor statistics expand on request. Report sections, sorting and filters survive saving. Demo illustrations open analysis and only validated original URLs enable watch and copy. The service, schemas, hooks, storage keys and routes are unchanged.
+
+The four sidebar group headings requested by the owner use weight 200. Management remains 600 and body text remains 400. Both bundled WOFF2 variable fonts have a 100–900 weight axis with default 400. Chrome verified loaded fonts, weight and contrast. Visual review caught wrapping in the Myanmar header at 375 and 768 px. The revised header keeps the title together at both widths.
+
+Passed lint, format check, TypeScript, 22 Vitest tests, schema regeneration with no generated diff and production build. Installed Chrome passed all 12 Playwright scenarios against localhost:5173 using a temporary channel configuration. English and Myanmar checks covered 375–1440 px and reduced desktop viewports. Added checks for extra actions without evidence, hidden competitor metrics, drawer return, history actions and rapid filter then sort followed by section changes, save and reload.
+
+The existing main chunk warning remains (650.94 kB minified). The demo uses simulated research. Physical devices, live retrieval and authenticated business profile integration remain unverified.
