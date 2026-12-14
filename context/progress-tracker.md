@@ -48,3 +48,21 @@ The home screen opens sample clips without leaving the form. The new analysis fo
 Roboto and Noto Sans Myanmar variable fonts ship with the app. Dashboard controls use the neutral theme. Chrome tested the landing, login, registration, missing page, dashboard and new analysis routes in English and Myanmar at 375 and 1280 px. Checks cover loaded fonts, chosen text weights, contrast on representative controls and viewport width. The Myanmar fashion example also passed switching between sizing, price and stock, inspecting the matching video and returning keyboard focus.
 
 TypeScript, lint, formatting, 21 Vitest tests, 11 Playwright tests in installed Google Chrome and the production build passed. The main JavaScript chunk remains above the Vite warning threshold. Font installation reported the existing openapi-typescript peer range for TypeScript 5 with TypeScript 6 installed. Physical phone testing and live research remain outstanding.
+
+## Marketing Planner local workflow — 14 December 2026
+
+Connected the Planner dashboard to local mock plans scoped by business ID. Summary cards filter saved and draft plans or open the Content Calendar. The create form validates goal, mock product, platform and duration. Deterministic sample generation opens an editable review. Saving persists a draft without scheduling its content; schedule confirmation changes the plan and content statuses. The week and month calendar shows confirmed content and supports viewing, editing, rescheduling and marking posts as posted. English and Myanmar resources are registered. No backend or AI API is called.
+
+The full Vitest suite (25 tests), lint, typecheck, formatting and production build passed. Build still reports the existing unresolved Fontsource path and main-bundle size warnings. Manual browser review at mobile and desktop sizes remains outstanding.
+
+## Marketing Planner editing controls — 14 December 2026
+
+Added confirmation before deleting a plan or clearing business-scoped demo data. Saved plans can remove individual content items. Regenerate Plan creates a different mock strategy and content; Regenerate Content keeps the strategy and replaces content. Both regeneration actions preserve the current content count, so removed items do not return. Persisted plan edits flow through to the calendar, which contains confirmed scheduled content only. Older localStorage plans default their generation counter to zero.
+
+The focused Planner suite (8 tests), full Vitest suite (29 tests), lint, typecheck, formatting, production build and `git diff --check` passed. Build continues to report unresolved Fontsource asset paths and the existing large main bundle. Manual browser review remains outstanding.
+
+## Marketing Planner content detail layout — 14 December 2026
+
+Reworked generated content details into compact, responsive two-column sections with a single-column mobile layout. Post copy is readable by default; each post has its own Edit and Save controls for the idea, caption, tags, guidance and posting date/time. Mock posts now include localized reasons, creation steps, shot structures, practical tips and calls to action tailored to the post idea. Loading older localStorage plans fills missing guidance from their existing content idea while retaining IDs, statuses, captions and dates.
+
+The focused Planner suite (10 tests), full Vitest suite (31 tests), lint, typecheck, formatting, production build and `git diff --check` passed. Build continues to report unresolved Fontsource asset paths and the large main bundle. Manual browser review remains outstanding.
