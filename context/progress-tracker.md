@@ -136,3 +136,9 @@ Dashboard and AI Marketing Analyst use WorkspaceCard for consistent borders, cor
 The Marketing route now renders a bilingual overview for shop-owned TikTok videos using PageHeader, WorkspaceCard, Select, Dialog and shared feedback components. URL parameters retain period, metric and sort. The chart loads only for daily measurements. The page accepts business-scoped data and shows a disconnected state until an authorized account and performance API are available. The current contract lacks these endpoints. Only browser tests supply sample performance records.
 
 Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome tests across Performance Analytics, Dashboard, Analyst and the landing flow passed. Verified English and Myanmar at 320, 375, 768, 1024, 1280 and 1440 px, missing values, chart selection, sorting, expansion, drawer focus, loading, empty and retry states. The main bundle size warning persists. The local auth proxy was unavailable during the cross-business check.
+
+## Products and inventory preview
+
+The bilingual demo keeps sample records in memory until reload. Each SKU represents a variant. Purchase orders and sales each handle one SKU at a time. Reservations hold units until cancellation or sale completion. Receipts and return decisions update the original warehouse balances. Reorder alerts use the selected location scope. Code 39 lookup accepts keyboard scanner input. Physical scanners remain unverified.
+
+All 28 unit tests and four Chrome inventory tests passed, including English and Myanmar at 375 and 1280 px, duplicate SKU prevention, box receiving, sale completion and restocking. TypeScript, targeted lint and production build passed. The existing main bundle size warning remains. Live synchronization, durable writes and production order integration require backend operations absent from the current contract.

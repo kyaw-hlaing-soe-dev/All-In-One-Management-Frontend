@@ -12,6 +12,10 @@ import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
 
+const InventoryPage = lazy(async () => ({
+  default: (await import('@/features/products')).InventoryPage,
+}))
+
 const PerformancePage = lazy(async () => ({
   default: (await import('@/features/performance-analytics')).PerformancePage,
 }))
@@ -64,6 +68,7 @@ export function DashboardLayout() {
   }
 
   const hasPageHeader =
+    module === 'products' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
     module === 'ai-marketing-analyst'
@@ -126,6 +131,10 @@ export function DashboardLayout() {
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
         {module === 'dashboard' ? (
           <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
+        ) : module === 'products' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <InventoryPage title={page[lang]} menuButton={menuButton} />
+          </Suspense>
         ) : module === 'performance-analytics' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <PerformancePage

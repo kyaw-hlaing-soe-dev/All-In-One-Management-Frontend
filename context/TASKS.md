@@ -38,3 +38,8 @@ For each phase record objective, touched paths, checks, results and unresolved f
 
 - [x] Build and verify the bilingual performance overview, daily chart, video ranking, drawer and format comparison with isolated browser fixtures.
 - [ ] Connect authenticated shop TikTok data when the API supports account linking, period totals, daily measurements and per-video results.
+
+## Products and inventory preview
+
+- [x] Exercise catalog, warehouse stock, purchasing, sales and returns at /app/demo/products.
+- [ ] Connect business-scoped inventory, supplier, PO, sale and RMA operations after the backend publishes its contract. Verify permissions, concurrency and idempotency.
