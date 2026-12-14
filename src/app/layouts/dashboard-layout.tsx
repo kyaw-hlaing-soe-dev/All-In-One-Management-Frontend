@@ -1,3 +1,4 @@
+import { BusinessProfilePage, useBusinessProfile } from '@/features/business-profile'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { useTranslation } from 'react-i18next'
@@ -32,6 +33,12 @@ export function DashboardLayout() {
   const page = findDestination(module)
   const isValidWorkspace = Boolean(page && businessId === appConfig.demoBusinessId)
 
+  const profile = useBusinessProfile(
+    businessId ?? '',
+    isValidWorkspace && (module === 'ai-marketing-analyst' || module === 'dashboard'),
+  )
+  const shop = profile.data
+
   useEffect(() => {
     drawerRef.current?.close?.()
     if (isValidWorkspace && page) {
@@ -64,6 +71,7 @@ export function DashboardLayout() {
   }
 
   const hasPageHeader =
+    module === 'business-profile' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
     module === 'ai-marketing-analyst'
@@ -125,7 +133,19 @@ export function DashboardLayout() {
       <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
         {module === 'dashboard' ? (
-          <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
+          <DashboardPage
+            shop={shop ?? undefined}
+            title={page[lang]}
+            menuButton={menuButton}
+            lang={lang}
+          />
+        ) : module === 'business-profile' ? (
+          <BusinessProfilePage
+            key={businessId}
+            title={page[lang]}
+            menuButton={menuButton}
+            businessId={businessId}
+          />
         ) : module === 'performance-analytics' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <PerformancePage
@@ -138,11 +158,20 @@ export function DashboardLayout() {
           </Suspense>
         ) : module === 'ai-marketing-analyst' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <MarketingAnalystPage
-              menuButton={menuButton}
-              key={businessId}
-              businessId={businessId}
-            />
+            {profile.isPending ? (
+              <LoadingState label={page[lang]} />
+            ) : (
+              <MarketingAnalystPage
+                shop={
+                  shop
+                    ? { category: shop.category, products: shop.products.map((item) => item.name) }
+                    : undefined
+                }
+                menuButton={menuButton}
+                key={businessId}
+                businessId={businessId}
+              />
+            )}
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />

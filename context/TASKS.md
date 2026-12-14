@@ -38,3 +38,8 @@ For each phase record objective, touched paths, checks, results and unresolved f
 
 - [x] Build and verify the bilingual performance overview, daily chart, video ranking, drawer and format comparison with isolated browser fixtures.
 - [ ] Connect authenticated shop TikTok data when the API supports account linking, period totals, daily measurements and per-video results.
+
+## Business Profile
+
+- [x] Deliver bilingual demo profile setup, edits, optional logo, products, contacts and links. Verify local storage recovery and Dashboard and Analyst integration.
+- [ ] Connect authenticated profile reads, updates and logo storage after backend support and capability checks are available.
