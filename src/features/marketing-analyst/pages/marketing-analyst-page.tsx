@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { Notification } from '../components/notification'
-import { sampleReport } from '../mocks/analysis.mock'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import { AnalystHeader } from '../components/analyst-header'
 import { Button } from '@/shared/components/ui/button'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
@@ -25,9 +25,7 @@ function Research({ businessId, shop }: Props) {
   const [params, setParams] = useSearchParams()
   const view = params.get('view')
   const active = view === 'result'
-  const [sample] = useState(() => sampleReport(businessId))
   const { start, job, failed } = useResearch(businessId)
-  if (view === 'sample') return <AnalysisReportPage report={sample} />
   if (active && job?.report) {
     if (!job.report.videos.length && !job.report.references.length) {
       return (
@@ -59,7 +57,7 @@ function Research({ businessId, shop }: Props) {
       }}
     />
   )
-  if (view === 'new') return <section className="mx-auto max-w-xl pt-4 sm:pt-12">{form}</section>
+  if (view === 'new') return <WorkspaceCard className="mx-auto max-w-xl">{form}</WorkspaceCard>
   if (active && failed)
     return (
       <section className="mx-auto max-w-xl space-y-4">
@@ -69,10 +67,10 @@ function Research({ businessId, shop }: Props) {
           retryLabel={t('retry')}
           onRetry={() => start.variables && start.mutate(start.variables)}
         />
-        {form}
+        <WorkspaceCard>{form}</WorkspaceCard>
       </section>
     )
-  return <AnalystHome sample={sample}>{form}</AnalystHome>
+  return <AnalystHome>{form}</AnalystHome>
 }
 
 function AnalystView(props: Props) {
@@ -82,7 +80,18 @@ function AnalystView(props: Props) {
   const id = params.get('report')
   if (id) {
     const report = library.reports.find((r) => r.id === id)
-    return report ? <AnalysisReportPage report={report} /> : <EmptyState title={t('missing')} />
+    return report ? (
+      <AnalysisReportPage report={report} />
+    ) : (
+      <EmptyState
+        title={t('missing')}
+        action={
+          <Button asChild>
+            <Link to="?view=history">{t('history')}</Link>
+          </Button>
+        }
+      />
+    )
   }
   switch (params.get('view')) {
     case 'history':
@@ -94,35 +103,39 @@ function AnalystView(props: Props) {
   }
 }
 
-export function MarketingAnalystPage(props: Props) {
+export function MarketingAnalystPage({ menuButton, ...props }: Props & { menuButton?: ReactNode }) {
   const { query, change } = useLibrary(props.businessId)
   const { t } = useCopy()
   return (
-    <div className="analyst mx-auto max-w-[1320px] space-y-6 pb-12 [overflow-wrap:anywhere]">
-      <AnalystHeader />
-      {query.isPending ? (
-        <LoadingState label={t('loading')} />
-      ) : query.isError ? (
-        <ErrorState
-          title={t('storage')}
-          description={t('check')}
-          retryLabel={t('retry')}
-          onRetry={() => void query.refetch()}
-        />
-      ) : (
-        <LibraryContext.Provider value={{ library: query.data, change }}>
-          {change.isError && (
+    <>
+      <AnalystHeader menuButton={menuButton} />
+      <div className="p-panel md:p-6">
+        <div className="analyst mx-auto max-w-[1320px] space-y-6 pb-12 [overflow-wrap:anywhere]">
+          {query.isPending ? (
+            <LoadingState label={t('loading')} />
+          ) : query.isError ? (
             <ErrorState
-              title={t('write')}
+              title={t('storage')}
               description={t('check')}
               retryLabel={t('retry')}
-              onRetry={() => change.variables && change.mutate(change.variables)}
+              onRetry={() => void query.refetch()}
             />
+          ) : (
+            <LibraryContext.Provider value={{ library: query.data, change }}>
+              {change.isError && (
+                <ErrorState
+                  title={t('write')}
+                  description={t('check')}
+                  retryLabel={t('retry')}
+                  onRetry={() => change.variables && change.mutate(change.variables)}
+                />
+              )}
+              <AnalystView {...props} />
+              <Notification />
+            </LibraryContext.Provider>
           )}
-          <AnalystView {...props} />
-          <Notification />
-        </LibraryContext.Provider>
-      )}
-    </div>
+        </div>
+      </div>
+    </>
   )
 }

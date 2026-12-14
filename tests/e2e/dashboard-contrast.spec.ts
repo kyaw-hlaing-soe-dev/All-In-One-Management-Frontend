@@ -46,6 +46,16 @@ for (const lang of ['en', 'my']) {
       const section = sidebar.locator('h2').first()
       await expect(section).toHaveCSS('opacity', '1')
       await expect(sidebar).toHaveCSS('width', '272px')
+      const groups =
+        lang === 'en'
+          ? ['Overview', 'Sales & Operations', 'Telegram', 'Marketing', 'Management']
+          : ['အနှစ်ချုပ်', 'အရောင်းနှင့် လုပ်ငန်းများ', 'Telegram', 'စျေးကွက်ရှာဖွေရေး', 'စီမံခန့်ခွဲရေး']
+      for (const name of groups) {
+        await expect(sidebar.getByRole('heading', { name, exact: true })).toHaveCSS(
+          'font-weight',
+          '200',
+        )
+      }
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       expect(await contrast(section)).toBeGreaterThanOrEqual(7)
       expect(await contrast(sidebar.locator('[aria-current="page"]'))).toBeGreaterThanOrEqual(7)
@@ -63,7 +73,9 @@ for (const lang of ['en', 'my']) {
       await expect(product).toHaveCSS('font-weight', '400')
       await expect(page.locator('main h1')).toHaveCSS('font-size', '28px')
       await expect(page.locator('main h2').first()).toHaveCSS('font-size', '22px')
-      await expect(page.locator('main h2').first()).toHaveCSS('font-weight', '600')
+      await expect(page.locator('main h2').first()).toHaveCSS('font-weight', '700')
+      await expect(page.locator('main h2 + p')).toHaveCount(0)
+      await expect(page.locator('label[for="analyst-products"]')).toHaveCSS('font-weight', '600')
       expect(await contrast(product, undefined, 'borderTopColor')).toBeGreaterThanOrEqual(3)
       await page.keyboard.press('Tab')
       await product.focus()
@@ -85,6 +97,16 @@ for (const lang of ['en', 'my']) {
         lang,
       )
       await page.emulateMedia({ colorScheme: 'dark' })
+      test.setTimeout(120000)
+      await page.goto('/app/demo/ai-marketing-analyst')
+      await page.locator('#analyst-category').selectOption('fashion')
+      await page.locator('#analyst-products').fill('T-shirt')
+      await page.locator('form button[type=submit]').click()
+      await page
+        .getByRole('button', { name: lang === 'en' ? 'Save report' : 'သိမ်းမယ်', exact: true })
+        .click()
+      await expect(page).toHaveURL(/report=/)
+      const reportPath = page.url().split('&section=')[0]
       const routes = [
         '/',
         '/login',
@@ -92,15 +114,15 @@ for (const lang of ['en', 'my']) {
         '/missing-page',
         '/app/demo/dashboard',
         '/app/demo/ai-marketing-analyst?view=new',
-        '/app/demo/ai-marketing-analyst?view=sample',
-        '/app/demo/ai-marketing-analyst?view=sample&section=videos',
-        '/app/demo/ai-marketing-analyst?view=sample&section=interests',
-        '/app/demo/ai-marketing-analyst?view=sample&section=shops',
-        '/app/demo/ai-marketing-analyst?view=sample&section=popular',
+        reportPath,
+        reportPath + '&section=videos',
+        reportPath + '&section=interests',
+        reportPath + '&section=shops',
+        reportPath + '&section=popular',
       ]
-      test.setTimeout(90000)
+
       // 720 x 450 and 512 x 384 model desktop reflow at 200% browser zoom.
-      for (const width of [375, 390, 768, 1024, 1440, 720, 512]) {
+      for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 720, 512]) {
         await page.setViewportSize({
           width,
           height: width === 720 ? 450 : width === 512 ? 384 : 850,
@@ -109,7 +131,7 @@ for (const lang of ['en', 'my']) {
           await page.goto(path)
           await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
           const heading = page.locator('main').getByRole('heading').first()
-          if (path.includes('view=sample'))
+          if (path.includes('report='))
             await expect(page.locator('main nav').last().getByRole('button')).toHaveCount(5)
           await expect(heading).toBeVisible()
           await expect(page.locator('body')).toHaveCSS('font-weight', '400')
@@ -125,7 +147,7 @@ for (const lang of ['en', 'my']) {
             await page.locator('html').evaluate((el) => el.scrollWidth <= el.clientWidth),
             path,
           ).toBe(true)
-          if (width === 375 || (width === 768 && path.includes('sample')))
+          if (width === 375 || (width === 768 && path.includes('report=')))
             await page.screenshot({
               path: testInfo.outputPath('page-' + width + '-' + index + '.png'),
             })

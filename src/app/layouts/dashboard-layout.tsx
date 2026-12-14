@@ -7,10 +7,14 @@ import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
 import { APP_PATHS } from '@/app/router/paths'
 import { findDestination } from '@/app/router/navigation'
-import { WorkspaceModulePage } from '@/features/dashboard'
+import { DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
+
+const PerformancePage = lazy(async () => ({
+  default: (await import('@/features/performance-analytics')).PerformancePage,
+}))
 
 const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
@@ -63,6 +67,23 @@ export function DashboardLayout() {
     return <NotFoundPage />
   }
 
+  const hasPageHeader =
+    module === 'performance-analytics' ||
+    module === 'dashboard' ||
+    module === 'ai-marketing-analyst'
+  const menuButton = (
+    <button
+      ref={openerRef}
+      type="button"
+      aria-label={t('workspaceNav')}
+      aria-haspopup="dialog"
+      onClick={() => drawerRef.current?.showModal?.()}
+      className="relative z-[1] inline-grid min-h-9 min-w-9 shrink-0 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)] md:hidden"
+    >
+      <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
+    </button>
+  )
+
   return (
     <div className="dashboard-layout grid min-h-dvh grid-cols-[minmax(0,1fr)] bg-[var(--color-surface-subtle)] text-body text-text-body md:grid-cols-[68px_minmax(0,1fr)] md:[@media(hover:none)]:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="group sticky top-0 z-10 hidden h-dvh w-[68px] self-start overflow-hidden border-r border-border-card bg-[var(--color-surface-shell)] motion-safe:transition-[width] duration-200 hover:w-[272px] has-[:focus-visible]:w-[272px] [@media(hover:none)]:w-[272px] md:flex md:flex-col">
@@ -105,21 +126,27 @@ export function DashboardLayout() {
         <SidebarControls lang={lang} onToggleLanguage={toggleLanguage} />
       </dialog>
 
-      <main className="min-w-0 p-panel md:p-6">
-        <button
-          ref={openerRef}
-          type="button"
-          aria-label={t('workspaceNav')}
-          aria-haspopup="dialog"
-          onClick={() => drawerRef.current?.showModal?.()}
-          className="relative z-[1] mb-3 inline-grid min-h-9 min-w-9 place-items-center rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface)] hover:bg-[var(--pale)] md:hidden"
-        >
-          <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
-        </button>
-
-        {module === 'ai-marketing-analyst' ? (
+      <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
+        {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
+        {module === 'dashboard' ? (
+          <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
+        ) : module === 'performance-analytics' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <MarketingAnalystPage key={businessId} businessId={businessId} />
+            <PerformancePage
+              key={businessId}
+              businessId={businessId}
+              title={page[lang]}
+              menuButton={menuButton}
+              lang={lang}
+            />
+          </Suspense>
+        ) : module === 'ai-marketing-analyst' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <MarketingAnalystPage
+              menuButton={menuButton}
+              key={businessId}
+              businessId={businessId}
+            />
           </Suspense>
         ) : module === 'ai-marketing-planner' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>

@@ -25,4 +25,16 @@ For each phase record objective, touched paths, checks, results and unresolved f
 
 - [x] Deliver bilingual Analyst configuration, simulated research, evidence, recommendations and workspace-scoped saved reports and videos.
 - [x] Simplify the Analyst form and show one recommendation with its evidence at a time. Check bilingual typography, contrast, keyboard navigation and mobile layouts in Chrome.
+- [x] Refine the Analyst briefing, video evidence, recent reports and saved items. Verify responsive Myanmar typography, progressive disclosure and filter persistence in Chrome.
+- [x] Remove the preset report, group recommendations and clips in cards and verify bilingual type weights, bookmarks and narrow phone layouts.
 - [ ] Connect approved catalog defaults and authenticated NestJS research, report and reference operations when the server contract is available. Verify permission failures, timeouts and retention with staging data.
+
+## Phase 7 demo
+
+- [x] Show a bilingual dashboard with a top bar and responsive cards. Keep sample business records in tests only.
+- [ ] Confirm sales recognition and connect authorized business metrics and operational workflows before enabling live data, charts or task links.
+
+## Performance Analytics
+
+- [x] Build and verify the bilingual performance overview, daily chart, video ranking, drawer and format comparison with isolated browser fixtures.
+- [ ] Connect authenticated shop TikTok data when the API supports account linking, period totals, daily measurements and per-video results.

@@ -66,3 +66,90 @@ The focused Planner suite (8 tests), full Vitest suite (29 tests), lint, typeche
 Reworked generated content details into compact, responsive two-column sections with a single-column mobile layout. Post copy is readable by default; each post has its own Edit and Save controls for the idea, caption, tags, guidance and posting date/time. Mock posts now include localized reasons, creation steps, shot structures, practical tips and calls to action tailored to the post idea. Loading older localStorage plans fills missing guidance from their existing content idea while retaining IDs, statuses, captions and dates.
 
 The focused Planner suite (10 tests), full Vitest suite (31 tests), lint, typecheck, formatting, production build and `git diff --check` passed. Build continues to report unresolved Fontsource asset paths and the large main bundle. Manual browser review remains outstanding.
+## Analyst design review — 14 December 2026
+
+Audited the demo at 05d1867. Preserve Home or focused New Analysis → category, products and objective → optional inputs → simulated polling → result or retry. Keep sample access, all five report sections, keyboard drawer return, video filtering and sorting, independent bookmarks, report save, rename and confirmed deletion. The demo stores reports per business on this device. Supplied links are separate from evidence.
+
+The main finding is absent when recommendations exist. Report dates and source are collapsed, mobile sections scroll out of sight, format metrics appear twice and competitor numbers precede advice. Home repeats the latest report, the example covers the input and compact video actions hide their names. The loading skeleton suggests content unrelated to the current step.
+
+Use the existing light surfaces, Roboto and Noto Sans Myanmar roles. Keep the form left aligned beside one sample or latest report. Lead the overview with the finding and three choices, then show the selected filming idea and matching clips. Put comparison details after practical guidance. Verify both languages, small screens, failure recovery, persistence and focus in Chrome.
+
+## Minimal Analyst workspace — 14 December 2026
+
+On `feat/marketing-analysis`, Home shows the quick form beside a sample or up to three recent reports. Product suggestions no longer cover the input. The focused route, defaults, optional source validation and simulated stages remain available. History groups rename and confirmed deletion under report actions. Bookmarks remain independent.
+
+The overview shows up to three distinct discoveries in recommendation order, excluding hypotheses. The first three actions are visible, with one filming example and its evidence in focus. Format comparisons rank the supplied average engagement values within the sample. Customer questions sit beside suggested responses. Competitor statistics expand on request. Report sections, sorting and filters survive saving. Demo illustrations open analysis and only validated original URLs enable watch and copy. The service, schemas, hooks, storage keys and routes are unchanged.
+
+The four sidebar group headings requested by the owner use weight 200. Management remains 600 and body text remains 400. Both bundled WOFF2 variable fonts have a 100–900 weight axis with default 400. Chrome verified loaded fonts, weight and contrast. Visual review caught wrapping in the Myanmar header at 375 and 768 px. The revised header keeps the title together at both widths.
+
+Passed lint, format check, TypeScript, 22 Vitest tests, schema regeneration with no generated diff and production build. Installed Chrome passed all 12 Playwright scenarios against localhost:5173 using a temporary channel configuration. English and Myanmar checks covered 375–1440 px and reduced desktop viewports. Added checks for extra actions without evidence, hidden competitor metrics, drawer return, history actions and rapid filter then sort followed by section changes, save and reload.
+
+The existing main chunk warning remains (650.94 kB minified). The demo uses simulated research. Physical devices, live retrieval and authenticated business profile integration remain unverified.
+
+## Analyst presentation reset — review of 9000213
+
+The six large category tiles and parallel sample panel compete with the product field. On a phone the owner has to move past three recommendation selectors before seeing how to film anything. Selecting another title replaces the evidence and prevents comparison. Library rows show save controls below each small poster. Drawer advice is squeezed beside the poster. The tablet layout spreads related text across the viewport.
+
+Keep demo isolation, the focused category-first route, shop defaults, optional validation, real polling stages, recovery, URL sections and filters, independent bookmarks, source handling, history actions and keyboard dismissal. Use a single reading column and retain the existing neutral theme and font roles.
+
+```text
+Home                             Report
+Title   History   Saved          Product        New   Save
+Question and explanation         Date, source, scope
+Category / Product               Five section links
+Objective                        Three short findings
+Optional settings                1. Action
+Analyze                             Why and filming example
+Sample or recent reports            Linked clips and bookmarks
+Saved inspiration                2. Action …
+```
+
+On phones stack the fields and let each action flow into its own clips. Use a wider poster grid only for browsing. Check that a first-time owner can begin without visiting a second page and can read all three actions without switching panels.
+
+## Analyst cards and typography — 14 December 2026
+
+The final design supersedes the preset report in the wireframe above. Home renders a single quick analysis card with recent reports and saved inspiration only when available. The former `?view=sample` path falls through to Home. Existing saves remain available. A new visit has no implicit category unless the shop supplies one. Demo jobs and their source labels remain unchanged.
+
+The overview keeps three actions visible, each with a reason, filming example, related clips and direct bookmarks in the same card. Additional actions expand. Content, customer and competitor cards share the existing surface, border and radius tokens. The library uses portrait posters. The drawer puts advice below the preview. Analyst headings use weight 700 and introductory copy and recommendation reasons use 300. Body text remains 400 and form labels 600. No global changes were necessary.
+
+Compared Chrome screenshots at 375 and 1280 px across 15 states before and after the redesign. Refined the title and filters at 320 px and moved New Analysis beside the library heading. A separate Chrome run checked the complete journey at 320, 375, 390, 430, 768, 1024, 1280 and 1440 px without horizontal overflow. English and Myanmar Playwright checks verify rendered weights and generate a report through the form. Browser coverage includes saving directly from a recommendation, preserving the draft on drawer close and copying a supplied URL with a stub clipboard.
+
+All 13 Playwright scenarios passed in installed Chrome using a temporary channel configuration. Lint, formatting, TypeScript, 22 Vitest tests, schema regeneration with no diff and production build passed. Vite still warns about the main chunk (651.16 kB minified). Live retrieval, physical phones and real system clipboard permissions were not tested.
+
+## Product entry and focus selection — 14 December 2026
+
+Removed suggested products and example placeholders. Owners can type directly or open their own catalog when multiple products are available. The existing single-product shop default remains. Category and product name now have equal dimensions side by side and stack at full width on phones. Four visible choices replace the objective dropdown. All topics remains the default. Management now matches the four other sidebar headings at weight 200.
+
+Installed Chrome passed all 15 scenarios. English and Myanmar checks measured equal field widths and heights at 320, 375, 768 and 1280 px, checked keyboard selection, preserved input after category changes and verified the selected objective in the resulting report. Lint, formatting, TypeScript, 22 Vitest tests, schema generation with no diff and production build passed. The existing Vite main chunk size warning remains.
+
+## Dashboard audit · 14 December 2026
+
+The dashboard shares a heading and empty dashed box with unfinished modules. The demo needs a daily summary, outstanding work and recent activity. Preserve the workspace navigation, language switch and tenant guard. Use explicitly labeled sample data and keep operational rows read-only until the order and inventory destinations support actions. Defer sales charts pending confirmed recognition rules.
+
+## Dashboard demo · 14 December 2026
+
+On `feat/dashboard`, the workspace layout now renders `src/features/dashboard` at `/app/demo/dashboard`. English and Myanmar resources are registered through i18n. A labeled fixture supplies whole-MMK summaries for today, the last seven days and this month. The URL selects the summary period. Pending tasks, stock and the latest five orders always show the current snapshot. Shared navigation and Analyst behavior are unchanged.
+
+Lint, formatting, typecheck, 24 Vitest tests and the production build passed using the project scripts through npm because pnpm was unavailable. The main chunk still exceeds 500 kB. Playwright ran against local Vite and installed Chrome. All 19 browser tests passed, followed by all five dashboard tests after adding mobile menu focus coverage. Checked both languages at 375, 768, 1280 and 1440 px, keyboard selection, URL history, failed module recovery and demo isolation. The browser lacked full Myanmar date support, so the dashboard falls back to a numeric Yangon date with Myanmar digits.
+
+The local auth proxy could not connect to /api/v1/auth/me during the browser run. Live auth, sales totals and operational workflows remain unverified. Confirm the server contract and sales recognition rules before replacing fixtures.
+
+## Dashboard top bar and cards · 14 December 2026
+
+Removed the dashboard sample badge and runtime fixture. The existing workspace URL and business guard remain. The top bar groups navigation, date and period controls. White cards separate summaries, tasks, stock and orders. Missing values display a dash with a localized accessible label. Only tests supply example records. The API contract still lacks a dashboard endpoint.
+
+Checked the production bundle for sample records. Lint, formatting, TypeScript, build, 25 unit tests and five Chrome dashboard and smoke tests passed. The existing bundle size warning and unavailable local auth API remain.
+
+## Shared workspace header · 14 December 2026
+
+Dashboard and AI Marketing Analyst now use the shared PageHeader for the title, menu and controls. Removed the Analyst mobile positioning overrides. Both retain their own actions and the Analyst retains its simulated source disclosure. Chrome compared the bar, heading and menu geometry at 320, 375, 768 and 1280 px in English and Myanmar. All 21 Playwright tests and 25 unit tests passed, along with lint, formatting, TypeScript and build. The existing chunk size warning and unavailable local auth service remain.
+
+## Shared workspace cards
+
+Dashboard and AI Marketing Analyst use WorkspaceCard for consistent borders, corner radius, responsive padding and optional footer dividers. The Analyst retains its expandable help and video evidence. Lint, TypeScript, formatting, the production build, 25 unit tests and 16 Dashboard and Analyst browser tests passed. The existing build size warning remains.
+
+## Performance Analytics
+
+The Marketing route now renders a bilingual overview for shop-owned TikTok videos using PageHeader, WorkspaceCard, Select, Dialog and shared feedback components. URL parameters retain period, metric and sort. The chart loads only for daily measurements. The page accepts business-scoped data and shows a disconnected state until an authorized account and performance API are available. The current contract lacks these endpoints. Only browser tests supply sample performance records.
+
+Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome tests across Performance Analytics, Dashboard, Analyst and the landing flow passed. Verified English and Myanmar at 320, 375, 768, 1024, 1280 and 1440 px, missing values, chart selection, sorting, expansion, drawer focus, loading, empty and retry states. The main bundle size warning persists. The local auth proxy was unavailable during the cross-business check.

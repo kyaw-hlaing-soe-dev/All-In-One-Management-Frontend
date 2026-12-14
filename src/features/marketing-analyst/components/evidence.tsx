@@ -12,11 +12,7 @@ export function Evidence({ report, ids, featured = false }: EvidenceProps) {
   const { t } = useCopy()
   if (!ids.length) return <span>{t('suggestion')}</span>
   return (
-    <div
-      role="group"
-      aria-label={t('evidence')}
-      className={featured ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-2 gap-2 border-t pt-3'}
-    >
+    <div role="group" aria-label={t('evidence')} className="analyst-evidence">
       {report.videos
         .filter((video) => ids.includes(video.id))
         .map((video) => (
