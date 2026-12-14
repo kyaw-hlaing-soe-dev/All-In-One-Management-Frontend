@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Check, CheckCircle2, Image as ImageIcon } from 'lucide-react'
-import { useLanguage } from '@/app/providers/language-context'
 import { MoneyDisplay } from '@/shared/components/common/money-display'
 import { Button } from '@/shared/components/ui/button'
 import {
@@ -48,8 +47,8 @@ export function OrderDetailsDrawer({
   onOpenFullScreenshot,
   isUpdating = false,
 }: OrderDetailsDrawerProps) {
-  const { t } = useTranslation('orders')
-  const { lang } = useLanguage()
+  const { t, i18n } = useTranslation('orders')
+  const lang = i18n.resolvedLanguage === 'my' ? 'my' : 'en'
 
   if (!order) return null
 
@@ -57,7 +56,10 @@ export function OrderDetailsDrawer({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="fixed inset-y-0 right-0 left-auto top-0 flex h-dvh w-full max-w-xl translate-x-0 translate-y-0 flex-col gap-5 overflow-y-auto rounded-none border-y-0 border-r-0 border-l border-[var(--color-border-card)] p-6 sm:rounded-l-ds-xl">
+      <DialogContent
+        closeLabel={t('actions.close')}
+        className="fixed inset-y-0 right-0 left-auto top-0 flex h-dvh max-h-dvh w-full max-w-xl translate-x-0 translate-y-0 flex-col gap-5 overflow-y-auto rounded-none border-y-0 border-r-0 border-l border-[var(--color-border-card)] p-panel sm:p-6 wrap-anywhere sm:rounded-l-ds-xl"
+      >
         <DialogHeader className="pr-8">
           <div className="flex flex-wrap items-center gap-2">
             <DialogTitle>{order.orderNumber}</DialogTitle>
@@ -114,7 +116,7 @@ export function OrderDetailsDrawer({
           <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-text)]">
             {t('details.customerInfo')}
           </h3>
-          <div className="grid grid-cols-1 gap-2 rounded-ds-base border border-[var(--color-border-card)] p-3 text-[13px] sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 rounded-ds-base border border-[var(--color-border-card)] p-3 text-sm sm:grid-cols-2">
             <div>
               <p className="text-xs text-[var(--color-muted-text)]">{t('table.customerName')}</p>
               <p className="font-medium text-[var(--color-text-body)]">{order.customerName}</p>
@@ -142,7 +144,7 @@ export function OrderDetailsDrawer({
             {t('details.orderItems')}
           </h3>
           <div className="overflow-hidden rounded-ds-base border border-[var(--color-border-card)]">
-            <table className="w-full border-collapse text-[13px]">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-[var(--color-border-card)] bg-[var(--color-surface-shell)] text-xs text-[var(--color-label)]">
                   <th className="px-3 py-2 text-left font-medium">{t('details.product')}</th>
@@ -174,7 +176,7 @@ export function OrderDetailsDrawer({
           <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-text)]">
             {t('details.pricingDetails')}
           </h3>
-          <div className="space-y-1.5 rounded-ds-base border border-[var(--color-border-card)] p-3 text-[13px]">
+          <div className="space-y-1.5 rounded-ds-base border border-[var(--color-border-card)] p-3 text-sm">
             <div className="flex justify-between">
               <span className="text-[var(--color-muted-text)]">{t('details.subtotal')}</span>
               <MoneyDisplay amount={order.subtotal} />
@@ -199,7 +201,7 @@ export function OrderDetailsDrawer({
           <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-text)]">
             {t('details.paymentInfo')}
           </h3>
-          <div className="space-y-3 rounded-ds-base border border-[var(--color-border-card)] p-3 text-[13px]">
+          <div className="space-y-3 rounded-ds-base border border-[var(--color-border-card)] p-3 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-[var(--color-muted-text)]">
@@ -272,7 +274,7 @@ export function OrderDetailsDrawer({
           <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-text)]">
             {t('details.deliveryInfo')}
           </h3>
-          <div className="space-y-2 rounded-ds-base border border-[var(--color-border-card)] p-3 text-[13px]">
+          <div className="space-y-2 rounded-ds-base border border-[var(--color-border-card)] p-3 text-sm">
             <div>
               <p className="text-xs text-[var(--color-muted-text)]">{t('details.address')}</p>
               <p className="text-[var(--color-text-body)]">{order.deliveryAddress}</p>
@@ -291,7 +293,7 @@ export function OrderDetailsDrawer({
           <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-text)]">
             {t('details.orderHistory')}
           </h3>
-          <ol className="space-y-2 rounded-ds-base border border-[var(--color-border-card)] p-3 text-[13px]">
+          <ol className="space-y-2 rounded-ds-base border border-[var(--color-border-card)] p-3 text-sm">
             {order.history.map((entry) => (
               <li
                 key={entry.id}
