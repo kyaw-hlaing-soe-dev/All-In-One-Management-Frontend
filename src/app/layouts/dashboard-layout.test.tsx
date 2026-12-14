@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it, beforeEach } from 'vitest'
 import App from '@/app/App'
 
@@ -79,6 +79,19 @@ describe('DashboardLayout workspace navigation', () => {
     await user.click(screen.getAllByRole('link', { name: 'Orders' })[0])
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Orders' })).toBeVisible()
+  })
+
+  it('opens the business profile form from workspace navigation', async () => {
+    window.localStorage.setItem('landing-language', 'en')
+    const user = userEvent.setup()
+    const router = createMemoryRouter([{ path: '*', element: <App /> }], {
+      initialEntries: ['/app/demo/dashboard'],
+    })
+    render(<RouterProvider router={router} />)
+
+    await user.click(screen.getAllByRole('link', { name: 'Business Profile' })[0])
+
+    expect(await screen.findByRole('group', { name: 'Business Profile' })).toBeVisible()
   })
 
   it('renders unavailable page for unknown business or module', () => {

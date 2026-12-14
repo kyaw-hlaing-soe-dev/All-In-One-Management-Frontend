@@ -1,4 +1,4 @@
-import { useBusinessProfile } from '@/features/business-profile'
+import { BusinessProfilePage, useBusinessProfile } from '@/features/business-profile'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { useTranslation } from 'react-i18next'
@@ -84,6 +84,8 @@ export function DashboardLayout() {
 
   const hasPageHeader =
     module === 'products' ||
+    module === 'orders' ||
+    module === 'business-profile' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
     module === 'ai-marketing-analyst'
@@ -150,6 +152,13 @@ export function DashboardLayout() {
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <InventoryPage title={page[lang]} menuButton={menuButton} />
           </Suspense>
+        ) : module === 'business-profile' ? (
+          <BusinessProfilePage
+            key={businessId}
+            title={page[lang]}
+            menuButton={menuButton}
+            businessId={businessId}
+          />
         ) : module === 'performance-analytics' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <PerformancePage
