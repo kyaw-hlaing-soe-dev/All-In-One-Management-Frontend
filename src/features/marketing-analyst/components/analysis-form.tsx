@@ -26,6 +26,10 @@ const icons = {
   home: Armchair,
   other: LayoutGrid,
 }
+function CategoryIcon({ category, size }: { category: AnalysisRequest['category']; size: number }) {
+  const Icon = icons[category]
+  return <Icon size={size} strokeWidth={1.7} />
+}
 interface FormProps {
   focused?: boolean
   shop?: ShopDefaults
@@ -56,7 +60,6 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
     formState: { errors },
   } = form
   const category = useWatch({ control, name: 'category' })
-  const SelectedIcon = category && icons[category]
   function choose(key: AnalysisRequest['category']) {
     setValue('category', key, { shouldDirty: true })
     setChoosing(false)
@@ -88,10 +91,9 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               }
             >
               {categories.map((key) => {
-                const Icon = icons[key]
                 const label = (
                   <>
-                    <Icon size={focused ? 26 : 22} strokeWidth={1.7} />
+                    <CategoryIcon category={key} size={focused ? 26 : 22} />
                     {t(key)}
                     {category === key && (
                       <Check className="absolute top-2 right-2 text-brand" size={14} />
@@ -133,9 +135,9 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
         )}
         {!choosing && (
           <>
-            {focused && SelectedIcon && (
+            {focused && category && (
               <div className="flex items-center gap-2 rounded-ds-md bg-surface-shell pl-3">
-                <SelectedIcon size={18} />
+                <CategoryIcon category={category} size={18} />
                 {t(category)}
                 <Button
                   variant="link"
