@@ -126,7 +126,11 @@ export function SavedVideos({ compact = false }: { compact?: boolean }) {
       {!saved.length && <EmptyState title={t('noVideos')} />}
       <div className="analyst-videos">
         {saved.slice(0, compact ? 2 : undefined).map((s) => (
-          <VideoReferenceCard compact={compact} key={s.reportId + s.video.id} {...s} />
+          <VideoReferenceCard
+            variant={compact ? 'compact' : 'full'}
+            key={s.reportId + s.video.id}
+            {...s}
+          />
         ))}
       </div>
     </section>

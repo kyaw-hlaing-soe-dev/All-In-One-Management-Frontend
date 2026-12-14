@@ -6,25 +6,29 @@ import { VideoDetail, VideoActions, type VideoProps } from './video-detail'
 import { VideoPoster, EngagementHelp } from './video-preview'
 
 export function VideoReferenceCard({
-  compact = false,
+  variant = 'full',
   ...props
-}: VideoProps & { compact?: boolean }) {
+}: VideoProps & { variant?: 'compact' | 'featured' | 'full' }) {
   const { video } = props
   const { t, lang } = useCopy()
   const { views } = video.metrics
-  if (compact)
+  const featured = variant === 'featured'
+  if (variant !== 'full')
     return (
       <VideoDetail {...props}>
         <button
+          type="button"
           title={video.title[lang]}
-          className="flex min-w-0 items-center gap-2 rounded-ds-md text-left hover:bg-surface-shell"
+          className="flex min-w-0 items-center gap-2 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
         >
-          <VideoPoster video={video} width="w-10" />
+          <VideoPoster video={video} width={featured ? 'w-14 sm:w-20' : 'w-10'} />
           <span className="min-w-0 text-[13px]">
-            <span className="block text-xs text-muted-text">
-              {t(video.source === 'demo' ? 'label' : 'source_' + video.source)}
-            </span>
-            <span className="line-clamp-2">{video.title[lang]}</span>
+            {!featured && (
+              <span className="block text-[13px] text-muted-text">
+                {t(video.source === 'demo' ? 'label' : 'source_' + video.source)}
+              </span>
+            )}
+            <span className={featured ? undefined : 'line-clamp-2'}>{video.title[lang]}</span>
           </span>
         </button>
       </VideoDetail>
@@ -33,7 +37,7 @@ export function VideoReferenceCard({
     <VideoDetail {...props}>
       <button
         type="button"
-        className="group flex w-full min-w-0 items-start gap-3 rounded-ds-md text-left hover:bg-surface-shell"
+        className="group flex w-full min-w-0 items-start gap-3 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
       >
         <VideoPoster video={video} width="w-24" />
         <span className="min-w-0 flex-1 space-y-1 text-[13px] leading-relaxed">
