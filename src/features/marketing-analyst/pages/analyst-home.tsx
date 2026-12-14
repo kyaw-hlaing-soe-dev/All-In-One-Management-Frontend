@@ -12,9 +12,8 @@ export function AnalystHome({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto max-w-2xl space-y-6 sm:pt-4">
       <Card className="shadow-sm">
-        <header className="space-y-2 px-panel pt-5 sm:px-7 sm:pt-7">
+        <header className="px-panel pt-5 sm:px-7 sm:pt-7">
           <h2 className="type-section font-bold">{t('heading')}</h2>
-          <p className="font-light text-text-secondary">{t('intro')}</p>
         </header>
         <div className="p-panel sm:p-7">{children}</div>
         <details className="rounded-b-ds-lg border-t bg-surface-shell px-panel py-1 text-text-secondary sm:px-7">

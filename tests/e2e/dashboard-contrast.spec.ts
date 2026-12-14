@@ -74,7 +74,7 @@ for (const lang of ['en', 'my']) {
       await expect(page.locator('main h1')).toHaveCSS('font-size', '28px')
       await expect(page.locator('main h2').first()).toHaveCSS('font-size', '22px')
       await expect(page.locator('main h2').first()).toHaveCSS('font-weight', '700')
-      await expect(page.locator('main h2 + p').first()).toHaveCSS('font-weight', '300')
+      await expect(page.locator('main h2 + p')).toHaveCount(0)
       await expect(page.locator('label[for="analyst-products"]')).toHaveCSS('font-weight', '600')
       expect(await contrast(product, undefined, 'borderTopColor')).toBeGreaterThanOrEqual(3)
       await page.keyboard.press('Tab')
