@@ -12,7 +12,7 @@ export function LoadingState({ label = 'Loading…', className }: LoadingStatePr
       role="status"
       aria-live="polite"
       className={cn(
-        'flex min-h-40 flex-col items-center justify-center gap-2 rounded-ds-lg border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6 text-sm text-[var(--color-muted-text)]',
+        'flex min-h-40 flex-col items-center justify-center gap-2 rounded-ds-lg border border-[var(--color-border-card)] bg-[var(--color-surface)] p-6 type-secondary',
         className,
       )}
     >

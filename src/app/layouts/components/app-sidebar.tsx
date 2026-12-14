@@ -28,7 +28,7 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
         <OrdexaLogo />
         <div className={labelClass}>
           <strong className="text-lg tracking-tight">Ordexa</strong>
-          <p className="text-xs leading-5 text-muted-text">
+          <p className="text-caption leading-6 text-muted-text">
             {lang === 'en' ? 'Sales & Marketing Workspace' : 'အရောင်းနှင့် စျေးကွက်ရှာဖွေရေး'}
           </p>
         </div>
@@ -36,10 +36,7 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
       {WORKSPACE_GROUPS.map((group) => (
         <div key={group.en} className="space-y-0.5 border-t border-border-card py-3">
           <h2
-            className={cn(
-              'px-2.5 pb-1 text-xs font-medium leading-6 text-muted-text uppercase',
-              labelClass,
-            )}
+            className={cn('px-2.5 pb-1 text-caption font-semibold text-text-secondary', labelClass)}
           >
             {group[lang]}
           </h2>
@@ -52,7 +49,7 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
               title={names[lang]}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-10 items-center gap-3 rounded-ds-sm px-2.5 py-1.5 leading-[1.8] text-[var(--color-label)] transition-colors hover:bg-[var(--pale)] hover:text-brand focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+                  'flex min-h-10 items-center gap-3 rounded-ds-sm px-2.5 py-2 text-sm font-medium leading-[var(--control-leading)] text-label transition-colors hover:bg-[var(--pale)] hover:text-brand focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
                   isActive &&
                     'bg-brand font-semibold text-on-brand hover:bg-brand-hover hover:text-on-brand',
                 )

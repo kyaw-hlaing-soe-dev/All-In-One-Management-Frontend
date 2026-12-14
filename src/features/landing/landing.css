@@ -79,12 +79,6 @@
   }
 }
 
-@font-face {
-  font-family: 'Bebas Neue';
-  src: url('../../assets/bebas-neue.woff2') format('woff2');
-  font-display: swap;
-}
-
 .demo-strip,
 .shop-action {
   display: flex;
@@ -92,18 +86,18 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 0.65rem 1rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: white;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-on-brand);
   background: var(--brand);
 }
 
 .demo-strip span {
   padding: 0.1em 0.8em;
   border-radius: 2rem;
-  background: #ffffff30;
-  text-transform: uppercase;
-  font-size: 0.8em;
+  background: rgb(0 0 0 / 12%);
+
+  font-size: var(--text-caption);
 }
 
 #shop-navigation a:last-child,
@@ -151,7 +145,7 @@
   content: '';
   position: absolute;
   z-index: -1;
-  background: #f4f4f5;
+  background: var(--color-surface-shell);
   pointer-events: none;
 }
 
@@ -162,10 +156,10 @@
 }
 
 .shop-intro > p {
-  font-weight: 700;
-  letter-spacing: 0.32em;
-  color: #64646e;
-  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+
+  color: var(--color-muted-text);
+
   margin-bottom: 1rem;
 }
 
@@ -179,7 +173,7 @@
 
 .shop-intro h1:lang(my) {
   font-size: clamp(1.8rem, 3.5vw, 3rem);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-wrap: balance;
   line-height: 1.65;
 }
@@ -209,7 +203,7 @@
   aspect-ratio: 1;
   border: 3px solid white;
   border-radius: 18%;
-  color: white;
+  color: var(--color-on-brand);
   box-shadow: 0 12px 22px #15132b24;
   transform: translate(-50%, -50%) rotate(-5deg);
 }
@@ -246,7 +240,7 @@
   left: 70%;
   top: 77%;
   background: #ffbe24;
-  color: #222;
+  color: var(--color-text-body);
 }
 .shop-orbit div:nth-of-type(6) {
   left: 20%;
@@ -283,7 +277,7 @@
 .demo-heading p {
   max-width: 34rem;
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
 }
 #top main h2:lang(en) {
   font-size: clamp(3rem, 5vw, 4.6rem);
@@ -333,7 +327,7 @@
     font-size: clamp(2.75rem, 12vw, 4.5rem);
   }
   .demo-strip {
-    font-size: 0.77rem;
+    font-size: var(--text-caption);
     gap: 0.5rem;
   }
 }

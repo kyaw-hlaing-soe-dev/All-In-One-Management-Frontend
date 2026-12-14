@@ -26,8 +26,8 @@ export function ErrorState({
       )}
     >
       <AlertTriangle className="h-6 w-6 text-[var(--color-danger)]" aria-hidden="true" />
-      <h3 className="text-sm font-semibold text-[var(--color-text-body)]">{title}</h3>
-      <p className="max-w-md text-sm text-[var(--color-label)]">{description}</p>
+      <h3 className="type-card">{title}</h3>
+      <p className="max-w-md type-secondary">{description}</p>
       {onRetry ? (
         <Button type="button" variant="outline" size="sm" onClick={onRetry} className="mt-2">
           {retryLabel}

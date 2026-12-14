@@ -12,17 +12,13 @@ export function PageHeader({ title, description, actions, className }: PageHeade
   return (
     <div
       className={cn(
-        'mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between',
+        'mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between',
         className,
       )}
     >
       <div>
-        <h1 className="text-[20px] font-semibold leading-snug text-[var(--color-text-body)]">
-          {title}
-        </h1>
-        {description ? (
-          <p className="mt-1 text-sm text-[var(--color-muted-text)]">{description}</p>
-        ) : null}
+        <h1 className="type-page">{title}</h1>
+        {description ? <p className="mt-1 type-secondary">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

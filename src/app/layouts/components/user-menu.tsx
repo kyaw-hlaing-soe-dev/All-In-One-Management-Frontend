@@ -26,7 +26,7 @@ export function UserMenu() {
       <div
         id={panelId}
         popover="auto"
-        className="fixed inset-[auto_auto_112px_16px] m-0 rounded-ds-base border border-[var(--line)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--ink)] shadow-md"
+        className="fixed inset-[auto_auto_112px_16px] m-0 rounded-ds-base border border-[var(--line)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--ink)] shadow-panel"
       >
         <strong className="block">{accountName}</strong>
         <Link to={APP_PATHS.home} className="mt-1 block text-[var(--blue-ink)] underline">
