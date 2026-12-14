@@ -28,3 +28,8 @@ For each phase record objective, touched paths, checks, results and unresolved f
 - [x] Refine the Analyst briefing, video evidence, recent reports and saved items. Verify responsive Myanmar typography, progressive disclosure and filter persistence in Chrome.
 - [x] Remove the preset report, group recommendations and clips in cards and verify bilingual type weights, bookmarks and narrow phone layouts.
 - [ ] Connect approved catalog defaults and authenticated NestJS research, report and reference operations when the server contract is available. Verify permission failures, timeouts and retention with staging data.
+
+## Phase 7 demo
+
+- [x] Show a labeled bilingual dashboard with period summaries, pending tasks, low-stock variants and recent orders on mobile and desktop.
+- [ ] Confirm sales recognition and connect authorized business metrics and operational workflows before enabling live data, charts or task links.

@@ -108,3 +108,11 @@ Installed Chrome passed all 15 scenarios. English and Myanmar checks measured eq
 ## Dashboard audit · 14 December 2026
 
 The dashboard shares a heading and empty dashed box with unfinished modules. The demo needs a daily summary, outstanding work and recent activity. Preserve the workspace navigation, language switch and tenant guard. Use explicitly labeled sample data and keep operational rows read-only until the order and inventory destinations support actions. Defer sales charts pending confirmed recognition rules.
+
+## Dashboard demo · 14 December 2026
+
+On `feat/dashboard`, the workspace layout now renders `src/features/dashboard` at `/app/demo/dashboard`. English and Myanmar resources are registered through i18n. A labeled fixture supplies whole-MMK summaries for today, the last seven days and this month. The URL selects the summary period. Pending tasks, stock and the latest five orders always show the current snapshot. Shared navigation and Analyst behavior are unchanged.
+
+Lint, formatting, typecheck, 24 Vitest tests and the production build passed using the project scripts through npm because pnpm was unavailable. The main chunk still exceeds 500 kB. Playwright ran against local Vite and installed Chrome. All 19 browser tests passed, followed by all five dashboard tests after adding mobile menu focus coverage. Checked both languages at 375, 768, 1280 and 1440 px, keyboard selection, URL history, failed module recovery and demo isolation. The browser lacked full Myanmar date support, so the dashboard falls back to a numeric Yangon date with Myanmar digits.
+
+The local auth proxy could not connect to /api/v1/auth/me during the browser run. Live auth, sales totals and operational workflows remain unverified. Confirm the server contract and sales recognition rules before replacing fixtures.
