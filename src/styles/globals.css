@@ -1,7 +1,24 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@font-face {
+  font-family: Roboto;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans Myanmar';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/noto-sans-myanmar/files/noto-sans-myanmar-myanmar-wght-normal.woff2')
+    format('woff2');
+}
+
 @theme {
+  --font-weight-medium: 600;
+  --font-weight-semibold: 650;
   --font-sans: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
 
   --color-surface: #ffffff;
@@ -11,13 +28,13 @@
   --color-border-card: #e3e3e7;
   --color-border-control: #888893;
   --color-text-body: #101012;
-  --color-label: #33333b;
-  --color-muted-text: #585864;
+  --color-label: #202029;
+  --color-muted-text: #34343d;
   --color-brand: #5741de;
   --color-brand-hover: #4029ba;
   --color-brand-soft: #efecff;
   --color-success: #087651;
-  --color-warning: #995000;
+  --color-warning: #834300;
   --color-danger: #c1223d;
   --color-info: #006c84;
   --color-purple: #7236ae;
@@ -65,11 +82,6 @@
 
 /* Include dashboard dialogs rendered outside the layout through portals. */
 :root:has(.dashboard-layout) {
-  --color-label: #202029;
-  --color-muted-text: #34343d;
-  --font-weight-medium: 600;
-  --color-warning: #834300;
-  -webkit-font-smoothing: auto;
   --color-brand: var(--color-text-body);
   --color-brand-hover: #303033;
   --color-brand-soft: #e7e7e8;
@@ -79,15 +91,7 @@
 }
 
 @layer base {
-  :root:has(.dashboard-layout) body {
-    font-weight: 500;
-  }
-
-  :root:has(.dashboard-layout) :is(input, textarea, select) {
-    font-weight: 500;
-  }
-
-  :root:has(.dashboard-layout) :is(input, textarea)::placeholder {
+  :is(input, textarea)::placeholder {
     color: var(--color-muted-text);
     opacity: 1;
   }
@@ -103,20 +107,27 @@
   }
 
   html {
-    font-family: Roboto, 'Noto Sans Myanmar', 'Myanmar Sangam MN', system-ui, sans-serif;
+    font-family: var(--font-sans);
     color: var(--ink);
     background: var(--background);
     font-synthesis: none;
-    -webkit-font-smoothing: antialiased;
   }
 
   body {
     margin: 0;
+    font-weight: 550;
     line-height: 1.6;
   }
 
+  :is(h1, h2, h3, strong) {
+    font-weight: 700;
+  }
+
+  :is(label, button, summary, a) {
+    font-weight: 600;
+  }
+
   button {
-    font: inherit;
     cursor: pointer;
   }
 
@@ -132,5 +143,6 @@
 
   :lang(my) {
     overflow-wrap: anywhere;
+    line-height: 1.8;
   }
 }
