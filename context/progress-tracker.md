@@ -68,3 +68,23 @@ The four sidebar group headings requested by the owner use weight 200. Managemen
 Passed lint, format check, TypeScript, 22 Vitest tests, schema regeneration with no generated diff and production build. Installed Chrome passed all 12 Playwright scenarios against localhost:5173 using a temporary channel configuration. English and Myanmar checks covered 375–1440 px and reduced desktop viewports. Added checks for extra actions without evidence, hidden competitor metrics, drawer return, history actions and rapid filter then sort followed by section changes, save and reload.
 
 The existing main chunk warning remains (650.94 kB minified). The demo uses simulated research. Physical devices, live retrieval and authenticated business profile integration remain unverified.
+
+## Analyst presentation reset — review of 9000213
+
+The six large category tiles and parallel sample panel compete with the product field. On a phone the owner has to move past three recommendation selectors before seeing how to film anything. Selecting another title replaces the evidence and prevents comparison. Library rows show save controls below each small poster. Drawer advice is squeezed beside the poster. The tablet layout spreads related text across the viewport.
+
+Keep demo isolation, the focused category-first route, shop defaults, optional validation, real polling stages, recovery, URL sections and filters, independent bookmarks, source handling, history actions and keyboard dismissal. Use a single reading column and retain the existing neutral theme and font roles.
+
+```text
+Home                             Report
+Title   History   Saved          Product        New   Save
+Question and explanation         Date, source, scope
+Category / Product               Five section links
+Objective                        Three short findings
+Optional settings                1. Action
+Analyze                             Why and filming example
+Sample or recent reports            Linked clips and bookmarks
+Saved inspiration                2. Action …
+```
+
+On phones stack the fields and let each action flow into its own clips. Use a wider poster grid only for browsing. Check that a first-time owner can begin without visiting a second page and can read all three actions without switching panels.
