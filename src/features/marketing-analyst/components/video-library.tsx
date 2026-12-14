@@ -63,19 +63,17 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
     visible.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
   if (sort === 'views') visible.sort((a, b) => (b.metrics.views ?? -1) - (a.metrics.views ?? -1))
   if (sort === 'engagement') visible.sort((a, b) => (videoRate(b) ?? -1) - (videoRate(a) ?? -1))
+  const advancedCount = ['creator', 'views', 'engagement'].filter(get).length
+  const filtered = advancedCount > 0 || !!get('saved') || !!get('format')
   function reset() {
     const next = new URLSearchParams(params)
-    for (const key of [...Object.keys(options), 'saved']) next.delete(key)
+    for (const key of ['format', 'creator', 'views', 'engagement', 'saved']) next.delete(key)
     setParams(next, { replace: true })
   }
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-3">
-        <Button
-          variant="secondary"
-          aria-pressed={!['views', 'creator', 'saved', 'engagement', 'format'].some(get)}
-          onClick={reset}
-        >
+        <Button variant="secondary" aria-pressed={!filtered} onClick={reset}>
           {t('allVideos')}
         </Button>
         <Button
@@ -96,18 +94,29 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
         {select('sort')}
       </div>
       <details>
-        <summary className="text-muted-text">{t('moreFilters')}</summary>
+        <summary className="text-muted-text">
+          {t('moreFilters')}
+          {advancedCount > 0 && ' (' + advancedCount + ')'}
+        </summary>
         <div className="mt-2 flex flex-wrap items-end gap-3">
           {select('creator')}
           {select('views')}
           {select('engagement')}
-          <Button variant="ghost" onClick={reset}>
-            {t('reset')}
-          </Button>
         </div>
       </details>
 
-      {!visible.length && <EmptyState title={t('empty')} />}
+      {!visible.length && (
+        <EmptyState
+          title={t('empty')}
+          action={
+            filtered && (
+              <Button variant="outline" onClick={reset}>
+                {t('reset')}
+              </Button>
+            )
+          }
+        />
+      )}
       {(['sample', 'user'] as const).map((group) => {
         const list = visible.filter((v) => (v.source === 'user') === (group === 'user'))
         return (
