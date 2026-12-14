@@ -43,7 +43,6 @@
   "days": "Last {{days}} days",
   "local": "Saved on this device only. Leave out private details.",
   "one": "One HTTPS link per line. Links and notes are kept separately and never fetched in the demo.",
-  "invalid": "Choose a category and enter a product name.",
   "invalidLink": "Check the link type and address. Use one full HTTPS URL per line.",
   "analyze": "Analyze My Market",
   "step0": "Understanding your product",
@@ -166,5 +165,6 @@
   "change": "Change",
   "choose": "Choose a category",
   "chooseExample": "Use example",
-  "goal": "What do you want to find?"
+  "goal": "What do you want to find?",
+  "productRequired": "Enter a product name"
 }
