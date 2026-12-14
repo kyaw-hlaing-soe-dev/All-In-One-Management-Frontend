@@ -1,14 +1,12 @@
 import { useState } from 'react'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { Notification } from '../components/notification'
 import { sampleReport } from '../mocks/analysis.mock'
-import { Link, Navigate, useSearchParams } from 'react-router'
-import { ArrowLeft, Bookmark, History, House, Plus } from 'lucide-react'
-import { PageHeader } from '@/shared/components/common/page-header'
+import { AnalystHeader } from '../components/analyst-header'
 import { Button } from '@/shared/components/ui/button'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { ErrorState } from '@/shared/components/feedback/error-state'
 import { EmptyState } from '@/shared/components/feedback/empty-state'
-import { analystApi } from '../api/marketing-analyst.api'
 import { useCopy, useLibrary, LibraryContext, useResearch, useReports } from '../hooks/use-analyst'
 import type { ShopDefaults } from '../types/analysis.types'
 import { AnalysisForm } from '../components/analysis-form'
@@ -96,79 +94,12 @@ function AnalystView(props: Props) {
   }
 }
 
-const links = [
-  ['home', 'homeLink', 'homeLink', House],
-  ['history', 'history', 'historyShort', History],
-  ['saved', 'bookmarks', 'savedShort', Bookmark],
-] as const
 export function MarketingAnalystPage(props: Props) {
   const { query, change } = useLibrary(props.businessId)
   const { t } = useCopy()
-  const [params] = useSearchParams()
-  const requested = params.get('view')
-  const focused = requested === 'new' && !params.has('report')
-  const view = params.has('report')
-    ? 'history'
-    : requested === 'saved' || requested === 'history'
-      ? requested
-      : 'home'
   return (
     <div className="analyst mx-auto max-w-[1320px] space-y-5 pb-12 [overflow-wrap:anywhere]">
-      <PageHeader
-        className="analyst-heading border-b pb-4"
-        title={t(focused ? 'start' : 'name')}
-        actions={
-          <>
-            {focused ? (
-              <Button variant="ghost" asChild>
-                <Link to="?view=home">
-                  <ArrowLeft size={16} />
-                  {t('back')}
-                </Link>
-              </Button>
-            ) : (
-              <nav className="flex flex-wrap gap-1" aria-label={t('name')}>
-                {links.map(([key, label, short, Icon]) => (
-                  <Button
-                    className="aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand max-sm:px-2 max-sm:text-[13px]"
-                    asChild
-                    variant={view === key ? 'secondary' : 'ghost'}
-                    key={key}
-                  >
-                    <Link
-                      aria-label={t(label)}
-                      title={t(label)}
-                      aria-current={view === key ? 'page' : undefined}
-                      to={'?view=' + key}
-                    >
-                      <Icon size={16} />
-                      {t(short)}
-                    </Link>
-                  </Button>
-                ))}
-                {!params.has('report') && view !== 'home' && (
-                  <Button asChild>
-                    <Link to="?view=new">
-                      <Plus size={16} />
-                      {t('start')}
-                    </Link>
-                  </Button>
-                )}
-              </nav>
-            )}
-            {analystApi.mode === 'demo' && (
-              <details className="analyst-demo relative">
-                <summary className="cursor-pointer rounded-ds-sm bg-amber-50 px-2 py-1 text-[13px] text-warning">
-                  {t('demo')}
-                </summary>
-                <p className="absolute right-0 z-10 mt-2 w-60 rounded-ds-md border bg-surface p-3 shadow-sm ">
-                  {t('demoNote')} {t('local')}
-                </p>
-              </details>
-            )}
-          </>
-        }
-      />
+      <AnalystHeader />
       {query.isPending ? (
         <LoadingState label={t('loading')} />
       ) : query.isError ? (
