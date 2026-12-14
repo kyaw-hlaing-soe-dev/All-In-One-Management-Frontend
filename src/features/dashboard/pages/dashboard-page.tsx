@@ -1,10 +1,13 @@
-import { BusinessSummary } from '../components/business-summary'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { ErrorState } from '@/shared/components/feedback/error-state'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import type { Language } from '@/shared/types/common.types'
+import { AttentionList } from '../components/attention-list'
+import { BusinessSummary } from '../components/business-summary'
+import { LowStockList } from '../components/low-stock-list'
+import { RecentOrders } from '../components/recent-orders'
 import { DashboardHeader } from '../components/dashboard-header'
 import { periods, type Period } from '../dashboard.types'
 
@@ -43,10 +46,17 @@ export function DashboardPage({ title, lang, businessId }: DashboardPageProps) {
           title={t('error')}
           description={t('recover')}
           retryLabel={t('retry')}
-          onRetry={() => void dashboard.refetch()}
+          onRetry={() => window.location.reload()}
         />
       ) : (
-        <BusinessSummary summary={dashboard.data.summaries[period]} />
+        <>
+          <BusinessSummary summary={dashboard.data.summaries[period]} />
+          <div className="grid gap-panel @xl:grid-cols-2">
+            <AttentionList tasks={dashboard.data.tasks} />
+            <LowStockList items={dashboard.data.stock} />
+          </div>
+          <RecentOrders orders={dashboard.data.orders} />
+        </>
       )}
     </section>
   )

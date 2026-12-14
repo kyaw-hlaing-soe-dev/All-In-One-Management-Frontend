@@ -1,0 +1,59 @@
+import { useTranslation } from 'react-i18next'
+import { MoneyDisplay } from '@/shared/components/common/money-display'
+import { Badge } from '@/shared/components/ui/badge'
+import type { RecentOrder } from '../dashboard.types'
+
+const tones = {
+  new: 'neutral',
+  confirmed: 'info',
+  packed: 'warning',
+  delivered: 'success',
+} as const
+
+export function RecentOrders({ orders }: { orders: RecentOrder[] }) {
+  const { t } = useTranslation('dashboard')
+  return (
+    <section aria-labelledby="recent-orders">
+      <h2 id="recent-orders" className="type-subsection mb-2">
+        {t('recent')}
+      </h2>
+      {orders.length === 0 ? (
+        <p className="type-secondary">{t('empty')}</p>
+      ) : (
+        <table aria-labelledby="recent-orders" className="block w-full @xl:table">
+          <thead className="sr-only @xl:not-sr-only">
+            <tr className="*:text-muted-text">
+              <th scope="col" className="pl-0">
+                {t('order')}
+              </th>
+              <th scope="col">{t('customer')}</th>
+              <th scope="col" className="text-right">
+                {t('amount')}
+              </th>
+              <th scope="col" className="pr-0 text-right">
+                {t('status')}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="block @xl:table-row-group">
+            {orders.slice(0, 5).map((order) => (
+              <tr
+                key={order.id}
+                className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 border-b py-3 @max-xl:*:border-0 @max-xl:*:p-0 @xl:table-row"
+              >
+                <td className="pl-0 font-medium">#{order.id}</td>
+                <td className="wrap-anywhere">{order.customer}</td>
+                <td className="text-right font-medium @max-xl:col-start-1 @max-xl:row-start-2 @max-xl:text-left">
+                  <MoneyDisplay amount={order.amount} />
+                </td>
+                <td className="col-start-2 row-start-2 pr-0 text-right">
+                  <Badge variant={tones[order.status]}>{t(order.status)}</Badge>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  )
+}
