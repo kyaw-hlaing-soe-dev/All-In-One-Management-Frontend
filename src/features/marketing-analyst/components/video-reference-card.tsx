@@ -1,5 +1,4 @@
-import { Eye } from 'lucide-react'
-import { Card } from '@/shared/components/ui/card'
+import { Eye, ExternalLink } from 'lucide-react'
 import { useCopy } from '../hooks/use-analyst'
 import { compactCount, percent, videoRate } from '../utils/engagement'
 import { VideoDetail, VideoActions, type VideoProps } from './video-detail'
@@ -29,7 +28,9 @@ export function VideoReferenceCard({
             {video.title[lang]}
           </span>
           {video.source !== 'user' && <span className="block">{video.creator}</span>}
-          {!compact && <span className="block">{video.format[lang]}</span>}
+          {variant === 'featured' && video.presentation && (
+            <span className="block">{video.presentation[lang]}</span>
+          )}
           {views !== null && (
             <span
               className="flex flex-wrap items-center gap-x-1 tabular-nums"
@@ -54,14 +55,30 @@ export function VideoReferenceCard({
       </button>
     </VideoDetail>
   )
-  if (compact) return preview
+  if (compact)
+    return video.url ? (
+      <div className="min-w-0">
+        {preview}
+        <a
+          className="inline-flex min-h-control items-center gap-2 text-sm underline"
+          href={video.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ExternalLink size={14} />
+          {t('watch')}
+        </a>
+      </div>
+    ) : (
+      preview
+    )
   return (
-    <Card className="flex min-w-0 flex-col gap-3 p-4">
+    <article className="flex min-w-0 flex-col gap-2 border-b pb-4">
       {preview}
-      <p className="type-secondary">{video.interpretation?.[lang] ?? video.relevance[lang]}</p>
-      <div className="mt-auto border-t pt-2">
+
+      <div className="mt-auto">
         <VideoActions {...props} compact />
       </div>
-    </Card>
+    </article>
   )
 }

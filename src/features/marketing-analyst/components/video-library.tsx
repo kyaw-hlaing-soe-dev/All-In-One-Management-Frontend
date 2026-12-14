@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router'
 import { Button } from '@/shared/components/ui/button'
 import { videoRate } from '../utils/engagement'
@@ -10,11 +11,17 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
   const { library } = useReports()
   const { t, lang } = useCopy()
   const [params, setParams] = useSearchParams()
+  // A second control can fire before the router finishes rendering the previous URL.
+  const latest = useRef(params)
+  useLayoutEffect(() => {
+    latest.current = params
+  }, [params])
   const get = (key: string) => params.get(key) || ''
   function update(key: string, value: string) {
-    const next = new URLSearchParams(params)
+    const next = new URLSearchParams(latest.current)
     if (value) next.set(key, value)
     else next.delete(key)
+    latest.current = next
     setParams(next, { replace: true })
   }
   const videos = [...report.videos, ...report.references]
@@ -33,10 +40,16 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
   }
   function select(key: keyof typeof options) {
     return (
-      <label className="min-w-0 max-w-full grow text-sm text-label">
+      <label
+        className={
+          key === 'sort'
+            ? 'flex items-center gap-3 whitespace-nowrap text-sm'
+            : 'min-w-0 max-w-full grow text-sm text-label'
+        }
+      >
         {t(key)}
         <select
-          className="field-control mt-2 block text-text-body"
+          className={key === 'sort' ? 'field-control' : 'field-control mt-2 block text-text-body'}
           value={get(key)}
           onChange={(e) => update(key, e.target.value)}
         >
@@ -66,32 +79,35 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
   const advancedCount = ['format', 'creator', 'views', 'engagement'].filter(get).length
   const filtered = advancedCount > 0 || !!get('saved')
   function reset() {
-    const next = new URLSearchParams(params)
+    const next = new URLSearchParams(latest.current)
     for (const key of ['format', 'creator', 'views', 'engagement', 'saved']) next.delete(key)
+    latest.current = next
     setParams(next, { replace: true })
   }
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-end gap-2">
-        <Button variant="secondary" aria-pressed={!filtered} onClick={reset}>
-          {t('allVideos')}
-        </Button>
-        <Button
-          variant="secondary"
-          title={t('engagement') + ' ≥ 6%'}
-          aria-pressed={get('engagement') === '6'}
-          onClick={() => update('engagement', get('engagement') === '6' ? '' : '6')}
-        >
-          {t('high')}
-        </Button>
-        <Button
-          variant="secondary"
-          aria-pressed={!!get('saved')}
-          onClick={() => update('saved', get('saved') ? '' : '1')}
-        >
-          {t('bookmarks')}
-        </Button>
-
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="analyst-filters">
+          <Button variant="secondary" aria-pressed={!filtered} onClick={reset}>
+            {t('any')}
+          </Button>
+          <Button
+            variant="secondary"
+            title={t('engagement') + ' ≥ 6%'}
+            aria-pressed={get('engagement') === '6'}
+            onClick={() => update('engagement', get('engagement') === '6' ? '' : '6')}
+          >
+            {t('high')}
+          </Button>
+          <Button
+            variant="secondary"
+            aria-label={t('bookmarks')}
+            aria-pressed={!!get('saved')}
+            onClick={() => update('saved', get('saved') ? '' : '1')}
+          >
+            {t('savedShort')}
+          </Button>
+        </div>
         <div className="min-w-0 max-w-full sm:ml-auto">{select('sort')}</div>
       </div>
       {get('engagement') === '6' && (
