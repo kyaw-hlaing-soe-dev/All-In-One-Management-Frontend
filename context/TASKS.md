@@ -26,4 +26,5 @@ For each phase record objective, touched paths, checks, results and unresolved f
 - [x] Deliver bilingual Analyst configuration, simulated research, evidence, recommendations and workspace-scoped saved reports and videos.
 - [x] Simplify the Analyst form and show one recommendation with its evidence at a time. Check bilingual typography, contrast, keyboard navigation and mobile layouts in Chrome.
 - [x] Refine the Analyst briefing, video evidence, recent reports and saved items. Verify responsive Myanmar typography, progressive disclosure and filter persistence in Chrome.
+- [x] Remove the preset report, group recommendations and clips in cards and verify bilingual type weights, bookmarks and narrow phone layouts.
 - [ ] Connect approved catalog defaults and authenticated NestJS research, report and reference operations when the server contract is available. Verify permission failures, timeouts and retention with staging data.

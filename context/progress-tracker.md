@@ -88,3 +88,13 @@ Saved inspiration                2. Action …
 ```
 
 On phones stack the fields and let each action flow into its own clips. Use a wider poster grid only for browsing. Check that a first-time owner can begin without visiting a second page and can read all three actions without switching panels.
+
+## Analyst cards and typography — 14 December 2026
+
+The final design supersedes the preset report in the wireframe above. Home renders a single quick analysis card with recent reports and saved inspiration only when available. The former `?view=sample` path falls through to Home. Existing saves remain available. A new visit has no implicit category unless the shop supplies one. Demo jobs and their source labels remain unchanged.
+
+The overview keeps three actions visible, each with a reason, filming example, related clips and direct bookmarks in the same card. Additional actions expand. Content, customer and competitor cards share the existing surface, border and radius tokens. The library uses portrait posters. The drawer puts advice below the preview. Analyst headings use weight 700 and introductory copy and recommendation reasons use 300. Body text remains 400 and form labels 600. No global changes were necessary.
+
+Compared Chrome screenshots at 375 and 1280 px across 15 states before and after the redesign. Refined the title and filters at 320 px and moved New Analysis beside the library heading. A separate Chrome run checked the complete journey at 320, 375, 390, 430, 768, 1024, 1280 and 1440 px without horizontal overflow. English and Myanmar Playwright checks verify rendered weights and generate a report through the form. Browser coverage includes saving directly from a recommendation, preserving the draft on drawer close and copying a supplied URL with a stub clipboard.
+
+All 13 Playwright scenarios passed in installed Chrome using a temporary channel configuration. Lint, formatting, TypeScript, 22 Vitest tests, schema regeneration with no diff and production build passed. Vite still warns about the main chunk (651.16 kB minified). Live retrieval, physical phones and real system clipboard permissions were not tested.
