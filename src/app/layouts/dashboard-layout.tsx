@@ -7,7 +7,7 @@ import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
 import { APP_PATHS } from '@/app/router/paths'
 import { findDestination } from '@/app/router/navigation'
-import { WorkspaceModulePage } from '@/features/dashboard'
+import { DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
@@ -113,7 +113,9 @@ export function DashboardLayout() {
           <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
 
-        {module === 'ai-marketing-analyst' ? (
+        {module === 'dashboard' ? (
+          <DashboardPage title={page[lang]} businessId={businessId} lang={lang} />
+        ) : module === 'ai-marketing-analyst' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <MarketingAnalystPage key={businessId} businessId={businessId} />
           </Suspense>

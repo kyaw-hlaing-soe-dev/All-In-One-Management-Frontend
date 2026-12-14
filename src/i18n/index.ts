@@ -1,3 +1,5 @@
+import myDashboard from '../locales/my/dashboard.json'
+import enDashboard from '../locales/en/dashboard.json'
 import enAnalyst from '../locales/en/analyst.json'
 import myAnalyst from '../locales/my/analyst.json'
 import i18n from 'i18next'
@@ -45,6 +47,7 @@ if (!i18n.isInitialized) {
       en: {
         common: enCommon,
         analyst: enAnalyst,
+        dashboard: enDashboard,
         auth: enAuth,
         products: enProducts,
         orders: enOrders,
@@ -52,6 +55,7 @@ if (!i18n.isInitialized) {
       my: {
         common: myCommon,
         analyst: myAnalyst,
+        dashboard: myDashboard,
         auth: myAuth,
         products: myProducts,
         orders: myOrders,
