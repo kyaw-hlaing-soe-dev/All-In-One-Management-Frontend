@@ -52,3 +52,37 @@ it('uses shop defaults, keeps input on failure and recovers from empty results',
   await user.click(screen.getByRole('link', { name: 'New Analysis' }))
   expect(await screen.findByLabelText('Product name')).toHaveValue('လက်ဖက်')
 })
+
+it('reveals lower priorities on demand and distinguishes ideas without evidence', async () => {
+  await i18n.changeLanguage('en')
+  const user = userEvent.setup()
+  const report = sampleReport('demo')
+  report.recommendations.push({
+    ...report.recommendations[0],
+    priority: 4,
+    basis: 'hypothesis',
+    action: { en: 'Fourth action', my: 'စမ်းကြည့်ပါ' },
+    evidence: [],
+  })
+  vi.spyOn(analystApi, 'library').mockResolvedValue({ reports: [report], saved: [] })
+  render(
+    <MemoryRouter initialEntries={['/?report=' + report.id]}>
+      <QueryClientProvider client={new QueryClient()}>
+        <TooltipProvider>
+          <MarketingAnalystPage businessId="demo" />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </MemoryRouter>,
+  )
+  const more = await screen.findByRole('button', { name: 'More recommendations' })
+  expect(screen.queryByText('Fourth action')).toBeNull()
+  await user.click(more)
+  await user.click(screen.getByText('Fourth action'))
+  expect(screen.getByText('Idea to test')).toBeVisible()
+  expect(screen.queryByRole('group', { name: 'Supporting videos' })).toBeNull()
+  await user.click(more)
+  expect(screen.getByRole('button', { name: report.recommendations[0].action.en })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})

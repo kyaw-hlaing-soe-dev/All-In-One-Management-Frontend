@@ -10,10 +10,26 @@ export function Recommendations({ report }: ReportProps) {
   const [selected, setSelected] = useState(0)
   const panelId = useId()
   const action = report.recommendations[selected]
+  const findings = [
+    ...new Set(
+      report.recommendations
+        .filter((item) => item.basis !== 'hypothesis')
+        .map((item) => item.discovery[lang]),
+    ),
+  ].slice(0, 3)
   const finding = (
     <header className="space-y-1 py-3">
       <h3 className="text-sm text-muted-text">{t('discovery')}</h3>
-      <p className="type-subsection max-w-prose">{report.summary[lang]}</p>
+      {findings.length ? (
+        <ul className="analyst-findings">
+          {findings.map((finding) => (
+            <li key={finding}>{finding}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="type-card">{report.summary[lang]}</p>
+      )}
+      {findings.length > 0 && report.source !== 'demo' && <p>{report.summary[lang]}</p>}
     </header>
   )
   if (!action) return finding
@@ -64,7 +80,7 @@ export function Recommendations({ report }: ReportProps) {
             <div className="space-y-1">
               <h4 className="text-sm text-muted-text">{t('why')}</h4>
               <p className="max-w-prose">
-                {(selected !== 0 || report.source !== 'demo') && action.discovery[lang] + ' '}
+                {!findings.includes(action.discovery[lang]) && action.discovery[lang] + ' '}
                 {action.why[lang]}
               </p>
             </div>

@@ -11,17 +11,29 @@ export interface ReportProps {
 }
 export function PopularContent({ report }: ReportProps) {
   const { t, lang } = useCopy()
+  const ranked = [...report.trends].sort((a, b) => (b.engagement ?? -1) - (a.engagement ?? -1))
   if (!report.trends.length) return <EmptyState title={t('noInsights')} />
   return (
     <section>
       <h3 className="type-subsection pt-3">{t('benefit1')}</h3>
+      <details className="text-muted-text">
+        <summary>{t('rank')}</summary>
+        <p className="type-secondary">{t('formula')}</p>
+      </details>
       <div className="analyst-insight-list">
-        {report.trends.map((row) => {
+        {ranked.map((row, index) => {
           const example = report.videos.find((v) => row.evidence.includes(v.id))
           return (
             <article key={row.format.en} className="analyst-insight-card">
               <div className="space-y-2">
-                <h4 className="type-card">{row.format[lang]}</h4>
+                <h4 className="type-card">
+                  {row.engagement !== null && (
+                    <span className="mr-2 text-muted-text">
+                      {(index + 1).toLocaleString(lang)}.
+                    </span>
+                  )}
+                  {row.format[lang]}
+                </h4>
                 {example?.presentation && (
                   <p className="type-secondary">{example.presentation[lang]}</p>
                 )}
@@ -44,18 +56,6 @@ export function PopularContent({ report }: ReportProps) {
           )
         })}
       </div>
-      <details className="border-t">
-        <summary>{t('compare')}</summary>
-        <p className="type-secondary">{t('formula')}</p>
-        <dl className="max-w-xl divide-y">
-          {report.trends.map((row) => (
-            <div key={row.format.en} className="flex justify-between gap-3 py-2">
-              <dt>{row.format[lang]}</dt>
-              <dd className="font-semibold tabular-nums">{percent(row.engagement)}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
     </section>
   )
 }
