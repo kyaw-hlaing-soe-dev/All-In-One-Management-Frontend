@@ -21,6 +21,10 @@ const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
 }))
 
+const MarketingPlannerPage = lazy(async () => ({
+  default: (await import('@/features/marketing-planner')).MarketingPlannerPage,
+}))
+
 const OrdersPage = lazy(async () => ({
   default: (await import('@/features/orders')).OrdersPage,
 }))
