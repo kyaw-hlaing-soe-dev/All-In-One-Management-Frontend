@@ -37,7 +37,7 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
         <div key={group.en} className="space-y-0.5 border-t border-border-card py-3">
           <h2
             className={cn(
-              'px-2.5 pb-1 text-[13px] font-semibold leading-6 text-muted-text uppercase',
+              'px-2.5 pb-1 text-[13px] font-medium leading-6 text-muted-text',
               labelClass,
             )}
           >
@@ -52,9 +52,9 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
               title={names[lang]}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-10 items-center gap-3 rounded-ds-sm px-2.5 py-1.5 font-medium leading-[1.8] text-label transition-colors hover:bg-[var(--pale)] hover:text-brand focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
+                  'flex min-h-10 items-center gap-3 rounded-ds-sm px-2.5 py-1.5 font-semibold leading-[1.8] text-label transition-colors hover:bg-[var(--pale)] hover:text-brand focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand',
                   isActive &&
-                    'bg-brand font-semibold text-on-brand hover:bg-brand-hover hover:text-on-brand',
+                    'bg-brand font-bold text-on-brand hover:bg-brand-hover hover:text-on-brand',
                 )
               }
             >

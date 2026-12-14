@@ -28,7 +28,7 @@ export function AnalysisOptions() {
     >
       <summary className="flex list-none items-center justify-between gap-2 py-1 font-medium">
         {t('optional')}
-        <span className="flex items-center gap-2 text-[13px] font-normal">
+        <span className="flex items-center gap-2 text-[13px]">
           {t('dates', { days: period })}
           <ChevronDown size={16} className="group-open:rotate-180" />
         </span>
@@ -37,7 +37,9 @@ export function AnalysisOptions() {
         <p className="text-[13px] text-muted-text sm:col-span-2">{t('one')}</p>
         {fields.map(([key, maxLength]) => (
           <div key={key}>
-            <label htmlFor={'analyst-' + key}>{t(key)}</label>
+            <label className="font-semibold" htmlFor={'analyst-' + key}>
+              {t(key)}
+            </label>
             <textarea
               id={'analyst-' + key}
               className="analyst-field aria-invalid:border-danger"

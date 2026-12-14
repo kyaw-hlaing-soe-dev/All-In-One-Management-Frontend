@@ -150,7 +150,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
             <ProductInput products={shop?.products} />
             <label className="block font-medium">
               {t(focused ? 'goal' : 'objective')}
-              <select className="analyst-field font-normal" {...register('objective')}>
+              <select className="analyst-field" {...register('objective')}>
                 {objectives.map((key) => (
                   <option value={key} key={key}>
                     {t(key)}
@@ -159,7 +159,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               </select>
             </label>
             <AnalysisOptions />
-            <Button className="w-full" size="lg" type="submit">
+            <Button className="w-full font-bold" size="lg" type="submit">
               <Search size={16} />
               {t('analyze')}
             </Button>

@@ -1,11 +1,8 @@
 .analyst {
-  --color-brand: #4931ca;
-  --color-brand-hover: #36229f;
-  --color-brand-soft: #efecff;
-  accent-color: var(--color-brand);
   container-type: inline-size;
 }
 .analyst-heading h1 {
+  font-weight: 700;
   font-size: clamp(1.375rem, 2vw, 1.625rem);
   line-height: 1.55;
 }
@@ -58,10 +55,11 @@
 }
 .analyst summary {
   cursor: pointer;
+  font-weight: 600;
 }
 .analyst legend {
   margin-bottom: 0.5rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 .analyst-choice {
   display: flex;
@@ -72,7 +70,7 @@
   gap: 0.5rem;
   text-align: center;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.75rem 0.25rem;
   cursor: pointer;
   border: 1px solid var(--border);
@@ -88,7 +86,6 @@
   border-color: var(--color-brand);
   background: var(--color-brand-soft);
   color: var(--color-brand-hover);
-  font-weight: 500;
 }
 .analyst-choice:has(:focus-visible) {
   outline: 3px solid var(--ring);
@@ -188,7 +185,7 @@
 }
 .analyst-heading .analyst-nav-link[aria-current='page'] {
   background: var(--color-brand-soft);
-  font-weight: 500;
+  font-weight: 600;
 }
 @container (max-width: 649px) {
   .analyst-heading .analyst-nav-link {

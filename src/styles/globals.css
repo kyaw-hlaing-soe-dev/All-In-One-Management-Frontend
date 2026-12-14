@@ -66,7 +66,8 @@
 /* Include dashboard dialogs rendered outside the layout through portals. */
 :root:has(.dashboard-layout) {
   --color-label: #202029;
-  --color-muted-text: #3e3e4b;
+  --color-muted-text: #34343d;
+  --font-weight-medium: 600;
   --color-warning: #834300;
   -webkit-font-smoothing: auto;
   --color-brand: var(--color-text-body);
@@ -79,7 +80,11 @@
 
 @layer base {
   :root:has(.dashboard-layout) body {
-    font-weight: 450;
+    font-weight: 500;
+  }
+
+  :root:has(.dashboard-layout) :is(input, textarea, select) {
+    font-weight: 500;
   }
 
   :root:has(.dashboard-layout) :is(input, textarea)::placeholder {
