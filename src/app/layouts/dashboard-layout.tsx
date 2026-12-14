@@ -60,7 +60,7 @@ export function DashboardLayout() {
   }
 
   return (
-    <div className="dashboard-layout grid min-h-dvh grid-cols-[minmax(0,1fr)] bg-[var(--color-surface-subtle)] text-sm text-[var(--color-text-body)] md:grid-cols-[68px_minmax(0,1fr)] md:[@media(hover:none)]:grid-cols-[272px_minmax(0,1fr)]">
+    <div className="dashboard-layout grid min-h-dvh grid-cols-[minmax(0,1fr)] bg-[var(--color-surface-subtle)] text-body text-text-body md:grid-cols-[68px_minmax(0,1fr)] md:[@media(hover:none)]:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="group sticky top-0 z-10 hidden h-dvh w-[68px] self-start overflow-hidden border-r border-border-card bg-[var(--color-surface-shell)] motion-safe:transition-[width] duration-200 hover:w-[272px] has-[:focus-visible]:w-[272px] [@media(hover:none)]:w-[272px] md:flex md:flex-col">
         <AppSidebar collapsed businessId={businessId} lang={lang} />
         <SidebarControls lang={lang} onToggleLanguage={toggleLanguage} />
@@ -101,7 +101,7 @@ export function DashboardLayout() {
         <SidebarControls lang={lang} onToggleLanguage={toggleLanguage} />
       </dialog>
 
-      <main className="p-4 md:p-6">
+      <main className="min-w-0 p-panel md:p-6">
         <button
           ref={openerRef}
           type="button"
