@@ -15,7 +15,20 @@ function renderPlanner(path = '/app/demo/ai-marketing-planner') {
   )
 }
 
+async function chooseOption(
+  user: ReturnType<typeof userEvent.setup>,
+  label: string,
+  option: string,
+) {
+  await user.click(screen.getByRole('combobox', { name: label }))
+  await user.click(await screen.findByRole('option', { name: option }))
+}
+
 beforeEach(async () => {
+  window.HTMLElement.prototype.hasPointerCapture = () => false
+  window.HTMLElement.prototype.setPointerCapture = () => undefined
+  window.HTMLElement.prototype.releasePointerCapture = () => undefined
+  window.HTMLElement.prototype.scrollIntoView = () => undefined
   window.localStorage.clear()
   await i18n.changeLanguage('en')
 })
@@ -29,6 +42,7 @@ it('shows dashboard totals derived from plans and supports English and Myanmar',
   renderPlanner()
 
   expect(await screen.findByRole('heading', { name: 'AI Marketing Planner' })).toBeVisible()
+  expect(screen.getByText('Plan your marketing activities with AI.')).toBeVisible()
   expect(screen.getByText('Saved Plans')).toBeVisible()
   expect(screen.getByText('4')).toBeVisible()
   expect(screen.getByText('Draft Plans')).toBeVisible()
@@ -180,10 +194,9 @@ it('regenerates strategy and content intentionally without restoring deleted ite
   renderPlanner()
 
   await user.click(await screen.findByRole('button', { name: 'Create New Marketing Plan' }))
-  await user.selectOptions(screen.getByLabelText('Product'), marketingProducts[4].id)
-  await user.selectOptions(screen.getByLabelText('Marketing platform'), 'both')
-  await user.selectOptions(screen.getByLabelText('Campaign duration'), '7')
-  expect(screen.getByLabelText('Product')).toHaveValue(marketingProducts[4].id)
+  await chooseOption(user, 'Product', marketingProducts[4].name.en)
+  await chooseOption(user, 'Marketing platform', 'Both platforms')
+  await chooseOption(user, 'Campaign duration', '7 days')
   await user.click(screen.getByRole('button', { name: 'Generate Marketing Plan' }))
 
   const initialStrategy = (
@@ -225,9 +238,9 @@ it('generates a plan, saves it as a draft, and adds content to the calendar only
   renderPlanner()
 
   await user.click(await screen.findByRole('button', { name: 'Create New Marketing Plan' }))
-  await user.selectOptions(screen.getByLabelText('Product'), marketingProducts[4].id)
-  await user.selectOptions(screen.getByLabelText('Marketing platform'), 'both')
-  await user.selectOptions(screen.getByLabelText('Campaign duration'), '7')
+  await chooseOption(user, 'Product', marketingProducts[4].name.en)
+  await chooseOption(user, 'Marketing platform', 'Both platforms')
+  await chooseOption(user, 'Campaign duration', '7 days')
   await user.click(screen.getByRole('button', { name: 'Generate Marketing Plan' }))
 
   const idea = 'Show three ways to style Woven storage basket'
@@ -258,6 +271,17 @@ it('generates a plan, saves it as a draft, and adds content to the calendar only
   await user.click(await screen.findByRole('button', { name: 'Month' }))
   expect(await screen.findByText('Woven basket storage ideas')).toBeVisible()
   expect(screen.getAllByText('Scheduled').length).toBeGreaterThan(0)
+})
+
+it('keeps product validation when using the shared select controls', async () => {
+  const user = userEvent.setup()
+  renderPlanner()
+
+  await user.click(await screen.findByRole('button', { name: 'Create New Marketing Plan' }))
+  await user.click(screen.getByRole('button', { name: 'Generate Marketing Plan' }))
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Choose a product.')
+  expect(screen.getByRole('heading', { name: 'Create New Marketing Plan' })).toBeVisible()
 })
 
 it('opens plans read-only, switches to edit mode, and lets calendar items be edited, rescheduled, and marked posted', async () => {

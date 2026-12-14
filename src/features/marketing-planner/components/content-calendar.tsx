@@ -8,6 +8,7 @@ import { EmptyState } from '@/shared/components/feedback/empty-state'
 import { Badge } from '@/shared/components/ui/badge'
 import { Button } from '@/shared/components/ui/button'
 import { Card, CardContent } from '@/shared/components/ui/card'
+import { Input } from '@/shared/components/ui/input'
 import {
   Dialog,
   DialogContent,
@@ -17,6 +18,8 @@ import {
 } from '@/shared/components/ui/dialog'
 import { marketingContentEditSchema } from '../schemas/marketing-planner.schema'
 import type { MarketingContent, MarketingPlan } from '../types/marketing-planner.types'
+import { PlannerTextField } from './planner-text-field'
+import { formatYangonDate } from '@/shared/lib/date'
 
 interface ContentCalendarProps {
   plans: MarketingPlan[]
@@ -40,12 +43,13 @@ function mondayOf(date: Date) {
   return start
 }
 
-function dateLabel(date: Date, language: string) {
-  return new Intl.DateTimeFormat(language, {
+function dateLabel(date: Date, language: 'en' | 'my') {
+  return formatYangonDate(date, language, {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
-  }).format(date)
+    year: undefined,
+  })
 }
 
 export function ContentCalendar({
@@ -99,7 +103,7 @@ export function ContentCalendar({
 
   const currentTitle =
     view === 'month'
-      ? new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric' }).format(anchor)
+      ? formatYangonDate(anchor, language, { month: 'long', year: 'numeric', day: undefined })
       : `${dateLabel(dates[0], language)} – ${dateLabel(dates[dates.length - 1], language)}`
 
   const stepPeriod = (amount: number) => {
@@ -283,19 +287,22 @@ export function ContentCalendar({
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
-              <ContentField
+              <PlannerTextField
+                id={`calendar-${active.item.id}-idea`}
                 label={t('contentIdea')}
                 value={active.item.idea[language]}
                 editable={editing}
                 onChange={(value) => updateActive('idea', value)}
               />
-              <ContentField
+              <PlannerTextField
+                id={`calendar-${active.item.id}-type`}
                 label={t('contentType')}
                 value={active.item.contentType[language]}
                 editable={editing}
                 onChange={(value) => updateActive('contentType', value)}
               />
-              <ContentField
+              <PlannerTextField
+                id={`calendar-${active.item.id}-caption`}
                 label={t('caption')}
                 value={active.item.caption[language]}
                 editable={editing}
@@ -303,8 +310,7 @@ export function ContentCalendar({
               />
               <label className="block space-y-1.5">
                 <span className="text-sm font-medium">{t('hashtags')}</span>
-                <input
-                  className="field-control"
+                <Input
                   value={active.item.hashtags.join(' ')}
                   disabled={!editing}
                   onChange={(event) => updateActive('hashtags', event.target.value)}
@@ -312,9 +318,8 @@ export function ContentCalendar({
               </label>
               <label className="block space-y-1.5">
                 <span className="text-sm font-medium">{t('postingDateTime')}</span>
-                <input
+                <Input
                   type="datetime-local"
-                  className="field-control"
                   value={active.item.scheduledAt}
                   disabled={!editing}
                   onChange={(event) => updateActive('scheduledAt', event.target.value)}
@@ -413,7 +418,14 @@ function CalendarItem({
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{item.idea[language]}</p>
           <p className="mt-1 text-xs text-[var(--color-muted-text)]">
-            {t(item.platform)} · {item.scheduledAt.slice(11, 16)}
+            {t(item.platform)} ·{' '}
+            {formatYangonDate(item.scheduledAt, language, {
+              year: undefined,
+              month: undefined,
+              day: undefined,
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
           </p>
         </div>
         <Badge variant={item.status === 'posted' ? 'success' : 'info'}>{t(item.status)}</Badge>
@@ -462,34 +474,5 @@ function CalendarItem({
         )}
       </div>
     </article>
-  )
-}
-
-function ContentField({
-  label,
-  value,
-  editable,
-  onChange,
-}: {
-  label: string
-  value: string
-  editable: boolean
-  onChange: (value: string) => void
-}) {
-  return (
-    <label className="block space-y-1.5">
-      <span className="text-sm font-medium">{label}</span>
-      {editable ? (
-        <textarea
-          className="field-control min-h-20 resize-y"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-        />
-      ) : (
-        <p className="rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface-shell)] p-3 text-sm">
-          {value}
-        </p>
-      )}
-    </label>
   )
 }

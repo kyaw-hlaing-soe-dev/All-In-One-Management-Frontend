@@ -1,9 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { ReactNode } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/shared/components/common/page-header'
 import { Button } from '@/shared/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shared/components/ui/select'
 import {
   marketingPlanRequestSchema,
   type MarketingPlanFormValues,
@@ -41,52 +48,117 @@ export function MarketingPlanForm({ onBack, onGenerate }: MarketingPlanFormProps
         noValidate
       >
         <Field label={t('goal')} id="planner-goal" error={form.formState.errors.goal?.message}>
-          <select id="planner-goal" className="field-control" {...form.register('goal')}>
-            <option value="increase-sales">{t('goalIncreaseSales')}</option>
-            <option value="promote-new-product">{t('goalPromoteProduct')}</option>
-            <option value="clear-old-stock">{t('goalClearStock')}</option>
-            <option value="increase-brand-awareness">{t('goalBrandAwareness')}</option>
-          </select>
+          <Controller
+            control={form.control}
+            name="goal"
+            render={({ field, fieldState }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger
+                  ref={field.ref}
+                  id="planner-goal"
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
+                  aria-describedby={fieldState.error ? 'planner-goal-error' : undefined}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="increase-sales">{t('goalIncreaseSales')}</SelectItem>
+                  <SelectItem value="promote-new-product">{t('goalPromoteProduct')}</SelectItem>
+                  <SelectItem value="clear-old-stock">{t('goalClearStock')}</SelectItem>
+                  <SelectItem value="increase-brand-awareness">
+                    {t('goalBrandAwareness')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
         </Field>
         <Field
           label={t('product')}
           id="planner-product"
           error={form.formState.errors.productId?.message}
         >
-          <select id="planner-product" className="field-control" {...form.register('productId')}>
-            <option value="">{t('chooseProduct')}</option>
-            {marketingProducts.map((product) => (
-              <option key={product.id} value={product.id}>
-                {product.name[language]}
-              </option>
-            ))}
-          </select>
+          <Controller
+            control={form.control}
+            name="productId"
+            render={({ field, fieldState }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger
+                  ref={field.ref}
+                  id="planner-product"
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
+                  aria-describedby={fieldState.error ? 'planner-product-error' : undefined}
+                >
+                  <SelectValue placeholder={t('chooseProduct')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {marketingProducts.map((product) => (
+                    <SelectItem key={product.id} value={product.id}>
+                      {product.name[language]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
         </Field>
         <Field
           label={t('platform')}
           id="planner-platform"
           error={form.formState.errors.platform?.message}
         >
-          <select id="planner-platform" className="field-control" {...form.register('platform')}>
-            <option value="tiktok">TikTok</option>
-            <option value="facebook">Facebook</option>
-            <option value="both">{t('bothPlatforms')}</option>
-          </select>
+          <Controller
+            control={form.control}
+            name="platform"
+            render={({ field, fieldState }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger
+                  ref={field.ref}
+                  id="planner-platform"
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="tiktok">TikTok</SelectItem>
+                  <SelectItem value="facebook">Facebook</SelectItem>
+                  <SelectItem value="both">{t('bothPlatforms')}</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
         </Field>
         <Field
           label={t('durationLabel')}
           id="planner-duration"
           error={form.formState.errors.durationDays?.message}
         >
-          <select
-            id="planner-duration"
-            className="field-control"
-            {...form.register('durationDays')}
-          >
-            <option value={7}>{t('duration', { count: 7 })}</option>
-            <option value={14}>{t('duration', { count: 14 })}</option>
-            <option value={30}>{t('duration', { count: 30 })}</option>
-          </select>
+          <Controller
+            control={form.control}
+            name="durationDays"
+            render={({ field, fieldState }) => (
+              <Select value={String(field.value)} onValueChange={field.onChange}>
+                <SelectTrigger
+                  ref={field.ref}
+                  id="planner-duration"
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {[7, 14, 30].map((days) => (
+                    <SelectItem key={days} value={String(days)}>
+                      {t('duration', { count: days })}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
         </Field>
         <p className="type-secondary">{t('mockGenerationNote')}</p>
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

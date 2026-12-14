@@ -5,9 +5,12 @@ import { PageHeader } from '@/shared/components/common/page-header'
 import { Button } from '@/shared/components/ui/button'
 import { Badge } from '@/shared/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
+import { Input } from '@/shared/components/ui/input'
 import { ConfirmDialog } from '@/shared/components/feedback/confirm-dialog'
+import { formatYangonDateTime } from '@/shared/lib/date'
 import { regenerateMarketingContent, regenerateMarketingPlan } from '../mocks/marketing-plans.mock'
 import type { MarketingPlan } from '../types/marketing-planner.types'
+import { PlannerTextField } from './planner-text-field'
 
 interface MarketingPlanEditorProps {
   plan: MarketingPlan
@@ -60,25 +63,46 @@ export function MarketingPlanEditor({
       <PageHeader
         title={isSaved ? plan.name[language] : t('generatedTitle')}
         description={t('reviewDescription')}
+        titleClassName="xl:whitespace-nowrap"
+        contentClassName="!max-w-[1400px]"
         actions={
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" onClick={onBack}>
+          <div className="flex flex-wrap gap-2 xl:flex-nowrap">
+            <Button
+              type="button"
+              variant="outline"
+              className="shrink-0 whitespace-nowrap [overflow-wrap:normal]"
+              onClick={onBack}
+            >
               {t('backToPlans')}
             </Button>
             {!editable && onEdit && (
-              <Button type="button" onClick={onEdit}>
+              <Button
+                type="button"
+                className="shrink-0 whitespace-nowrap [overflow-wrap:normal]"
+                onClick={onEdit}
+              >
                 <Pencil className="size-4" aria-hidden="true" />
                 {t('editPlan')}
               </Button>
             )}
             {isSaved && editable && onDeletePlan && (
-              <Button type="button" variant="destructive" onClick={() => setConfirmDelete(true)}>
+              <Button
+                type="button"
+                variant="destructive"
+                className="shrink-0 whitespace-nowrap [overflow-wrap:normal]"
+                onClick={() => setConfirmDelete(true)}
+              >
                 <Trash2 className="size-4" aria-hidden="true" />
                 {t('deletePlan')}
               </Button>
             )}
             {plan.status === 'scheduled' && onOpenCalendar && (
-              <Button type="button" variant="outline" onClick={onOpenCalendar}>
+              <Button
+                type="button"
+                variant="outline"
+                className="shrink-0 whitespace-nowrap [overflow-wrap:normal]"
+                onClick={onOpenCalendar}
+              >
                 <CalendarClock className="size-4" aria-hidden="true" />
                 {t('openCalendar')}
               </Button>
@@ -93,7 +117,7 @@ export function MarketingPlanEditor({
             {editable ? (
               <label className="block space-y-1.5">
                 <span className="text-sm font-medium">{t('planName')}</span>
-                <input
+                <Input
                   className="field-control"
                   value={plan.name[language]}
                   onChange={(event) => updateCopy('name', event.target.value)}
@@ -117,14 +141,14 @@ export function MarketingPlanEditor({
           </div>
         </CardHeader>
         <CardContent className="space-y-5">
-          <CopyField
+          <PlannerTextField
             id="plan-strategy"
             label={t('strategy')}
             value={plan.strategy[language]}
             editable={editable}
             onChange={(value) => updateCopy('strategy', value)}
           />
-          <CopyField
+          <PlannerTextField
             id="plan-audience"
             label={t('targetAudience')}
             value={plan.targetAudience[language]}
@@ -219,38 +243,6 @@ export function MarketingPlanEditor({
   )
 }
 
-function CopyField({
-  id,
-  label,
-  value,
-  editable,
-  onChange,
-}: {
-  id: string
-  label: string
-  value: string
-  editable: boolean
-  onChange: (value: string) => void
-}) {
-  return (
-    <label className="block space-y-1.5" htmlFor={id}>
-      <span className="text-sm font-medium">{label}</span>
-      {editable ? (
-        <textarea
-          id={id}
-          className="field-control min-h-24 resize-y"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-        />
-      ) : (
-        <p className="rounded-ds-md border border-[var(--color-border-card)] bg-[var(--color-surface-shell)] p-3 text-sm leading-relaxed">
-          {value}
-        </p>
-      )}
-    </label>
-  )
-}
-
 function MarketingContentCard({
   item,
   index,
@@ -307,17 +299,9 @@ function MarketingContentCard({
     setEditing(false)
   }
 
-  const date = new Date(item.scheduledAt)
-  const formattedDate = Number.isNaN(date.getTime())
+  const formattedDate = Number.isNaN(new Date(item.scheduledAt).getTime())
     ? item.scheduledAt
-    : new Intl.DateTimeFormat(language === 'my' ? 'my-MM' : 'en-US', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-      }).format(date)
+    : formatYangonDateTime(item.scheduledAt, language)
 
   return (
     <Card>
@@ -372,26 +356,38 @@ function MarketingContentCard({
 
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <DetailSection title={t('contentIdea')}>
-            <EditableCopy
-              ariaLabel={`${t('contentIdea')} ${index + 1}`}
+            <PlannerTextField
+              label={t('contentIdea')}
               value={item.idea[language]}
               editable={editing}
+              showLabel={false}
+              displayStyle="plain"
+              inputClassName="min-h-16 text-sm"
+              ariaLabel={`${t('contentIdea')} ${index + 1}`}
               onChange={(value) => updateCopy('idea', value)}
             />
           </DetailSection>
           <DetailSection title={t('contentType')}>
-            <EditableCopy
-              ariaLabel={`${t('contentType')} ${index + 1}`}
+            <PlannerTextField
+              label={t('contentType')}
               value={item.contentType[language]}
               editable={editing}
+              showLabel={false}
+              displayStyle="plain"
+              inputClassName="min-h-16 text-sm"
+              ariaLabel={`${t('contentType')} ${index + 1}`}
               onChange={(value) => updateCopy('contentType', value)}
             />
           </DetailSection>
           <DetailSection title={t('whyThisPost')}>
-            <EditableCopy
-              ariaLabel={`${t('whyThisPost')} ${index + 1}`}
+            <PlannerTextField
+              label={t('whyThisPost')}
               value={item.whyThisPost[language]}
               editable={editing}
+              showLabel={false}
+              displayStyle="plain"
+              inputClassName="min-h-16 text-sm"
+              ariaLabel={`${t('whyThisPost')} ${index + 1}`}
               onChange={(value) => updateCopy('whyThisPost', value)}
             />
           </DetailSection>
@@ -420,17 +416,21 @@ function MarketingContentCard({
             />
           </DetailSection>
           <DetailSection title={t('caption')}>
-            <EditableCopy
-              ariaLabel={`${t('caption')} ${index + 1}`}
+            <PlannerTextField
+              label={t('caption')}
               value={item.caption[language]}
               editable={editing}
+              showLabel={false}
+              displayStyle="plain"
+              inputClassName="min-h-16 text-sm"
+              ariaLabel={`${t('caption')} ${index + 1}`}
               onChange={(value) => updateCopy('caption', value)}
             />
           </DetailSection>
           <DetailSection title={t('hashtags')}>
             {editing ? (
-              <input
-                className="field-control h-10"
+              <Input
+                className="h-10"
                 value={item.hashtags.join(' ')}
                 onChange={(event) =>
                   onUpdate({
@@ -451,17 +451,21 @@ function MarketingContentCard({
             )}
           </DetailSection>
           <DetailSection title={t('callToAction')}>
-            <EditableCopy
-              ariaLabel={`${t('callToAction')} ${index + 1}`}
+            <PlannerTextField
+              label={t('callToAction')}
               value={item.callToAction[language]}
               editable={editing}
+              showLabel={false}
+              displayStyle="plain"
+              inputClassName="min-h-16 text-sm"
+              ariaLabel={`${t('callToAction')} ${index + 1}`}
               onChange={(value) => updateCopy('callToAction', value)}
             />
           </DetailSection>
           <DetailSection title={t('suggestedPostingTime')}>
             {editing ? (
-              <input
-                className="field-control h-10"
+              <Input
+                className="h-10"
                 type="datetime-local"
                 value={item.scheduledAt}
                 onChange={(event) => onUpdate({ ...item, scheduledAt: event.target.value })}
@@ -489,29 +493,6 @@ function DetailSection({ title, children }: { title: string; children: ReactNode
       <h4 className="mb-2 text-sm font-semibold">{title}</h4>
       {children}
     </section>
-  )
-}
-
-function EditableCopy({
-  ariaLabel,
-  value,
-  editable,
-  onChange,
-}: {
-  ariaLabel: string
-  value: string
-  editable: boolean
-  onChange: (value: string) => void
-}) {
-  return editable ? (
-    <textarea
-      className="field-control min-h-16 resize-y text-sm"
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      aria-label={ariaLabel}
-    />
-  ) : (
-    <p className="whitespace-pre-wrap text-sm leading-relaxed">{value}</p>
   )
 }
 
