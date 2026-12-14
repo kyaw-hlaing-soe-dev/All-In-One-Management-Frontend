@@ -38,7 +38,7 @@ export function DashboardPage({ title, lang, menuButton, data }: DashboardPagePr
   }
 
   return (
-    <section aria-label={title} className="@container">
+    <section aria-label={title}>
       <DashboardHeader
         title={title}
         lang={lang}

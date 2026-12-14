@@ -76,59 +76,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@container (max-width: 850px) {
-  .analyst-heading {
-    position: relative;
-    gap: 0.5rem;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .analyst-heading h1 {
-    padding-right: 6rem;
-  }
-  .analyst-demo {
-    position: absolute;
-    right: 0;
-    top: 0;
-  }
-  .analyst-heading nav {
-    justify-content: space-between;
-    width: 100%;
-  }
-}
-@media (max-width: 767px) {
-  .analyst-heading {
-    margin-top: -3rem;
-  }
-  .analyst-heading h1 {
-    font-size: var(--text-lg);
-    padding-right: 4rem;
-    margin-left: 3rem;
-    min-height: 2.25rem;
-    display: flex;
-    align-items: center;
-  }
-}
-
 .analyst summary {
   min-height: var(--spacing-control);
   align-content: center;
 }
-.analyst-heading .analyst-nav-link {
-  padding-inline: 0.75rem;
-  border-radius: var(--radius-ds-sm);
-}
-.analyst-heading .analyst-nav-link[aria-current='page'] {
-  background: var(--color-brand-soft);
-  font-weight: var(--font-weight-semibold);
-}
-@container (max-width: 850px) {
-  .analyst-heading .analyst-nav-link {
-    font-size: var(--text-caption);
-    padding-inline: 0.5rem;
-  }
-}
-
 .analyst-insight-list {
   display: grid;
   gap: var(--spacing-panel);
@@ -276,10 +227,6 @@
 }
 
 @container (max-width: 325px) {
-  .analyst-heading h1 {
-    font-size: var(--text-base);
-    padding-right: 3.5rem;
-  }
   .analyst-filters button {
     font-size: var(--text-caption);
     padding-inline: var(--spacing);

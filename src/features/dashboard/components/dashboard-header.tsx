@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/common/page-header'
 import { CalendarDays } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { ReactNode } from 'react'
@@ -33,30 +34,30 @@ export function DashboardHeader({ title, lang, menuButton, period, onPeriodChang
         }).format(today)
       : formatYangonDate(today, lang, { weekday: 'long', month: 'long' })
   return (
-    <div className="border-b border-border-card bg-surface px-panel py-3 md:px-6">
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-2 gap-y-2 @2xl:flex @2xl:gap-5">
-        <div className="col-span-full flex items-center gap-3 [&>button]:size-control @2xl:mr-auto">
-          {menuButton}
-          <h1 className="type-section font-bold">{title}</h1>
-        </div>
-        <p className="type-secondary">{date}</p>
-        <Select value={period} onValueChange={onPeriodChange}>
-          <SelectTrigger
-            aria-label={t('period')}
-            className="w-auto border-border-card gap-3 font-medium"
-          >
-            <CalendarDays aria-hidden size={16} />
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align="end" sideOffset={4}>
-            {periods.map((key) => (
-              <SelectItem key={key} value={key} className="min-h-control">
-                {t(key)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-    </div>
+    <PageHeader
+      menuButton={menuButton}
+      title={title}
+      actions={
+        <>
+          <p className="type-secondary">{date}</p>
+          <Select value={period} onValueChange={onPeriodChange}>
+            <SelectTrigger
+              aria-label={t('period')}
+              className="w-auto border-border-card gap-3 py-1.5 font-medium"
+            >
+              <CalendarDays aria-hidden size={16} />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end" sideOffset={4}>
+              {periods.map((key) => (
+                <SelectItem key={key} value={key} className="min-h-control">
+                  {t(key)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </>
+      }
+    />
   )
 }

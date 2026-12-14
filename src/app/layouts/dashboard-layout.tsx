@@ -59,6 +59,7 @@ export function DashboardLayout() {
     return <NotFoundPage />
   }
 
+  const hasPageHeader = module === 'dashboard' || module === 'ai-marketing-analyst'
   const menuButton = (
     <button
       ref={openerRef}
@@ -114,15 +115,17 @@ export function DashboardLayout() {
         <SidebarControls lang={lang} onToggleLanguage={toggleLanguage} />
       </dialog>
 
-      <main
-        className={module === 'dashboard' ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}
-      >
-        {module !== 'dashboard' && <div className="mb-3 md:hidden">{menuButton}</div>}
+      <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
+        {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
         {module === 'dashboard' ? (
           <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
         ) : module === 'ai-marketing-analyst' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <MarketingAnalystPage key={businessId} businessId={businessId} />
+            <MarketingAnalystPage
+              menuButton={menuButton}
+              key={businessId}
+              businessId={businessId}
+            />
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />
