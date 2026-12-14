@@ -1,5 +1,5 @@
-import { Link, useNavigate, useSearchParams } from 'react-router'
-import { Bookmark, Check, Plus, Users, Film, MessagesSquare, Lightbulb } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router'
+import { Bookmark, Check, Plus } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { EmptyState } from '@/shared/components/feedback/empty-state'
 import { formatYangonDate } from '@/shared/lib/date'
@@ -65,62 +65,60 @@ function ManualSources({ report }: ReportProps) {
 export function AnalysisReportPage({ report }: ReportProps) {
   const { t, lang } = useCopy()
   const { library, change } = useReports()
-  const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const section = params.get('section') ?? 'overview'
   const current = Object.hasOwn(sections, section) ? (section as keyof typeof sections) : 'overview'
   const Section = sections[current]
   const saved = library.reports.some((r) => r.id === report.id)
   const { request, limitations } = report
-  const metrics = [
-    ['videos', Film, report.videos.length],
-    ['creators', Users, new Set(report.videos.map((v) => v.creator)).size],
-    ['questions', MessagesSquare, report.customers.length],
-    ['ideas', Lightbulb, report.recommendations.length],
-  ] as const
+  function showSection(key: string, persisted = saved) {
+    const next = new URLSearchParams(params)
+    if (persisted) {
+      next.delete('view')
+      next.set('report', report.id)
+    }
+    next.set('section', key)
+    setParams(next, { replace: true })
+  }
   const save = () =>
     change.mutate(
       { type: 'save', report },
       {
-        onSuccess: () =>
-          navigate('?report=' + encodeURIComponent(report.id) + '&section=' + current, {
-            replace: true,
-          }),
+        onSuccess: () => showSection(current, true),
       },
     )
   return (
-    <div className="space-y-3">
+    <div
+      className={
+        current === 'videos' ? 'mx-auto max-w-5xl space-y-3' : 'mx-auto max-w-3xl space-y-3'
+      }
+    >
       <div className="analyst-report-header">
         <div className="min-w-0">
-          <h2 className="type-page">{report.title}</h2>
+          <h2 className="type-section font-bold">{report.title}</h2>
+          {report.title !== request.products && <p>{request.products}</p>}
           <details className="max-w-2xl text-caption text-muted-text">
-            <summary className="w-fit py-1">
-              {t(request.category)} · {report.videos.length.toLocaleString(lang)} TikTok{' '}
-              {t('videosShort')}
+            <summary className="py-2 font-normal" title={t('scope')}>
+              {formatYangonDate(report.createdAt, lang)} · {t('sourceReport_' + report.source)} ·{' '}
+              {report.videos.length.toLocaleString(lang)} {t('videosShort')} ·{' '}
+              <span className="whitespace-nowrap">
+                {t('dates', { days: Number(request.period).toLocaleString(lang) })}
+              </span>
             </summary>
-            <div className="mt-2 space-y-3 rounded-ds-md bg-surface-shell p-3">
+            <div className="space-y-3 rounded-ds-md bg-surface-shell p-3">
               <p>
-                {formatYangonDate(report.createdAt, lang)} ·{' '}
-                {t('dates', { days: Number(request.period).toLocaleString(lang) })} ·{' '}
-                {t('source_' + report.source)}
+                {t('creators')} {new Set(report.videos.map((v) => v.creator)).size} ·{' '}
+                {t('questions')} {report.customers.length} · {t('ideas')}{' '}
+                {report.recommendations.length}
               </p>
-              <div className="flex flex-wrap gap-4">
-                {metrics.map(([key, Icon, count]) => (
-                  <span key={key} className="flex items-center gap-1">
-                    <Icon size={16} />
-                    {count} {t(key === 'videos' ? 'videosShort' : key)}
-                  </span>
-                ))}
-              </div>
               <p>
-                {t(request.objective)} · {limitations.description[lang]}
+                {t(request.category)} · {t(request.objective)} · {limitations.description[lang]}
               </p>
             </div>
           </details>
-          {report.title !== request.products && <p>{request.products}</p>}
         </div>
         <div className="analyst-report-actions">
-          <Button asChild variant="outline">
+          <Button asChild variant="ghost">
             <Link aria-label={t('start')} to="?view=new">
               <Plus size={16} />
               {t('newShort')}
@@ -148,14 +146,7 @@ export function AnalysisReportPage({ report }: ReportProps) {
             className="shrink-0 focus-visible:-outline-offset-4 rounded-none border-b-2 border-transparent px-1 text-muted-text max-sm:text-caption aria-[current=page]:border-brand aria-[current=page]:text-brand"
             key={key}
             aria-current={key === current ? 'page' : undefined}
-            onClick={() =>
-              setParams(
-                saved
-                  ? { report: report.id, section: key }
-                  : { view: params.get('view') === 'sample' ? 'sample' : 'result', section: key },
-                { replace: true },
-              )
-            }
+            onClick={() => showSection(key)}
           >
             {t(key === 'overview' ? key : key + 'Short')}
           </Button>

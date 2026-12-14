@@ -1,5 +1,4 @@
-import { useFormContext, useWatch } from 'react-hook-form'
-import { Plus } from 'lucide-react'
+import { useFormContext } from 'react-hook-form'
 import { Input } from '@/shared/components/ui/input'
 import { Button } from '@/shared/components/ui/button'
 import { useCopy } from '../hooks/use-analyst'
@@ -9,15 +8,13 @@ export function ProductInput({ products = [] }: ShopDefaults) {
   const { t } = useCopy()
   const {
     register,
-    control,
+    getValues,
     setValue,
     setFocus,
     formState: { errors },
   } = useFormContext<AnalysisRequest>()
-  const [category, value] = useWatch({ control, name: ['category', 'products'] })
-  const example = category && !products.length && !value ? t('example_' + category) : null
   function add(name: string) {
-    const current = value
+    const current = getValues('products')
       .split(/[,၊]/)
       .map((s) => s.trim())
       .filter(Boolean)
@@ -28,46 +25,36 @@ export function ProductInput({ products = [] }: ShopDefaults) {
     setFocus('products')
   }
   return (
-    <div className="space-y-2">
-      <label className="block font-medium" htmlFor="analyst-products">
+    <div className="min-w-0">
+      <label className="block font-semibold" htmlFor="analyst-products">
         {t('products')}
       </label>
-      <div className="relative">
-        <Input
-          id="analyst-products"
-          className="min-h-12"
-          maxLength={180}
-          required
-          {...register('products')}
-          placeholder={example ? '' : t('hint')}
-          aria-invalid={!!errors.products}
-          aria-describedby={errors.products ? 'analyst-product-error' : undefined}
-        />
-        {example && (
-          <button
-            type="button"
-            title={t('chooseExample')}
-            className="absolute inset-y-1 right-1 flex max-w-[80%] items-center gap-1 rounded-ds-sm bg-surface-shell px-3 text-caption text-muted-text hover:bg-brand-soft hover:text-brand"
-            onClick={() => add(example)}
-          >
-            <Plus size={14} className="shrink-0" />
-            <span className="truncate">{example}</span>
-          </button>
-        )}
-      </div>
-      {products.length > 1 && (
-        <div className="flex flex-wrap gap-2">
-          {products.map((name) => (
-            <Button type="button" variant="secondary" key={name} onClick={() => add(name)}>
-              {name}
-            </Button>
-          ))}
-        </div>
-      )}
+      <Input
+        id="analyst-products"
+        className="mt-2 min-h-12"
+        maxLength={180}
+        required
+        {...register('products')}
+        placeholder={t('productRequired')}
+        aria-invalid={!!errors.products}
+        aria-describedby={errors.products ? 'analyst-product-error' : undefined}
+      />
       {errors.products && (
-        <p id="analyst-product-error" role="alert" className="text-danger">
+        <p id="analyst-product-error" role="alert" className="mt-2 text-danger">
           {t('productRequired')}
         </p>
+      )}
+      {products.length > 1 && (
+        <details className="mt-1">
+          <summary className="text-muted-text">{t('shopProducts')}</summary>
+          <div className="flex flex-wrap gap-2">
+            {products.map((name) => (
+              <Button type="button" variant="secondary" key={name} onClick={() => add(name)}>
+                {name}
+              </Button>
+            ))}
+          </div>
+        </details>
       )}
     </div>
   )

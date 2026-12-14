@@ -1,16 +1,7 @@
 import { useState } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  Armchair,
-  Check,
-  CookingPot,
-  LayoutGrid,
-  Search,
-  Shirt,
-  Smartphone,
-  SprayCan,
-} from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { categories, objectives, requestSchema } from '../schemas/analysis.schema'
 import { useCopy } from '../hooks/use-analyst'
@@ -18,18 +9,6 @@ import type { AnalysisRequest, ShopDefaults } from '../types/analysis.types'
 import { ProductInput } from './product-input'
 import { AnalysisOptions } from './analysis-options'
 
-const icons = {
-  fashion: Shirt,
-  beauty: SprayCan,
-  food: CookingPot,
-  electronics: Smartphone,
-  home: Armchair,
-  other: LayoutGrid,
-}
-function CategoryIcon({ category, size }: { category: AnalysisRequest['category']; size: number }) {
-  const Icon = icons[category]
-  return <Icon size={size} strokeWidth={1.7} />
-}
 interface FormProps {
   focused?: boolean
   shop?: ShopDefaults
@@ -57,7 +36,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form
   const category = useWatch({ control, name: 'category' })
   function choose(key: AnalysisRequest['category']) {
@@ -69,100 +48,97 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
     <FormProvider {...form}>
       <form
         aria-label={t('quick')}
-        className="space-y-6"
+        className="space-y-4"
         onSubmit={handleSubmit(submit)}
         noValidate
       >
         {focused && (
-          <div className="space-y-4">
-            <div className="flex gap-1" aria-hidden>
-              <span className="h-1 flex-1 rounded bg-brand" />
-              <span className={'h-1 flex-1 rounded ' + (choosing ? 'bg-brand-soft' : 'bg-brand')} />
-            </div>
-            <h2 className="type-section">{t(choosing ? 'selling' : 'productQuestion')}</h2>
-          </div>
+          <h2 className="type-section font-bold">{t(choosing ? 'selling' : 'productQuestion')}</h2>
         )}
-        {(!focused || choosing) && (
-          <fieldset>
-            <legend className={focused ? 'sr-only' : undefined}>{t('category')}</legend>
-            <div
-              className={
-                (focused ? 'analyst-picker' : 'analyst-categories') + ' grid grid-cols-3 gap-2'
-              }
-            >
-              {categories.map((key) => {
-                const label = (
-                  <>
-                    <CategoryIcon category={key} size={focused ? 26 : 22} />
-                    {t(key)}
-                    {category === key && (
-                      <Check className="absolute top-2 right-2 text-brand" size={14} />
-                    )}
-                  </>
-                )
-                return focused ? (
-                  <button
-                    key={key}
-                    className="analyst-choice"
-                    type="button"
-                    autoFocus={category === key}
-                    aria-pressed={category === key}
-                    onClick={() => choose(key)}
-                  >
-                    {label}
-                  </button>
-                ) : (
-                  <label key={key} className="analyst-choice">
-                    <input
-                      className="sr-only"
-                      type="radio"
-                      {...register('category')}
-                      value={key}
+        {choosing ? (
+          <div className="divide-y">
+            {categories.map((key) => (
+              <Button
+                type="button"
+                variant="ghost"
+                key={key}
+                className="w-full justify-between rounded-none py-4 text-base"
+                autoFocus={category === key}
+                aria-pressed={category === key}
+                onClick={() => choose(key)}
+              >
+                {t(key)}
+                <ChevronRight size={16} />
+              </Button>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className={focused ? 'space-y-4' : 'analyst-fields'}>
+              {focused && category ? (
+                <div className="flex items-center justify-between border-b">
+                  <span>{t(category)}</span>
+                  <Button type="button" variant="link" onClick={() => setChoosing(true)}>
+                    {t('change')}
+                  </Button>
+                </div>
+              ) : (
+                <div className="min-w-0">
+                  <label className="block font-semibold" htmlFor="analyst-category">
+                    {t('category')}
+                  </label>
+                  <div className="relative mt-2">
+                    <select
+                      id="analyst-category"
+                      className="field-control block min-h-12 appearance-none pr-10 invalid:text-placeholder forced-colors:appearance-auto"
                       required
                       aria-invalid={!!errors.category}
+                      aria-describedby={errors.category ? 'category-error' : undefined}
+                      {...register('category')}
+                    >
+                      <option value="">{t('choose')}</option>
+                      {categories.map((key) => (
+                        <option key={key} value={key}>
+                          {t(key)}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden
+                      size={16}
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary forced-colors:hidden"
                     />
-                    {label}
-                  </label>
-                )
-              })}
+                  </div>
+                  {errors.category && (
+                    <p id="category-error" role="alert" className="mt-2 text-danger">
+                      {t('choose')}
+                    </p>
+                  )}
+                </div>
+              )}
+              <ProductInput products={shop?.products} />
             </div>
-            {errors.category && (
-              <p role="alert" className="mt-2 text-danger">
-                {t('choose')}
-              </p>
-            )}
-          </fieldset>
-        )}
-        {!choosing && (
-          <>
-            {focused && category && (
-              <div className="flex items-center gap-2 rounded-ds-md bg-surface-shell pl-3">
-                <CategoryIcon category={category} size={18} />
-                {t(category)}
-                <Button
-                  variant="link"
-                  type="button"
-                  className="ml-auto"
-                  onClick={() => setChoosing(true)}
-                >
-                  {t('change')}
-                </Button>
-              </div>
-            )}
-            <ProductInput products={shop?.products} />
-            <label className="block font-medium">
-              {t(focused ? 'goal' : 'objective')}
-              <select className="field-control mt-2 block" {...register('objective')}>
+            <fieldset className="min-w-0">
+              <legend className="font-semibold">{t('goal')}</legend>
+              <div className="grid auto-rows-fr overflow-hidden rounded-ds-md border border-border-card sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2 sm:overflow-visible sm:rounded-none sm:border-0">
                 {objectives.map((key) => (
-                  <option value={key} key={key}>
-                    {t(key)}
-                  </option>
+                  <label
+                    key={key}
+                    className="flex min-h-control cursor-pointer items-center gap-3 border-border-card px-3 py-2 font-normal text-text-secondary hover:bg-row-hover has-checked:bg-surface-shell has-checked:font-semibold has-checked:text-text-primary max-sm:not-last:border-b sm:min-h-12 sm:rounded-ds-md sm:border sm:has-checked:border-brand"
+                  >
+                    <input
+                      type="radio"
+                      className="size-4 shrink-0"
+                      value={key}
+                      {...register('objective')}
+                    />
+                    {t('focus_' + key)}
+                  </label>
                 ))}
-              </select>
-            </label>
+              </div>
+            </fieldset>
             <AnalysisOptions />
-            <Button className="w-full" size="lg" type="submit">
-              <Search size={16} />
+            <Button className="w-full" size="lg" type="submit" disabled={isSubmitting}>
               {t('analyze')}
             </Button>
           </>

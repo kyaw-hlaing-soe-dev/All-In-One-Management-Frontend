@@ -36,7 +36,10 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
       {WORKSPACE_GROUPS.map((group) => (
         <div key={group.en} className="space-y-0.5 border-t border-border-card py-3">
           <h2
-            className={cn('px-2.5 pb-1 text-caption font-semibold text-text-secondary', labelClass)}
+            className={cn(
+              'px-2.5 pb-1 text-caption font-extralight text-text-secondary',
+              labelClass,
+            )}
           >
             {group[lang]}
           </h2>
