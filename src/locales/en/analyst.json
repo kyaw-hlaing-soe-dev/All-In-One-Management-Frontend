@@ -135,7 +135,7 @@
   "inspiration": "Saved video inspiration",
   "simulating": "Demo only. No live TikTok search.",
   "details": "View details",
-  "discovery": "Main finding",
+  "discovery": "Main findings",
   "creators": "Creators",
   "questions": "Insights",
   "ideas": "Ideas",
@@ -179,5 +179,7 @@
   "noInsights": "There isn’t enough information for this section.",
   "metrics": "Video statistics",
   "examples": "Examples and reasons",
-  "emptyHistory": "Open an analysis and choose Save report to keep it on this device."
+  "emptyHistory": "Open an analysis and choose Save report to keep it on this device.",
+  "reportActions": "Report actions",
+  "rank": "Most reactions per view first"
 }

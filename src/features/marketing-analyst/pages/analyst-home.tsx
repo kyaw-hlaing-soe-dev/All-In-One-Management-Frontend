@@ -19,6 +19,23 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
   const clips = [...ids]
     .flatMap((id) => preview.videos.filter((video) => video.id === id))
     .slice(0, 3)
+  const previews = clips.length > 0 && (
+    <div className="flex justify-center gap-3">
+      {clips.map((video) => (
+        <VideoDetail key={video.id} video={video} reportId={preview.id}>
+          <button
+            type="button"
+            className="min-w-0 max-w-24 flex-1 rounded-ds-md text-left hover:underline"
+            title={video.title[lang]}
+            aria-label={t('source_' + video.source) + ' · ' + video.title[lang]}
+          >
+            <VideoPoster video={video} width="w-full" />
+            <span className="mt-2 block text-center text-caption">{video.format[lang]}</span>
+          </button>
+        </VideoDetail>
+      ))}
+    </div>
+  )
   return (
     <div className="space-y-6">
       <div className="analyst-home grid items-start gap-6">
@@ -30,47 +47,41 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
           {children}
         </section>
         <aside className="space-y-4">
-          <Card className="space-y-4 border-0 bg-surface-shell p-5">
-            <header className="space-y-1">
-              <p className="text-caption text-muted-text">{t(latest ? 'latest' : 'sample')}</p>
-              <h3 className="type-subsection">{preview.title}</h3>
-              <p className="type-secondary">
-                {preview.recommendations[0]?.discovery[lang] ?? preview.summary[lang]}
-              </p>
-            </header>
-            {clips.length > 0 && (
-              <div className="flex justify-center gap-3">
-                {clips.map((video) => (
-                  <VideoDetail key={video.id} video={video} reportId={preview.id}>
-                    <button
-                      type="button"
-                      className="min-w-0 max-w-24 flex-1 rounded-ds-md text-left hover:underline"
-                      title={video.title[lang]}
-                      aria-label={t('source_' + video.source) + ' · ' + video.title[lang]}
-                    >
-                      <VideoPoster video={video} width="w-full" />
-                      <span className="mt-2 block text-center text-caption">
-                        {video.format[lang]}
-                      </span>
-                    </button>
-                  </VideoDetail>
-                ))}
-              </div>
-            )}
-            <Link
-              className="group flex flex-wrap items-center justify-between gap-2 border-t pt-3"
-              aria-label={[t(latest ? 'latest' : 'sample'), preview.title, t('open')].join(' · ')}
-              to={latest ? '?report=' + encodeURIComponent(latest.id) : '?view=sample'}
-            >
-              <span className="text-caption text-muted-text">
-                {formatYangonDate(preview.createdAt, lang)}
-              </span>
-              <span className="inline-flex items-center gap-1 font-medium group-hover:underline">
-                {t('open')}
-                <ArrowUpRight size={16} />
-              </span>
-            </Link>
-          </Card>
+          {latest ? (
+            <>
+              <ReportHistory compact />
+              <details>
+                <summary>
+                  {t('latest')} · {t('videosShort')}
+                </summary>
+                {previews}
+              </details>
+            </>
+          ) : (
+            <Card className="space-y-4 border-0 bg-surface-shell p-5">
+              <header className="space-y-1">
+                <p className="text-caption text-muted-text">{t('sample')}</p>
+                <h3 className="type-subsection">{preview.title}</h3>
+                <p className="type-secondary">
+                  {preview.recommendations[0]?.discovery[lang] ?? preview.summary[lang]}
+                </p>
+              </header>
+              {previews}
+              <Link
+                className="group flex flex-wrap items-center justify-between gap-2 border-t pt-3"
+                aria-label={[t('sample'), preview.title, t('open')].join(' · ')}
+                to="?view=sample"
+              >
+                <span className="text-caption text-muted-text">
+                  {formatYangonDate(preview.createdAt, lang)}
+                </span>
+                <span className="inline-flex items-center gap-1 font-medium group-hover:underline">
+                  {t('open')}
+                  <ArrowUpRight size={16} />
+                </span>
+              </Link>
+            </Card>
+          )}
           <details className="text-muted-text">
             <summary className="text-caption">{t('discover')}</summary>
 
@@ -88,7 +99,7 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
           </details>
         </aside>
       </div>
-      {library.reports.length > 1 && <ReportHistory compact />}
+
       {!!library.saved.length && <SavedVideos compact />}
     </div>
   )

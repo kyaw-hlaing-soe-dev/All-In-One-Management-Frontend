@@ -1,3 +1,4 @@
+import { Ellipsis } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useForm } from 'react-hook-form'
@@ -62,8 +63,7 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
           {!compact && (
             <>
               {' '}
-              · {t(report.request.objective)} · {report.videos.length} {t('videosShort')} ·{' '}
-              {report.recommendations.length} {t('actions')}
+              · {t(report.request.objective)} · {report.videos.length} {t('videosShort')}
             </>
           )}
         </p>
@@ -73,20 +73,40 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
           <Link to={'?report=' + encodeURIComponent(report.id)}>{t('open')}</Link>
         </Button>
         {!compact && !mode && (
-          <>
-            <Button
-              variant="ghost"
-              onClick={() => {
-                reset({ title: report.title })
-                setMode('rename')
-              }}
+          <details
+            className="relative"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                event.currentTarget.open = false
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.currentTarget.open = false
+                event.currentTarget.querySelector('summary')?.focus()
+              }
+            }}
+          >
+            <summary
+              aria-label={t('reportActions') + ' · ' + report.title}
+              className="grid size-control list-none place-items-center rounded-ds-md hover:bg-row-hover"
             >
-              {t('rename')}
-            </Button>
-            <Button variant="ghost" className="text-danger" onClick={() => setMode('delete')}>
-              {t('delete')}
-            </Button>
-          </>
+              <Ellipsis size={18} />
+            </summary>
+            <div className="absolute right-0 z-10 grid w-44 rounded-ds-md border bg-surface p-1 shadow-panel">
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  reset({ title: report.title })
+                  setMode('rename')
+                }}
+              >
+                {t('rename')}
+              </Button>
+              <Button variant="ghost" className="text-danger" onClick={() => setMode('delete')}>
+                {t('delete')}
+              </Button>
+            </div>
+          </details>
         )}
       </div>
       <ConfirmDialog
@@ -115,7 +135,7 @@ export function ReportHistory({ compact = false }: { compact?: boolean }) {
       {!reports.length && (
         <EmptyState className="mt-4" title={t('noReports')} description={t('emptyHistory')} />
       )}
-      {reports.slice(compact ? 1 : 0, compact ? 4 : undefined).map((report) => (
+      {reports.slice(0, compact ? 3 : undefined).map((report) => (
         <HistoryRow key={report.id} report={report} compact={compact} />
       ))}
     </section>
