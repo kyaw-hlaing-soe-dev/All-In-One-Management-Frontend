@@ -33,3 +33,8 @@ For each phase record objective, touched paths, checks, results and unresolved f
 
 - [x] Show a bilingual dashboard with a top bar and responsive cards. Keep sample business records in tests only.
 - [ ] Confirm sales recognition and connect authorized business metrics and operational workflows before enabling live data, charts or task links.
+
+## Performance Analytics
+
+- [x] Build and verify the bilingual performance overview, daily chart, video ranking, drawer and format comparison with isolated browser fixtures.
+- [ ] Connect authenticated shop TikTok data when the API supports account linking, period totals, daily measurements and per-video results.
