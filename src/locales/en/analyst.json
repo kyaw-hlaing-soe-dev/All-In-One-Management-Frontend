@@ -100,7 +100,7 @@
   "copy": "Copy link",
   "copied": "Link copied",
   "copyFailed": "Select and copy the link above.",
-  "demoVideos": "Demo videos",
+  "demoVideos": "Supporting videos from the sample",
   "source_demo": "Demo Video",
   "source_user": "Provided by you",
   "source_verified": "Verified source",
@@ -182,5 +182,7 @@
   "emptyHistory": "Open an analysis and choose Save report to keep it on this device.",
   "reportActions": "Report actions",
   "rank": "Most reactions per view first",
-  "researching": "Preparing your analysis"
+  "researching": "Preparing your analysis",
+  "fewerActions": "Show fewer recommendations",
+  "scope": "Research details"
 }

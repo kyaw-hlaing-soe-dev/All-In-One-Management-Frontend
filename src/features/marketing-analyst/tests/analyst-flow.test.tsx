@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router'
@@ -77,12 +77,15 @@ it('reveals lower priorities on demand and distinguishes ideas without evidence'
   const more = await screen.findByRole('button', { name: 'More recommendations' })
   expect(screen.queryByText('Fourth action')).toBeNull()
   await user.click(more)
-  await user.click(screen.getByText('Fourth action'))
-  expect(screen.getByText('Idea to test')).toBeVisible()
-  expect(screen.queryByRole('group', { name: 'Supporting videos' })).toBeNull()
+  const fourth = screen.getByRole('article', { name: 'Fourth action' })
+  expect(within(fourth).getByText('Idea to test')).toBeVisible()
+  expect(within(fourth).queryByRole('group', { name: 'Supporting videos' })).toBeNull()
+  expect(screen.getAllByRole('group', { name: 'Supporting videos' })).toHaveLength(3)
   await user.click(more)
-  expect(screen.getByRole('button', { name: report.recommendations[0].action.en })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
+  expect(screen.queryByText('Fourth action')).toBeNull()
+  for (const item of report.recommendations.slice(0, 3)) {
+    const article = screen.getByRole('article', { name: item.action.en })
+    expect(within(article).getByText(item.idea.en)).toBeVisible()
+    expect(within(article).getByText(item.why.en)).toBeVisible()
+  }
 })

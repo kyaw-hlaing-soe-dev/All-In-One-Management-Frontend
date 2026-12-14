@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
-import { Bookmark, Check, Plus, Users, Film, MessagesSquare, Lightbulb } from 'lucide-react'
+import { Bookmark, Check, Plus } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { EmptyState } from '@/shared/components/feedback/empty-state'
 import { formatYangonDate } from '@/shared/lib/date'
@@ -71,12 +71,6 @@ export function AnalysisReportPage({ report }: ReportProps) {
   const Section = sections[current]
   const saved = library.reports.some((r) => r.id === report.id)
   const { request, limitations } = report
-  const metrics = [
-    ['videos', Film, report.videos.length],
-    ['creators', Users, new Set(report.videos.map((v) => v.creator)).size],
-    ['questions', MessagesSquare, report.customers.length],
-    ['ideas', Lightbulb, report.recommendations.length],
-  ] as const
   function showSection(key: string, persisted = saved) {
     const next = new URLSearchParams(params)
     if (persisted) {
@@ -94,26 +88,27 @@ export function AnalysisReportPage({ report }: ReportProps) {
       },
     )
   return (
-    <div className="space-y-3">
+    <div
+      className={
+        current === 'videos' ? 'mx-auto max-w-5xl space-y-3' : 'mx-auto max-w-3xl space-y-3'
+      }
+    >
       <div className="analyst-report-header">
         <div className="min-w-0">
           <h2 className="type-section">{report.title}</h2>
           {report.title !== request.products && <p>{request.products}</p>}
           <details className="max-w-2xl text-caption text-muted-text">
-            <summary className="py-2 font-normal">
+            <summary className="py-2 font-normal" title={t('scope')}>
               {formatYangonDate(report.createdAt, lang)} · {t('sourceReport_' + report.source)} ·{' '}
               {report.videos.length.toLocaleString(lang)} {t('videosShort')} ·{' '}
               {t('dates', { days: Number(request.period).toLocaleString(lang) })}
             </summary>
             <div className="space-y-3 rounded-ds-md bg-surface-shell p-3">
-              <div className="flex flex-wrap gap-4">
-                {metrics.map(([key, Icon, count]) => (
-                  <span key={key} className="flex items-center gap-1">
-                    <Icon size={16} />
-                    {count} {t(key === 'videos' ? 'videosShort' : key)}
-                  </span>
-                ))}
-              </div>
+              <p>
+                {t('creators')} {new Set(report.videos.map((v) => v.creator)).size} ·{' '}
+                {t('questions')} {report.customers.length} · {t('ideas')}{' '}
+                {report.recommendations.length}
+              </p>
               <p>
                 {t(request.category)} · {t(request.objective)} · {limitations.description[lang]}
               </p>
@@ -121,7 +116,7 @@ export function AnalysisReportPage({ report }: ReportProps) {
           </details>
         </div>
         <div className="analyst-report-actions">
-          <Button asChild variant="outline">
+          <Button asChild variant="ghost">
             <Link aria-label={t('start')} to="?view=new">
               <Plus size={16} />
               {t('newShort')}

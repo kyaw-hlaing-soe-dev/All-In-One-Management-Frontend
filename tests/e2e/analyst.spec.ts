@@ -172,32 +172,34 @@ for (const language of ['en', 'my']) {
   )
 }
 
-test('Myanmar fashion report shows just the chosen action and its sources', async ({
+test('Myanmar recommendations keep all three filming ideas beside their own sources', async ({
   page,
 }, testInfo) => {
   await page.goto(path + '?view=sample')
-  const size = page.getByRole('button', { name: 'ဆိုဒ်ရွေးနည်း ပြပါ' })
-  const price = page.getByRole('button', { name: 'ကျသင့်ငွေကို ဖော်ပြပါ' })
-  const stock = page.getByRole('button', { name: 'အသင့်ရှိတာနဲ့ ကြိုမှာရတာ ခွဲပြပါ' })
-  const clips = page.getByRole('group', { name: /ကိုးကားထားတဲ့/ }).getByRole('button')
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 850 })
-    await expect(size).toHaveAttribute('aria-pressed', 'true')
-    await expect(clips).toHaveCount(2)
-    await expect(clips.first()).toContainText('တီရှပ်တစ်ထည်')
+    await expect(page.getByRole('article')).toHaveCount(3)
     await checkWidth(page)
-    await page.screenshot({ path: testInfo.outputPath('sample-' + width + '.png') })
-    await price.click()
-    await expect(clips.first()).toContainText('ဘယ်လောက်လဲ')
-    await clips.first().press('Enter')
-    await expect(page.getByRole('dialog')).toBeVisible()
-    await page.screenshot({ path: testInfo.outputPath('clip-' + width + '.png') })
-    await page.keyboard.press('Escape')
-    await expect(clips.first()).toBeFocused()
-    await expect(price).toHaveAttribute('aria-pressed', 'true')
-    await stock.click()
-    await expect(clips.first()).toContainText('ကြိုမှာရလား')
-    await size.click()
+    await page.screenshot({ path: testInfo.outputPath('sample-' + width + '.png'), fullPage: true })
+    for (const [name, clip] of [
+      ['ဆိုဒ်ရွေးနည်း ပြပါ', 'တီရှပ်တစ်ထည်'],
+      ['ကျသင့်ငွေကို ဖော်ပြပါ', 'ဘယ်လောက်လဲ'],
+      ['အသင့်ရှိတာနဲ့ ကြိုမှာရတာ ခွဲပြပါ', 'ကြိုမှာရလား'],
+    ]) {
+      const article = page.getByRole('article', { name })
+      await expect(article.getByText('ဒီလို စမ်းကြည့်ပါ')).toBeVisible()
+      const sources = article
+        .getByRole('group', { name: /ကိုးကားထားတဲ့/ })
+        .getByRole('button')
+        .filter({ hasText: /./ })
+      await expect(sources).toHaveCount(2)
+      await expect(sources.first()).toContainText(clip)
+      await sources.first().press('Enter')
+      await expect(page.getByRole('dialog')).toContainText(clip)
+      await page.keyboard.press('Escape')
+      await expect(sources.first()).toBeFocused()
+      await expect(page.getByRole('article')).toHaveCount(3)
+    }
   }
 })
 
