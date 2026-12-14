@@ -274,3 +274,20 @@
     padding-inline: calc(2 * var(--spacing));
   }
 }
+
+@container (max-width: 325px) {
+  .analyst-heading h1 {
+    font-size: var(--text-base);
+    padding-right: 3.5rem;
+  }
+  .analyst-filters button {
+    font-size: var(--text-caption);
+    padding-inline: var(--spacing);
+  }
+  .analyst-videos {
+    gap: calc(2 * var(--spacing));
+  }
+  .analyst-film > button:first-child > span:last-child {
+    padding: calc(2 * var(--spacing));
+  }
+}

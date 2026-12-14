@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
-import { ArrowLeft, Bookmark, History, House, Plus } from 'lucide-react'
+import { ArrowLeft, Bookmark, History, House } from 'lucide-react'
 import { PageHeader } from '@/shared/components/common/page-header'
 import { Button } from '@/shared/components/ui/button'
 import { analystApi } from '../api/marketing-analyst.api'
@@ -53,20 +53,13 @@ export function AnalystHeader() {
                   </Link>
                 </Button>
               ))}
-              {!params.has('report') && view !== 'home' && (
-                <Button asChild>
-                  <Link to="?view=new">
-                    <Plus size={16} />
-                    {t('start')}
-                  </Link>
-                </Button>
-              )}
             </nav>
           )}
           {analystApi.mode === 'demo' && (
             <details className="analyst-demo relative">
               <summary className="cursor-pointer rounded-ds-sm px-1 py-1 text-caption text-muted-text">
-                {t('demo')}
+                <span className="max-sm:hidden">{t('demo')}</span>
+                <span className="sm:hidden">{t('label')}</span>
               </summary>
               <p className="absolute right-0 z-10 mt-2 w-60 max-w-[90vw] rounded-ds-md border bg-surface p-3 shadow-panel">
                 {t('demoNote')} {t('local')}

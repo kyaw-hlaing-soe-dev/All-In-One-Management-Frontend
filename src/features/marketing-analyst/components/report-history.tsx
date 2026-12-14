@@ -1,4 +1,4 @@
-import { Ellipsis } from 'lucide-react'
+import { Ellipsis, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useForm } from 'react-hook-form'
@@ -11,6 +11,24 @@ import { useCopy, useReports } from '../hooks/use-analyst'
 import { titleSchema } from '../schemas/analysis.schema'
 import type { AnalysisReport } from '../types/analysis.types'
 import { VideoReferenceCard } from './video-reference-card'
+
+function LibraryHeading({ title, compact }: { title: string; compact: boolean }) {
+  const { t } = useCopy()
+  return (
+    <header className="flex items-center justify-between gap-2">
+      <h2 className="type-subsection font-bold">{title}</h2>
+      {!compact && (
+        <Button asChild className="shrink-0 px-3">
+          <Link aria-label={t('start')} to="?view=new">
+            <Plus size={16} />
+            <span className="max-sm:hidden">{t('start')}</span>
+            <span className="sm:hidden">{t('newShort')}</span>
+          </Link>
+        </Button>
+      )}
+    </header>
+  )
+}
 
 function HistoryRow({ report, compact }: { report: AnalysisReport; compact: boolean }) {
   const { t, lang } = useCopy()
@@ -68,8 +86,8 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
           )}
         </p>
       </div>
-      <div className="flex flex-wrap gap-1">
-        <Button asChild variant="ghost">
+      <div className="ml-auto flex flex-wrap gap-1">
+        <Button asChild variant="outline">
           <Link to={'?report=' + encodeURIComponent(report.id)}>{t('open')}</Link>
         </Button>
         {!compact && !mode && (
@@ -131,7 +149,7 @@ export function ReportHistory({ compact = false }: { compact?: boolean }) {
   const { t } = useCopy()
   return (
     <section className="mx-auto max-w-3xl">
-      <h2 className="type-subsection font-bold">{t(compact ? 'recent' : 'history')}</h2>
+      <LibraryHeading title={t(compact ? 'recent' : 'history')} compact={compact} />
       {!reports.length && (
         <EmptyState className="mt-4" title={t('noReports')} description={t('emptyHistory')} />
       )}
@@ -148,7 +166,7 @@ export function SavedVideos({ compact = false }: { compact?: boolean }) {
   const { t } = useCopy()
   return (
     <section className="mx-auto max-w-5xl space-y-4">
-      <h2 className="type-subsection font-bold">{t(compact ? 'inspiration' : 'bookmarks')}</h2>
+      <LibraryHeading title={t(compact ? 'inspiration' : 'bookmarks')} compact={compact} />
       {!saved.length && <EmptyState title={t('noVideos')} />}
       <div className={compact ? 'analyst-evidence' : 'analyst-videos'}>
         {saved.slice(0, compact ? 2 : undefined).map((s) => (

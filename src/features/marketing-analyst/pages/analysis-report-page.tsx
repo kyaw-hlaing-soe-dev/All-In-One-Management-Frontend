@@ -101,7 +101,9 @@ export function AnalysisReportPage({ report }: ReportProps) {
             <summary className="py-2 font-normal" title={t('scope')}>
               {formatYangonDate(report.createdAt, lang)} · {t('sourceReport_' + report.source)} ·{' '}
               {report.videos.length.toLocaleString(lang)} {t('videosShort')} ·{' '}
-              {t('dates', { days: Number(request.period).toLocaleString(lang) })}
+              <span className="whitespace-nowrap">
+                {t('dates', { days: Number(request.period).toLocaleString(lang) })}
+              </span>
             </summary>
             <div className="space-y-3 rounded-ds-md bg-surface-shell p-3">
               <p>

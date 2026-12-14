@@ -123,7 +123,7 @@ test('Myanmar owner can use the form and inspect videos on a phone', async ({ pa
   await expect(page.getByText('ဝယ်သူ', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'လေ့လာထားတဲ့ Video' }).click()
   await checkWidth(page)
-  await page.getByText('လေ့လာချက် ကြည့်မယ်', { exact: true }).first().click()
+  await page.getByText('အသေးစိတ်ကြည့်မယ်', { exact: true }).first().click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
@@ -263,4 +263,44 @@ test('keeps report evidence, filters and sorting in context after saving', async
   await expect(section('Popular videos')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByLabel('Sort by')).toHaveValue('views')
   await checkWidth(page)
+})
+
+test('keeps supplied links separate and lets owners save a clip from its card', async ({
+  page,
+}) => {
+  const url = 'https://www.tiktok.com/@fixture/video/123'
+  await page.addInitScript(() => {
+    localStorage.setItem('landing-language', 'en')
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (value: string) => sessionStorage.setItem('copied', value) },
+    })
+  })
+  await page.goto(path)
+  await page.getByLabel('Product category').selectOption('food')
+  await page.getByLabel('Product name').fill('Tea')
+  await page.getByText('More options').click()
+  await page.getByLabel('TikTok video URLs').fill(url)
+  await page.getByRole('button', { name: 'Analyze My Market' }).click()
+  const card = page.getByRole('article').first()
+  const bookmark = card.getByRole('button', { name: /^Save video/ }).first()
+  await bookmark.click()
+  await expect(card.getByRole('button', { name: /^Unsave video/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(card.getByRole('link', { name: 'Watch original video' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Videos', exact: true }).click()
+  await page
+    .getByRole('button', { name: /Your TikTok link/ })
+    .first()
+    .click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('link', { name: 'Watch original video' })).toHaveAttribute(
+    'href',
+    url,
+  )
+  await expect(dialog.getByText(/No content or metrics were retrieved/)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Copy link' }).click()
+  await expect(dialog.getByRole('status')).toHaveText('Link copied')
+  expect(await page.evaluate(() => sessionStorage.getItem('copied'))).toBe(url)
 })
