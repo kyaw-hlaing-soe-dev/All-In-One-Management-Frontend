@@ -52,7 +52,9 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
         onSubmit={handleSubmit(submit)}
         noValidate
       >
-        {focused && <h2 className="type-section">{t(choosing ? 'selling' : 'productQuestion')}</h2>}
+        {focused && (
+          <h2 className="type-section font-bold">{t(choosing ? 'selling' : 'productQuestion')}</h2>
+        )}
         {choosing ? (
           <div className="divide-y">
             {categories.map((key) => (

@@ -3,7 +3,7 @@
 }
 .analyst-videos {
   display: grid;
-  gap: 1.5rem var(--spacing-panel);
+  gap: var(--spacing-panel);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @container (min-width: 545px) {
@@ -29,7 +29,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  gap: 0.75rem;
+}
+.analyst-film > button:first-child > span:last-child {
+  padding: calc(3 * var(--spacing));
 }
 .analyst-film > button[aria-pressed] {
   position: absolute;
@@ -129,7 +131,8 @@
 
 .analyst-insight-list {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--spacing-panel);
+  padding-top: var(--spacing-panel);
 }
 .analyst-report-header {
   display: flex;
@@ -181,12 +184,12 @@
   display: grid;
   gap: var(--spacing-panel);
   align-items: start;
-  padding-block: var(--spacing-panel);
-  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-panel);
   overflow-wrap: anywhere;
 }
 @container (min-width: 760px) {
   .analyst-insight-card {
+    padding: calc(6 * var(--spacing));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 2rem;
   }
@@ -214,8 +217,8 @@
 .analyst-insight-action > span,
 .analyst-competitor-findings > p > span {
   color: var(--color-text-primary);
-  font-size: var(--text-caption);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
 }
 .analyst-competitor-metrics {
   display: grid;

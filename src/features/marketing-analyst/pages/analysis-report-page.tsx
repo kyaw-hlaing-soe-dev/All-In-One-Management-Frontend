@@ -95,7 +95,7 @@ export function AnalysisReportPage({ report }: ReportProps) {
     >
       <div className="analyst-report-header">
         <div className="min-w-0">
-          <h2 className="type-section">{report.title}</h2>
+          <h2 className="type-section font-bold">{report.title}</h2>
           {report.title !== request.products && <p>{request.products}</p>}
           <details className="max-w-2xl text-caption text-muted-text">
             <summary className="py-2 font-normal" title={t('scope')}>

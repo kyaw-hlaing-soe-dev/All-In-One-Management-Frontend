@@ -48,7 +48,7 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
           </form>
         ) : (
           <Link
-            className="type-card hover:underline"
+            className="type-card font-bold hover:underline"
             to={'?report=' + encodeURIComponent(report.id)}
           >
             {report.title}
@@ -131,7 +131,7 @@ export function ReportHistory({ compact = false }: { compact?: boolean }) {
   const { t } = useCopy()
   return (
     <section className="mx-auto max-w-3xl">
-      <h2 className="type-subsection">{t(compact ? 'recent' : 'history')}</h2>
+      <h2 className="type-subsection font-bold">{t(compact ? 'recent' : 'history')}</h2>
       {!reports.length && (
         <EmptyState className="mt-4" title={t('noReports')} description={t('emptyHistory')} />
       )}
@@ -148,7 +148,7 @@ export function SavedVideos({ compact = false }: { compact?: boolean }) {
   const { t } = useCopy()
   return (
     <section className="mx-auto max-w-5xl space-y-4">
-      <h2 className="type-subsection">{t(compact ? 'inspiration' : 'bookmarks')}</h2>
+      <h2 className="type-subsection font-bold">{t(compact ? 'inspiration' : 'bookmarks')}</h2>
       {!saved.length && <EmptyState title={t('noVideos')} />}
       <div className={compact ? 'analyst-evidence' : 'analyst-videos'}>
         {saved.slice(0, compact ? 2 : undefined).map((s) => (

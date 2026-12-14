@@ -1,3 +1,4 @@
+import { Card } from '@/shared/components/ui/card'
 import { Eye, ExternalLink } from 'lucide-react'
 import { useCopy } from '../hooks/use-analyst'
 import { compactCount } from '../utils/engagement'
@@ -12,8 +13,9 @@ export function VideoReferenceCard({
   const { t, lang } = useCopy()
   const grid = variant === 'full'
   const { views } = video.metrics
+  const Container = grid ? Card : 'div'
   return (
-    <div className={grid ? 'analyst-film' : 'analyst-clip'}>
+    <Container className={grid ? 'analyst-film' : 'analyst-clip'}>
       <VideoDetail {...props}>
         <button
           type="button"
@@ -22,11 +24,11 @@ export function VideoReferenceCard({
         >
           <VideoPoster
             video={video}
-            width={grid ? 'w-full' : variant === 'featured' ? 'w-16' : 'w-12'}
+            width={grid ? 'w-full rounded-b-none' : variant === 'featured' ? 'w-16' : 'w-12'}
           />
           <span className="min-w-0 space-y-1 text-caption text-muted-text">
             {variant !== 'featured' && <span className="block">{t('source_' + video.source)}</span>}
-            <span className="block text-sm font-semibold text-text-primary group-hover:underline">
+            <span className="block text-sm font-bold text-text-primary group-hover:underline">
               {video.title[lang]}
             </span>
             <span className="flex flex-wrap items-center gap-x-2">
@@ -54,7 +56,7 @@ export function VideoReferenceCard({
       <VideoBookmark {...props} compact />
       {video.url && (
         <a
-          className="col-span-full inline-flex min-h-control items-center gap-2 text-sm underline"
+          className="col-span-full inline-flex min-h-control px-2 items-center gap-2 text-sm underline"
           href={video.url}
           target="_blank"
           rel="noopener noreferrer"
@@ -63,6 +65,6 @@ export function VideoReferenceCard({
           {t('watch')}
         </a>
       )}
-    </div>
+    </Container>
   )
 }

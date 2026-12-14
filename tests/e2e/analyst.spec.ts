@@ -205,6 +205,9 @@ test('Myanmar recommendations keep all three filming ideas beside their own sour
     ]) {
       const article = page.getByRole('article', { name })
       await expect(article.getByText('ဒီလို စမ်းကြည့်ပါ')).toBeVisible()
+      await expect(article.getByRole('heading')).toHaveCSS('font-weight', '700')
+      await expect(article.locator('header p').first()).toHaveCSS('font-weight', '300')
+      await expect(article).toHaveCSS('border-top-style', 'solid')
       const sources = article
         .getByRole('group', { name: /ကိုးကားထားတဲ့/ })
         .getByRole('button')

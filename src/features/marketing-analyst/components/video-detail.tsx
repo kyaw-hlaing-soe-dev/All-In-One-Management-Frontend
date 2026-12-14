@@ -125,7 +125,7 @@ export function VideoDetail({
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="analyst top-0 left-auto right-0 h-dvh max-h-dvh overflow-hidden w-full max-w-xl translate-x-0 translate-y-0 grid-rows-[auto_minmax(0,1fr)] gap-0 rounded-none p-0 text-sm [overflow-wrap:anywhere]">
         <header className="max-h-[40dvh] overflow-y-auto border-b p-panel pr-14">
-          <DialogTitle>{v.title[lang]}</DialogTitle>
+          <DialogTitle className="font-bold pr-0">{v.title[lang]}</DialogTitle>
           <DialogDescription className="mt-1">
             {t('source_' + v.source)}
             {v.source !== 'user' && <> · {v.creator}</>}
@@ -135,7 +135,7 @@ export function VideoDetail({
           <div className="flex items-start gap-4">
             <VideoPoster video={v} width="w-24 sm:w-32" />
             <div className="min-w-0 space-y-2 self-center">
-              <h3 className="type-card">{v.format[lang]}</h3>
+              <h3 className="type-card font-bold">{v.format[lang]}</h3>
               {v.presentation && <p>{v.presentation[lang]}</p>}
               {!v.url && <p className="text-caption text-muted-text">{t('noOriginal')}</p>}
               {v.source === 'user' && <p>{v.relevance[lang]}</p>}
@@ -155,19 +155,19 @@ export function VideoDetail({
           {v.source !== 'user' && (
             <>
               <section className="space-y-2 border-t pt-5">
-                <h3 className="type-card">{t('whyVideo')}</h3>
+                <h3 className="type-card font-bold">{t('whyVideo')}</h3>
                 {v.interpretation && <p>{v.interpretation[lang]}</p>}
                 <p>{v.relevance[lang]}</p>
               </section>
               {v.adaptation && (
                 <section className="space-y-2">
-                  <h3 className="type-card">{t('idea')}</h3>
+                  <h3 className="type-card font-bold">{t('idea')}</h3>
                   <p>{v.adaptation[lang]}</p>
                 </section>
               )}
               {v.observations.length > 0 && (
                 <section>
-                  <h3 className="font-semibold">
+                  <h3 className="font-bold">
                     {t(v.source === 'demo' ? 'demoComments' : 'comments')}
                   </h3>
                   <div className="mt-2 grid gap-2">
