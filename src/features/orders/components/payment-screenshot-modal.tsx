@@ -34,7 +34,7 @@ export function PaymentScreenshotModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg">
+      <DialogContent closeLabel={t('actions.close')} className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
             {t('screenshot.title')} — {order.orderNumber}
@@ -63,11 +63,7 @@ export function PaymentScreenshotModal({
             {t('actions.close')}
           </Button>
           {screenshot.verificationStatus !== 'Verified' ? (
-            <Button
-              type="button"
-              disabled={isVerifying}
-              onClick={() => onVerifyPayment(order.id)}
-            >
+            <Button type="button" disabled={isVerifying} onClick={() => onVerifyPayment(order.id)}>
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               {t('actions.verifyPayment')}
             </Button>
