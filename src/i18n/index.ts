@@ -1,3 +1,5 @@
+import myPerformance from '../locales/my/performance.json'
+import enPerformance from '../locales/en/performance.json'
 import myDashboard from '../locales/my/dashboard.json'
 import enDashboard from '../locales/en/dashboard.json'
 import enAnalyst from '../locales/en/analyst.json'
@@ -48,6 +50,7 @@ if (!i18n.isInitialized) {
         common: enCommon,
         analyst: enAnalyst,
         dashboard: enDashboard,
+        performance: enPerformance,
         auth: enAuth,
         products: enProducts,
         orders: enOrders,
@@ -56,6 +59,7 @@ if (!i18n.isInitialized) {
         common: myCommon,
         analyst: myAnalyst,
         dashboard: myDashboard,
+        performance: myPerformance,
         auth: myAuth,
         products: myProducts,
         orders: myOrders,
