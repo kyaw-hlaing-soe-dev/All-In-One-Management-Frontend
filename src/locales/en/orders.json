@@ -23,6 +23,7 @@
     "to": "To"
   },
   "filters": {
+    "label": "Filters",
     "dateRangeLabel": "Date range filter",
     "searchPlaceholder": "Search ID, customer, phone, or date",
     "source": "Source",
@@ -82,6 +83,7 @@
     "dismiss": "Dismiss"
   },
   "export": {
+    "label": "Export orders",
     "filteredCsv": "Filtered CSV",
     "filteredExcel": "Filtered Excel",
     "allCsv": "All CSV",

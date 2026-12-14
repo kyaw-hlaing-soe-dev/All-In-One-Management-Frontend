@@ -23,6 +23,7 @@
     "to": "ထိ"
   },
   "filters": {
+    "label": "စစ်ထုတ်ရန်",
     "dateRangeLabel": "ရက်စွဲ စစ်ထုတ်မှု",
     "searchPlaceholder": "အော်ဒါနံပါတ်၊ အမည်၊ ဖုန်း သို့မဟုတ် ရက်စွဲ ရှာရန်",
     "source": "အရင်းအမြစ်",
@@ -82,6 +83,7 @@
     "dismiss": "ပိတ်ရန်"
   },
   "export": {
+    "label": "ဖိုင်ထုတ်မယ်",
     "filteredCsv": "စစ်ထုတ် CSV",
     "filteredExcel": "စစ်ထုတ် Excel",
     "allCsv": "အားလုံး CSV",
