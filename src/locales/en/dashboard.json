@@ -1,5 +1,4 @@
 {
-  "sample": "Demo data",
   "period": "Summary period",
   "today": "Today",
   "week": "Last 7 days",
@@ -24,8 +23,8 @@
   "packed": "Packed",
   "delivered": "Delivered",
   "empty": "No orders yet.",
-  "loading": "Loading dashboard…",
-  "error": "Couldn’t load the dashboard",
-  "recover": "Check your connection and try again.",
-  "retry": "Try again"
+  "unavailable": "Unavailable",
+  "pendingHint": "Orders awaiting confirmation, shipping or payment will appear here.",
+  "stockHint": "Products running low will appear here with their remaining quantities.",
+  "ordersHint": "Order data isn’t connected yet."
 }

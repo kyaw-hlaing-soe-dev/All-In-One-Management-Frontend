@@ -1,4 +1,4 @@
-import type { Period, RecentOrder, StockItem, Summary, Task } from './dashboard.types'
+import type { Period, RecentOrder, StockItem, Summary, Task } from '../dashboard.types'
 
 export const summaries: Record<Period, Summary> = {
   today: { sales: '1250000', orders: 28, customers: 12 },

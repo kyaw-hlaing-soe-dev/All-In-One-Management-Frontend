@@ -1,24 +1,33 @@
-import { useQuery } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
+import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
-import { ErrorState } from '@/shared/components/feedback/error-state'
-import { LoadingState } from '@/shared/components/feedback/loading-state'
 import type { Language } from '@/shared/types/common.types'
 import { AttentionList } from '../components/attention-list'
 import { BusinessSummary } from '../components/business-summary'
 import { LowStockList } from '../components/low-stock-list'
 import { RecentOrders } from '../components/recent-orders'
 import { DashboardHeader } from '../components/dashboard-header'
-import { periods, type Period } from '../dashboard.types'
+import {
+  periods,
+  type Period,
+  type Summary,
+  type Task,
+  type StockItem,
+  type RecentOrder,
+} from '../dashboard.types'
 
 interface DashboardPageProps {
   title: string
   lang: Language
-  businessId: string
+  menuButton: ReactNode
+  data?: {
+    summaries: Record<Period, Summary>
+    tasks: Task[]
+    stock: StockItem[]
+    orders: RecentOrder[]
+  }
 }
 
-export function DashboardPage({ title, lang, businessId }: DashboardPageProps) {
-  const { t } = useTranslation('dashboard')
+export function DashboardPage({ title, lang, menuButton, data }: DashboardPageProps) {
   const [params, setParams] = useSearchParams()
   const period = periods.find((key) => key === params.get('period')) ?? 'today'
   function changePeriod(value: Period) {
@@ -28,36 +37,25 @@ export function DashboardPage({ title, lang, businessId }: DashboardPageProps) {
     setParams(next)
   }
 
-  // The workspace router admits only the demo business. Load its fixtures on demand.
-  const dashboard = useQuery({
-    queryKey: ['businesses', businessId, 'demo-dashboard'],
-    queryFn: () => import('../demo-dashboard'),
-    retry: false,
-    staleTime: Infinity,
-  })
-
   return (
-    <section aria-label={title} className="@container mx-auto max-w-6xl space-y-6">
-      <DashboardHeader title={title} lang={lang} period={period} onPeriodChange={changePeriod} />
-      {dashboard.isPending ? (
-        <LoadingState label={t('loading')} />
-      ) : dashboard.isError ? (
-        <ErrorState
-          title={t('error')}
-          description={t('recover')}
-          retryLabel={t('retry')}
-          onRetry={() => window.location.reload()}
-        />
-      ) : (
-        <>
-          <BusinessSummary summary={dashboard.data.summaries[period]} />
+    <section aria-label={title} className="@container">
+      <DashboardHeader
+        title={title}
+        lang={lang}
+        menuButton={menuButton}
+        period={period}
+        onPeriodChange={changePeriod}
+      />
+      <div className="p-panel md:p-6">
+        <div className="@container mx-auto max-w-6xl space-y-panel">
+          <BusinessSummary summary={data?.summaries[period]} />
           <div className="grid gap-panel @xl:grid-cols-2">
-            <AttentionList tasks={dashboard.data.tasks} />
-            <LowStockList items={dashboard.data.stock} />
+            <AttentionList tasks={data?.tasks} />
+            <LowStockList items={data?.stock} />
           </div>
-          <RecentOrders orders={dashboard.data.orders} />
-        </>
-      )}
+          <RecentOrders orders={data?.orders} />
+        </div>
+      </div>
     </section>
   )
 }

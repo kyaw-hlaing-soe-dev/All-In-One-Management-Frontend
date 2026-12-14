@@ -1,18 +1,17 @@
-import { ClipboardCheck, Truck, Wallet } from 'lucide-react'
+import { ClipboardCheck, ListChecks, Truck, Wallet } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Card } from '@/shared/components/ui/card'
 import type { Task } from '../dashboard.types'
+import { DashboardCard } from './dashboard-card'
 
 const icons = { confirm: ClipboardCheck, ship: Truck, payment: Wallet }
 
-export function AttentionList({ tasks }: { tasks: Task[] }) {
+export function AttentionList({ tasks }: { tasks?: Task[] }) {
   const { t } = useTranslation('dashboard')
-  const pending = tasks.filter((task) => task.count > 0)
+  const pending = tasks?.filter((task) => task.count > 0)
   return (
-    <Card className="px-panel pt-panel pb-2 only:col-span-full @4xl:px-5">
-      <h2 className="type-subsection mb-2">{t('attention')}</h2>
-      {pending.length === 0 ? (
-        <p className="type-secondary py-3">{t('clear')}</p>
+    <DashboardCard title={t('attention')} icon={ListChecks}>
+      {!pending?.length ? (
+        <p className="type-secondary">{t(pending ? 'clear' : 'pendingHint')}</p>
       ) : (
         <ul className="divide-y divide-border-card">
           {pending.map(({ key, count }) => {
@@ -27,6 +26,6 @@ export function AttentionList({ tasks }: { tasks: Task[] }) {
           })}
         </ul>
       )}
-    </Card>
+    </DashboardCard>
   )
 }

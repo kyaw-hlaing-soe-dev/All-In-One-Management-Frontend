@@ -5,9 +5,23 @@ import i18n from '@/i18n'
 import { AttentionList } from '../components/attention-list'
 import { LowStockList } from '../components/low-stock-list'
 import { RecentOrders } from '../components/recent-orders'
-import { orders, stock } from '../demo-dashboard'
+import { MemoryRouter } from 'react-router'
+import { DashboardPage } from './dashboard-page'
+import * as fixture from './dashboard.fixture'
+const { orders, stock } = fixture
 
 describe('Dashboard lists', () => {
+  it('renders supplied figures for the selected period and keeps current activity visible', () => {
+    render(
+      <MemoryRouter initialEntries={['/?period=week']}>
+        <DashboardPage title="Dashboard" lang="en" menuButton={null} data={fixture} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('8,475,000 MMK')).toBeVisible()
+    expect(screen.getByText('#1028')).toBeVisible()
+    expect(screen.getByText('Linen Pants')).toBeVisible()
+  })
+
   it('drops resolved tasks and empty inventory alerts and explains missing orders', async () => {
     const en = i18n.cloneInstance({ lng: 'en' })
     await en.changeLanguage('en')

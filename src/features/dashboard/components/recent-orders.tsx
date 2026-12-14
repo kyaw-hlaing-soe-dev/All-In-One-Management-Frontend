@@ -1,7 +1,9 @@
+import { ReceiptText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { MoneyDisplay } from '@/shared/components/common/money-display'
 import { Badge } from '@/shared/components/ui/badge'
 import type { RecentOrder } from '../dashboard.types'
+import { DashboardCard } from './dashboard-card'
 
 const tones = {
   new: 'neutral',
@@ -10,17 +12,14 @@ const tones = {
   delivered: 'success',
 } as const
 
-export function RecentOrders({ orders }: { orders: RecentOrder[] }) {
+export function RecentOrders({ orders }: { orders?: RecentOrder[] }) {
   const { t } = useTranslation('dashboard')
   return (
-    <section aria-labelledby="recent-orders">
-      <h2 id="recent-orders" className="type-subsection mb-2">
-        {t('recent')}
-      </h2>
-      {orders.length === 0 ? (
-        <p className="type-secondary">{t('empty')}</p>
+    <DashboardCard title={t('recent')} icon={ReceiptText}>
+      {!orders?.length ? (
+        <p className="type-secondary">{t(orders ? 'empty' : 'ordersHint')}</p>
       ) : (
-        <table aria-labelledby="recent-orders" className="block w-full @xl:table">
+        <table aria-label={t('recent')} className="block w-full @xl:table">
           <thead className="sr-only @xl:not-sr-only">
             <tr className="*:text-muted-text">
               <th scope="col" className="pl-0">
@@ -54,6 +53,6 @@ export function RecentOrders({ orders }: { orders: RecentOrder[] }) {
           </tbody>
         </table>
       )}
-    </section>
+    </DashboardCard>
   )
 }
