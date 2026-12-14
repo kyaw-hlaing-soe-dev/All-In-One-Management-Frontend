@@ -82,7 +82,18 @@ function AnalystView(props: Props) {
   const id = params.get('report')
   if (id) {
     const report = library.reports.find((r) => r.id === id)
-    return report ? <AnalysisReportPage report={report} /> : <EmptyState title={t('missing')} />
+    return report ? (
+      <AnalysisReportPage report={report} />
+    ) : (
+      <EmptyState
+        title={t('missing')}
+        action={
+          <Button asChild>
+            <Link to="?view=history">{t('history')}</Link>
+          </Button>
+        }
+      />
+    )
   }
   switch (params.get('view')) {
     case 'history':

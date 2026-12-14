@@ -64,11 +64,6 @@
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
-.analyst-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1rem;
-}
 .analyst-home > section {
   container-type: inline-size;
 }
@@ -295,9 +290,17 @@
 }
 .analyst-insight-card {
   display: grid;
-  gap: 0.75rem;
-  padding: var(--spacing-panel);
+  gap: var(--spacing-panel);
+  align-items: start;
+  padding-block: var(--spacing-panel);
+  border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;
+}
+@container (min-width: 760px) {
+  .analyst-insight-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2rem;
+  }
 }
 .analyst-customer-question {
   display: flex;
@@ -307,7 +310,7 @@
   border-left: 3px solid var(--color-brand);
   background: var(--color-surface-shell);
   padding: 0.75rem;
-  line-height: 1.8;
+  line-height: var(--body-leading);
 }
 .analyst-customer-question svg {
   margin-top: 0.25rem;
@@ -324,21 +327,6 @@
   color: var(--color-text-primary);
   font-size: var(--text-caption);
   font-weight: var(--font-weight-semibold);
-}
-.analyst-competitor-heading {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.analyst-competitor-icon {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--color-brand-soft);
-  color: var(--color-brand-hover);
 }
 .analyst-competitor-metrics {
   display: grid;

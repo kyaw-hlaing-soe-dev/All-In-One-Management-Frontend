@@ -24,7 +24,7 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
   const close = () => setMode(null)
   return (
     <article className="flex flex-wrap items-center justify-between gap-3 border-b py-4">
-      <div className="min-w-0 space-y-1">
+      <div className="min-w-0 basis-80 grow space-y-1">
         {mode === 'rename' ? (
           <form
             className="flex flex-wrap gap-2"
@@ -33,6 +33,7 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
             )}
           >
             <Input
+              autoFocus
               aria-label={t('title')}
               maxLength={180}
               aria-invalid={!!errors.title}
@@ -52,16 +53,19 @@ function HistoryRow({ report, compact }: { report: AnalysisReport; compact: bool
             {report.title}
           </Link>
         )}
-        {compact ? (
-          <p>{report.summary[lang]}</p>
-        ) : (
-          <p>
-            {t(report.request.category)} · {report.request.products} · {t(report.request.objective)}
-          </p>
-        )}
-        <p className="text-muted-text">
-          {formatYangonDateTime(report.createdAt, lang)} · {t('videos')} {report.videos.length} ·{' '}
-          {t('actions')} {report.recommendations.length}
+        {report.title !== report.request.products && <p>{report.request.products}</p>}
+        <p className="type-secondary">
+          {report.recommendations[0]?.discovery[lang] ?? report.summary[lang]}
+        </p>
+        <p className="text-caption text-muted-text">
+          {formatYangonDateTime(report.createdAt, lang)} · {t(report.request.category)}
+          {!compact && (
+            <>
+              {' '}
+              · {t(report.request.objective)} · {report.videos.length} {t('videosShort')} ·{' '}
+              {report.recommendations.length} {t('actions')}
+            </>
+          )}
         </p>
       </div>
       <div className="flex flex-wrap gap-1">
@@ -108,7 +112,9 @@ export function ReportHistory({ compact = false }: { compact?: boolean }) {
   return (
     <section>
       <h2 className="type-subsection">{t(compact ? 'recent' : 'history')}</h2>
-      {!reports.length && <EmptyState className="mt-4" title={t('noReports')} />}
+      {!reports.length && (
+        <EmptyState className="mt-4" title={t('noReports')} description={t('emptyHistory')} />
+      )}
       {reports.slice(compact ? 1 : 0, compact ? 4 : undefined).map((report) => (
         <HistoryRow key={report.id} report={report} compact={compact} />
       ))}
@@ -124,7 +130,7 @@ export function SavedVideos({ compact = false }: { compact?: boolean }) {
     <section className="space-y-4">
       <h2 className="type-subsection">{t(compact ? 'inspiration' : 'bookmarks')}</h2>
       {!saved.length && <EmptyState title={t('noVideos')} />}
-      <div className="analyst-videos">
+      <div className={compact ? 'analyst-evidence' : 'analyst-videos'}>
         {saved.slice(0, compact ? 2 : undefined).map((s) => (
           <VideoReferenceCard
             variant={compact ? 'compact' : 'full'}

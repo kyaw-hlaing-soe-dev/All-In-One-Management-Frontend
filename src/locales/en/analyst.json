@@ -79,7 +79,7 @@
   "formula": "Likes, comments and shares divided by views. Only this sample is compared.",
   "strength": "What they do",
   "response": "What works in this sample",
-  "different": "What you could do differently",
+  "different": "What could your shop do better?",
   "profile": "Open profile",
   "format": "Content format",
   "creator": "Creator",
@@ -174,5 +174,10 @@
   "sourceReport_verified": "Verified TikTok videos",
   "demoComments": "Sample comments",
   "noOriginal": "Demo only. No original video.",
-  "whyVideo": "What you can learn"
+  "whyVideo": "What you can learn",
+  "compare": "Compare video formats",
+  "noInsights": "There isn’t enough information for this section.",
+  "metrics": "Video statistics",
+  "examples": "Examples and reasons",
+  "emptyHistory": "Open an analysis and choose Save report to keep it on this device."
 }
