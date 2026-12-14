@@ -29,9 +29,12 @@ export function ProductInput({ products = [] }: ShopDefaults) {
   }
   return (
     <div className="space-y-2">
-      <label className="block font-semibold" htmlFor="analyst-products">
-        {t('products')}
-      </label>
+      <div className="flex flex-wrap items-baseline">
+        <label className="font-semibold" htmlFor="analyst-products">
+          {t('products')}
+        </label>{' '}
+        <span className="ml-2 text-caption font-normal text-muted-text">{t('required')}</span>
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <Input
           id="analyst-products"

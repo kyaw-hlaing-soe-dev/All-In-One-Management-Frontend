@@ -74,7 +74,7 @@
   "medium": "Some prep",
   "priority": "Priority",
   "evidence": "Supporting videos",
-  "suggestion": "Hypothesis",
+  "suggestion": "Idea to test",
   "average": "Average engagement per video",
   "formula": "Likes, comments and shares divided by views. Only this sample is compared.",
   "strength": "What they do",
@@ -135,7 +135,7 @@
   "inspiration": "Saved video inspiration",
   "simulating": "Demo only. No live TikTok search.",
   "details": "View details",
-  "discovery": "Main discovery",
+  "discovery": "Main finding",
   "creators": "Creators",
   "questions": "Insights",
   "ideas": "Ideas",
@@ -168,5 +168,8 @@
   "chooseExample": "Use example",
   "goal": "What do you want to find?",
   "productRequired": "Enter a product name",
-  "required": "Category and product name are required."
+  "required": "Required",
+  "moreActions": "More recommendations",
+  "sourceReport_demo": "TikTok demo",
+  "sourceReport_verified": "Verified TikTok videos"
 }

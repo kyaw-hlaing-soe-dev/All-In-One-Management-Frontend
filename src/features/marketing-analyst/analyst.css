@@ -96,7 +96,7 @@
   }
   .analyst-heading h1 {
     font-size: var(--text-section);
-    padding-right: 5.5rem;
+    padding-right: 5rem;
   }
   .analyst-demo {
     position: absolute;
@@ -113,6 +113,7 @@
     margin-top: -3rem;
   }
   .analyst-heading h1 {
+    font-size: var(--text-lg);
     margin-left: 3rem;
     min-height: 2.25rem;
     display: flex;
@@ -219,13 +220,6 @@
   gap: 1.25rem;
   align-content: start;
 }
-.analyst-recommendation-title {
-  max-width: 42rem;
-  color: var(--color-text-primary);
-  font-size: var(--text-lg);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.45;
-}
 .analyst-evidence-heading {
   display: flex;
   align-items: center;
@@ -238,9 +232,8 @@
   .analyst-recommendations {
     grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
     gap: 2rem;
-    max-width: 66rem;
-    margin-inline: auto;
-    padding-block: 2rem;
+
+    padding-block: 1rem;
   }
   .analyst-recommendations > :last-child {
     border-left: 1px solid var(--border);
@@ -277,9 +270,8 @@
 .analyst-report-nav {
   display: flex;
   gap: 0.25rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--color-border-card);
-  scrollbar-width: thin;
 }
 .analyst-report-nav button {
   min-height: 2.75rem;
@@ -301,8 +293,11 @@
     justify-content: flex-start;
   }
   .analyst-report-nav {
-    margin-inline: -1rem;
-    padding-inline: 1rem;
+    gap: 0;
+  }
+  .analyst-report-nav button {
+    flex: 1 0 auto;
+    padding-inline: var(--spacing);
   }
 }
 .analyst-insight-card {

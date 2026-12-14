@@ -84,8 +84,14 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
         )}
         {(!focused || choosing) && (
           <fieldset className="min-w-0">
-            <legend className={focused ? 'sr-only' : undefined}>{t('category')}</legend>
-            {!focused && <p className="mb-3 text-caption text-muted-text">{t('required')}</p>}
+            <legend className={focused ? 'sr-only' : undefined}>
+              {t('category')}{' '}
+              {!focused && (
+                <span className="ml-2 text-caption font-normal text-muted-text">
+                  {t('required')}
+                </span>
+              )}
+            </legend>
             <div
               className={
                 (focused ? 'analyst-picker' : 'analyst-categories') + ' grid grid-cols-3 gap-2'
