@@ -1,28 +1,35 @@
 import { expect, test, type Locator } from '@playwright/test'
 
 // Check rendered foreground and nearest solid background, including inherited tokens.
-async function contrast(locator: Locator, pseudo?: string) {
-  return locator.evaluate((element, pseudo) => {
-    const browser = element.ownerDocument.defaultView
-    if (!browser) throw new Error('Expected an attached browser document')
-    const luminance = (color: string) => {
-      const linear = (color.match(/\d+/g) ?? []).slice(0, 3).map((value) => {
-        const channel = Number(value) / 255
-        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
-      })
-      return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
-    }
-    const text = luminance(browser.getComputedStyle(element, pseudo).color)
-    let node = element
-    while (
-      node.parentElement &&
-      browser.getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)'
-    ) {
-      node = node.parentElement
-    }
-    const background = luminance(browser.getComputedStyle(node).backgroundColor)
-    return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)
-  }, pseudo)
+async function contrast(
+  locator: Locator,
+  pseudo?: string,
+  property: 'color' | 'borderTopColor' | 'outlineColor' = 'color',
+) {
+  return locator.evaluate(
+    (element, { pseudo, property }) => {
+      const browser = element.ownerDocument.defaultView
+      if (!browser) throw new Error('Expected an attached browser document')
+      const luminance = (color: string) => {
+        const linear = (color.match(/\d+/g) ?? []).slice(0, 3).map((value) => {
+          const channel = Number(value) / 255
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+        })
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+      }
+      const text = luminance(browser.getComputedStyle(element, pseudo)[property])
+      let node = element
+      while (
+        node.parentElement &&
+        browser.getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)'
+      ) {
+        node = node.parentElement
+      }
+      const background = luminance(browser.getComputedStyle(node).backgroundColor)
+      return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)
+    },
+    { pseudo, property },
+  )
 }
 
 for (const lang of ['en', 'my']) {
@@ -43,7 +50,7 @@ for (const lang of ['en', 'my']) {
       expect(await contrast(section)).toBeGreaterThanOrEqual(7)
       expect(await contrast(sidebar.locator('[aria-current="page"]'))).toBeGreaterThanOrEqual(7)
       const analyst = sidebar.locator('a[href$="/ai-marketing-analyst"]')
-      await expect(analyst).toHaveCSS('font-weight', '650')
+      await expect(analyst).toHaveCSS('font-weight', '500')
       await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-weight', '700')
       expect(await contrast(analyst)).toBeGreaterThanOrEqual(7)
       await sidebar.screenshot({ path: testInfo.outputPath('sidebar.png') })
@@ -52,8 +59,16 @@ for (const lang of ['en', 'my']) {
       const product = page.getByRole('textbox').first()
       await expect(product).toBeVisible()
       await expect(page.locator('main h1')).toHaveCSS('font-weight', '700')
-      await expect(page.locator('form button[type="submit"]')).toHaveCSS('font-weight', '700')
-      await expect(product).toHaveCSS('font-weight', '550')
+      await expect(page.locator('form button[type="submit"]')).toHaveCSS('font-weight', '600')
+      await expect(product).toHaveCSS('font-weight', '400')
+      await expect(page.locator('main h1')).toHaveCSS('font-size', '28px')
+      await expect(page.locator('main h2').first()).toHaveCSS('font-size', '22px')
+      await expect(page.locator('main h2').first()).toHaveCSS('font-weight', '600')
+      expect(await contrast(product, undefined, 'borderTopColor')).toBeGreaterThanOrEqual(3)
+      await page.keyboard.press('Tab')
+      await product.focus()
+      await expect(product).toHaveCSS('outline-style', 'solid')
+      expect(await contrast(product, undefined, 'outlineColor')).toBeGreaterThanOrEqual(3)
       expect(await contrast(product, '::placeholder')).toBeGreaterThanOrEqual(7)
       expect(await contrast(page.locator('main [aria-current="page"]'))).toBeGreaterThanOrEqual(4.5)
       expect(await contrast(page.locator('form button[type="submit"]'))).toBeGreaterThanOrEqual(4.5)
@@ -69,6 +84,7 @@ for (const lang of ['en', 'my']) {
         (language) => localStorage.setItem('landing-language', language),
         lang,
       )
+      await page.emulateMedia({ colorScheme: 'dark' })
       const routes = [
         '/',
         '/login',
@@ -76,14 +92,27 @@ for (const lang of ['en', 'my']) {
         '/missing-page',
         '/app/demo/dashboard',
         '/app/demo/ai-marketing-analyst?view=new',
+        '/app/demo/ai-marketing-analyst?view=sample',
+        '/app/demo/ai-marketing-analyst?view=sample&section=videos',
+        '/app/demo/ai-marketing-analyst?view=sample&section=interests',
+        '/app/demo/ai-marketing-analyst?view=sample&section=shops',
+        '/app/demo/ai-marketing-analyst?view=sample&section=popular',
       ]
-      for (const width of [375, 1280]) {
-        await page.setViewportSize({ width, height: 850 })
+      test.setTimeout(90000)
+      // 720 x 450 and 512 x 384 model desktop reflow at 200% browser zoom.
+      for (const width of [375, 390, 768, 1024, 1440, 720, 512]) {
+        await page.setViewportSize({
+          width,
+          height: width === 720 ? 450 : width === 512 ? 384 : 850,
+        })
         for (const [index, path] of routes.entries()) {
           await page.goto(path)
-          const heading = page.getByRole('heading').first()
+          await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
+          const heading = page.locator('main').getByRole('heading').first()
+          if (path.includes('view=sample'))
+            await expect(page.locator('main nav').last().getByRole('button')).toHaveCount(5)
           await expect(heading).toBeVisible()
-          await expect(page.locator('body')).toHaveCSS('font-weight', '550')
+          await expect(page.locator('body')).toHaveCSS('font-weight', '400')
           const fonts = await page.locator('body').evaluate(async (body) => {
             const fonts = body.ownerDocument.fonts
             await fonts.ready
@@ -96,8 +125,10 @@ for (const lang of ['en', 'my']) {
             await page.locator('html').evaluate((el) => el.scrollWidth <= el.clientWidth),
             path,
           ).toBe(true)
-          if (width === 375)
-            await page.screenshot({ path: testInfo.outputPath('page-' + index + '.png') })
+          if (width === 375 || (width === 768 && path.includes('sample')))
+            await page.screenshot({
+              path: testInfo.outputPath('page-' + width + '-' + index + '.png'),
+            })
         }
       }
     },
