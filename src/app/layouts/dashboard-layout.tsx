@@ -1,3 +1,4 @@
+import { BusinessProfilePage, useBusinessProfile } from '@/features/business-profile'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { useTranslation } from 'react-i18next'
@@ -24,6 +25,14 @@ const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
 }))
 
+const MarketingPlannerPage = lazy(async () => ({
+  default: (await import('@/features/marketing-planner')).MarketingPlannerPage,
+}))
+
+const OrdersPage = lazy(async () => ({
+  default: (await import('@/features/orders')).OrdersPage,
+}))
+
 export function DashboardLayout() {
   const { businessId, module } = useParams()
   const { lang, toggleLanguage } = useLanguage()
@@ -35,6 +44,12 @@ export function DashboardLayout() {
 
   const page = findDestination(module)
   const isValidWorkspace = Boolean(page && businessId === appConfig.demoBusinessId)
+
+  const profile = useBusinessProfile(
+    businessId ?? '',
+    isValidWorkspace && (module === 'ai-marketing-analyst' || module === 'dashboard'),
+  )
+  const shop = profile.data
 
   useEffect(() => {
     drawerRef.current?.close?.()
@@ -147,11 +162,28 @@ export function DashboardLayout() {
           </Suspense>
         ) : module === 'ai-marketing-analyst' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <MarketingAnalystPage
-              menuButton={menuButton}
-              key={businessId}
-              businessId={businessId}
-            />
+            {profile.isPending ? (
+              <LoadingState label={page[lang]} />
+            ) : (
+              <MarketingAnalystPage
+                shop={
+                  shop
+                    ? { category: shop.category, products: shop.products.map((item) => item.name) }
+                    : undefined
+                }
+                menuButton={menuButton}
+                key={businessId}
+                businessId={businessId}
+              />
+            )}
+          </Suspense>
+        ) : module === 'ai-marketing-planner' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <MarketingPlannerPage key={businessId} businessId={businessId} />
+          </Suspense>
+        ) : module === 'orders' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <OrdersPage menuButton={menuButton} key={businessId} businessId={businessId} />
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />

@@ -1,7 +1,138 @@
 {
   "title": "အော်ဒါများ",
+  "subtitle": "Telegram Bot နှင့် ကိုယ်တိုင်ထည့်သွင်းသော အော်ဒါများကို စီမံခန့်ခွဲပါ",
   "empty": "အော်ဒါ မရှိသေးပါ",
   "orderNumber": "အော်ဒါနံပါတ်",
   "status": "အော်ဒါအခြေအနေ",
-  "paymentStatus": "ငွေပေးချေမှုအခြေအနေ"
+  "paymentStatus": "ငွေပေးချေမှုအခြေအနေ",
+  "overview": {
+    "ariaLabel": "အော်ဒါ အကျဉ်းချုပ်",
+    "totalOrders": "စုစုပေါင်း အော်ဒါ",
+    "pendingOrders": "စောင့်ဆိုင်းဆဲ အော်ဒါ",
+    "inProgressOrders": "လုပ်ဆောင်နေဆဲ အော်ဒါ",
+    "revenue": "ဝင်ငွေ"
+  },
+  "dateFilters": {
+    "today": "ယနေ့",
+    "week": "ယခုအပတ်",
+    "month": "ယခုလ",
+    "year": "ယခုနှစ်",
+    "all": "အားလုံး",
+    "custom": "ရက်စွဲရွေးရန်",
+    "from": "မှ",
+    "to": "ထိ"
+  },
+  "filters": {
+    "label": "စစ်ထုတ်ရန်",
+    "dateRangeLabel": "ရက်စွဲ စစ်ထုတ်မှု",
+    "searchPlaceholder": "အော်ဒါနံပါတ်၊ အမည်၊ ဖုန်း သို့မဟုတ် ရက်စွဲ ရှာရန်",
+    "source": "အရင်းအမြစ်",
+    "allSources": "အရင်းအမြစ် အားလုံး",
+    "orderStatus": "အော်ဒါအခြေအနေ",
+    "allStatuses": "အခြေအနေ အားလုံး",
+    "paymentStatus": "ငွေပေးချေမှုအခြေအနေ",
+    "allPaymentStatuses": "ငွေပေးချေမှု အားလုံး",
+    "clear": "စစ်ထုတ်မှု ရှင်းရန်"
+  },
+  "sources": {
+    "telegramBot": "Telegram Bot",
+    "manual": "ကိုယ်တိုင်"
+  },
+  "statuses": {
+    "Pending": "စောင့်ဆိုင်းဆဲ",
+    "Confirmed": "အတည်ပြုပြီး",
+    "Processing": "ပြင်ဆင်နေဆဲ",
+    "Delivered": "ပို့ဆောင်ပြီး",
+    "Cancelled": "ပယ်ဖျက်ပြီး"
+  },
+  "paymentStatuses": {
+    "COD": "ပစ္စည်းရောက်ငွေချေ",
+    "Prepaid": "ကြိုတင်ငွေချေပြီး",
+    "Refunded": "ငွေပြန်အမ်းပြီး"
+  },
+  "verification": {
+    "pending": "စစ်ဆေးရန်",
+    "verified": "အတည်ပြုပြီး",
+    "notRequired": "မလိုအပ်ပါ"
+  },
+  "table": {
+    "orderId": "အော်ဒါနံပါတ်",
+    "dateTime": "ရက်စွဲနှင့် အချိန်",
+    "customerName": "ဝယ်သူအမည်",
+    "phone": "ဖုန်းနံပါတ်",
+    "source": "အရင်းအမြစ်",
+    "products": "ကုန်ပစ္စည်းများ",
+    "totalAmount": "စုစုပေါင်း",
+    "orderStatus": "အော်ဒါအခြေအနေ",
+    "paymentStatus": "ငွေပေးချေမှု",
+    "screenshot": "ငွေလွှဲစလစ်",
+    "screenshotShort": "စလစ်",
+    "viewScreenshot": "ငွေလွှဲစလစ် ကြည့်ရန်",
+    "actions": "လုပ်ဆောင်ချက်"
+  },
+  "actions": {
+    "createManualOrder": "အော်ဒါအသစ် ထည့်ရန်",
+    "viewDetails": "အသေးစိတ်ကြည့်ရန်",
+    "confirmOrder": "အတည်ပြုရန်",
+    "confirmTelegramOrder": "အော်ဒါ အတည်ပြုရန်",
+    "viewFullScreenshot": "စလစ် အပြည့်ကြည့်ရန်",
+    "verifyPayment": "ငွေပေးချေမှု အတည်ပြုရန်",
+    "close": "ပိတ်ရန်",
+    "cancel": "မလုပ်တော့ပါ",
+    "retry": "ထပ်မံကြိုးစားရန်",
+    "dismiss": "ပိတ်ရန်"
+  },
+  "export": {
+    "label": "ဖိုင်ထုတ်မယ်",
+    "filteredCsv": "စစ်ထုတ် CSV",
+    "filteredExcel": "စစ်ထုတ် Excel",
+    "allCsv": "အားလုံး CSV",
+    "allExcel": "အားလုံး Excel"
+  },
+  "details": {
+    "orderInfo": "အော်ဒါ အချက်အလက်",
+    "customerInfo": "ဝယ်သူ အချက်အလက်",
+    "telegramHandle": "Telegram အသုံးပြုသူအမည်",
+    "orderItems": "မှာယူထားသော ပစ္စည်းများ",
+    "product": "ကုန်ပစ္စည်း",
+    "qty": "အရေအတွက်",
+    "unitPrice": "တစ်ခုနှုန်း",
+    "lineTotal": "စုစုပေါင်း",
+    "pricingDetails": "စျေးနှုန်း အသေးစိတ်",
+    "subtotal": "ပစ္စည်းတန်ဖိုး",
+    "discount": "လျှော့စျေး",
+    "deliveryFee": "ပို့ဆောင်ခ",
+    "paymentInfo": "ငွေပေးချေမှု အချက်အလက်",
+    "paymentMethod": "ငွေပေးချေမှု နည်းလမ်း",
+    "paymentScreenshot": "ငွေလွှဲစလစ်",
+    "deliveryInfo": "ပို့ဆောင်မှု အချက်အလက်",
+    "address": "ပို့ဆောင်ရမည့် လိပ်စာ",
+    "notes": "မှတ်ချက်",
+    "orderHistory": "အော်ဒါ မှတ်တမ်း"
+  },
+  "screenshot": {
+    "title": "ငွေလွှဲစလစ်",
+    "statusLabel": "စစ်ဆေးမှု အခြေအနေ"
+  },
+  "create": {
+    "title": "အော်ဒါအသစ် ထည့်သွင်းရန်",
+    "description": "ဝယ်သူ၊ ကုန်ပစ္စည်းနှင့် ငွေပေးချေမှု အချက်အလက်များကို ဖြည့်သွင်းပါ။",
+    "addItem": "ပစ္စည်းထပ်ထည့်ရန်",
+    "removeItem": "ပစ္စည်းဖယ်ရှားရန်",
+    "selectProduct": "ကုန်ပစ္စည်း ရွေးချယ်ပါ",
+    "notesPlaceholder": "ပို့ဆောင်မှု မှတ်ချက် (မဖြစ်မနေ မဟုတ်)",
+    "submit": "အော်ဒါ ဖန်တီးရန်"
+  },
+  "states": {
+    "loading": "အော်ဒါများ ခေါ်ယူနေပါသည်…",
+    "errorTitle": "အော်ဒါများ ခေါ်ယူ၍ မရပါ",
+    "errorDescription": "ခဏအကြာတွင် ထပ်မံကြိုးစားပါ။",
+    "emptyDescription": "ရှာဖွေမှု သို့မဟုတ် စစ်ထုတ်မှုကို ပြောင်းလဲကြည့်ပါ။"
+  },
+  "feedback": {
+    "telegramConfirmed": "အော်ဒါ {{orderNumber}} ကို အတည်ပြုပြီးပါပြီ။",
+    "statusUpdated": "အော်ဒါ {{orderNumber}} အခြေအနေကို {{status}} သို့ ပြောင်းလဲပြီးပါပြီ။",
+    "paymentVerified": "အော်ဒါ {{orderNumber}} ၏ ငွေလွှဲစလစ်ကို အတည်ပြုပြီးပါပြီ။",
+    "orderCreated": "အော်ဒါအသစ် {{orderNumber}} ကို ဖန်တီးပြီးပါပြီ။"
+  }
 }

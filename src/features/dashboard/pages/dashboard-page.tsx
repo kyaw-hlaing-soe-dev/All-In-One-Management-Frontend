@@ -16,6 +16,7 @@ import {
 } from '../dashboard.types'
 
 interface DashboardPageProps {
+  shop?: { name: string; logo: string }
   title: string
   lang: Language
   menuButton: ReactNode
@@ -27,7 +28,7 @@ interface DashboardPageProps {
   }
 }
 
-export function DashboardPage({ title, lang, menuButton, data }: DashboardPageProps) {
+export function DashboardPage({ title, lang, menuButton, data, shop }: DashboardPageProps) {
   const [params, setParams] = useSearchParams()
   const period = periods.find((key) => key === params.get('period')) ?? 'today'
   function changePeriod(value: Period) {
@@ -48,6 +49,14 @@ export function DashboardPage({ title, lang, menuButton, data }: DashboardPagePr
       />
       <div className="p-panel md:p-6">
         <div className="@container mx-auto max-w-6xl space-y-panel">
+          {shop && (
+            <div className="flex items-center gap-3 font-semibold wrap-anywhere">
+              {shop.logo && (
+                <img src={shop.logo} alt="" className="size-10 rounded-ds-sm object-contain" />
+              )}
+              {shop.name}
+            </div>
+          )}
           <BusinessSummary summary={data?.summaries[period]} />
           <div className="grid gap-panel @xl:grid-cols-2">
             <AttentionList tasks={data?.tasks} />

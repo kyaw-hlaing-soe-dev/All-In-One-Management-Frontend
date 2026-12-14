@@ -1,2 +1,4 @@
 export { businessKeys } from './api/business.keys'
 export type { BusinessSummary, BusinessRole } from './types/business.types'
+export { useBusinessProfile } from './hooks/use-business-profile'
+export { BusinessProfilePage } from './pages/business-profile-page'

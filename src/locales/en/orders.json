@@ -1,7 +1,138 @@
 {
   "title": "Orders",
-  "empty": "No orders yet",
+  "subtitle": "Manage Telegram Bot and manual customer orders",
+  "empty": "No orders found",
   "orderNumber": "Order #",
   "status": "Order status",
-  "paymentStatus": "Payment status"
+  "paymentStatus": "Payment status",
+  "overview": {
+    "ariaLabel": "Order overview summary",
+    "totalOrders": "Total Orders",
+    "pendingOrders": "Pending Orders",
+    "inProgressOrders": "In Progress Orders",
+    "revenue": "Revenue"
+  },
+  "dateFilters": {
+    "today": "Today",
+    "week": "Week",
+    "month": "Month",
+    "year": "Year",
+    "all": "All",
+    "custom": "Custom Date Range",
+    "from": "From",
+    "to": "To"
+  },
+  "filters": {
+    "label": "Filters",
+    "dateRangeLabel": "Date range filter",
+    "searchPlaceholder": "Search ID, customer, phone, or date",
+    "source": "Source",
+    "allSources": "All Sources",
+    "orderStatus": "Order Status",
+    "allStatuses": "All Statuses",
+    "paymentStatus": "Payment Status",
+    "allPaymentStatuses": "All Payment Statuses",
+    "clear": "Clear Filters"
+  },
+  "sources": {
+    "telegramBot": "Telegram Bot",
+    "manual": "Manual"
+  },
+  "statuses": {
+    "Pending": "Pending",
+    "Confirmed": "Confirmed",
+    "Processing": "Processing",
+    "Delivered": "Delivered",
+    "Cancelled": "Cancelled"
+  },
+  "paymentStatuses": {
+    "COD": "COD",
+    "Prepaid": "Prepaid",
+    "Refunded": "Refunded"
+  },
+  "verification": {
+    "pending": "Pending",
+    "verified": "Verified",
+    "notRequired": "Not Required"
+  },
+  "table": {
+    "orderId": "Order ID",
+    "dateTime": "Date & Time",
+    "customerName": "Customer Name",
+    "phone": "Phone",
+    "source": "Source",
+    "products": "Products",
+    "totalAmount": "Total Amount",
+    "orderStatus": "Order Status",
+    "paymentStatus": "Payment Status",
+    "screenshot": "Screenshot",
+    "screenshotShort": "Slip",
+    "viewScreenshot": "View payment screenshot",
+    "actions": "Actions"
+  },
+  "actions": {
+    "createManualOrder": "Create Manual Order",
+    "viewDetails": "View details",
+    "confirmOrder": "Confirm",
+    "confirmTelegramOrder": "Confirm Order",
+    "viewFullScreenshot": "View Full Screenshot",
+    "verifyPayment": "Verify Payment",
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "dismiss": "Dismiss"
+  },
+  "export": {
+    "label": "Export orders",
+    "filteredCsv": "Filtered CSV",
+    "filteredExcel": "Filtered Excel",
+    "allCsv": "All CSV",
+    "allExcel": "All Excel"
+  },
+  "details": {
+    "orderInfo": "Order Information",
+    "customerInfo": "Customer Information",
+    "telegramHandle": "Telegram Username",
+    "orderItems": "Order Items",
+    "product": "Product",
+    "qty": "Qty",
+    "unitPrice": "Unit Price",
+    "lineTotal": "Line Total",
+    "pricingDetails": "Pricing Details",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "deliveryFee": "Delivery Fee",
+    "paymentInfo": "Payment Information",
+    "paymentMethod": "Payment Method",
+    "paymentScreenshot": "Payment Screenshot",
+    "deliveryInfo": "Delivery Information",
+    "address": "Delivery Address",
+    "notes": "Order Notes",
+    "orderHistory": "Order History"
+  },
+  "screenshot": {
+    "title": "Payment Screenshot",
+    "statusLabel": "Verification Status"
+  },
+  "create": {
+    "title": "Create Manual Order",
+    "description": "Enter customer, product, and payment details to record a manual order.",
+    "addItem": "Add Product",
+    "removeItem": "Remove product",
+    "selectProduct": "Select product",
+    "notesPlaceholder": "Optional delivery or order notes",
+    "submit": "Create Order"
+  },
+  "states": {
+    "loading": "Loading orders…",
+    "errorTitle": "Unable to load orders",
+    "errorDescription": "Please try again in a moment.",
+    "emptyDescription": "Try adjusting your search or filter criteria, or create a manual order."
+  },
+  "feedback": {
+    "telegramConfirmed": "Order {{orderNumber}} has been confirmed.",
+    "statusUpdated": "Order {{orderNumber}} status updated to {{status}}.",
+    "paymentVerified": "Payment screenshot for {{orderNumber}} marked as Verified.",
+    "orderCreated": "Manual order {{orderNumber}} created."
+  }
 }

@@ -49,6 +49,35 @@ Roboto and Noto Sans Myanmar variable fonts ship with the app. Dashboard control
 
 TypeScript, lint, formatting, 21 Vitest tests, 11 Playwright tests in installed Google Chrome and the production build passed. The main JavaScript chunk remains above the Vite warning threshold. Font installation reported the existing openapi-typescript peer range for TypeScript 5 with TypeScript 6 installed. Physical phone testing and live research remain outstanding.
 
+## Marketing Planner local workflow — 14 December 2026
+
+Connected the Planner dashboard to local mock plans scoped by business ID. Summary cards filter saved and draft plans or open the Content Calendar. The create form validates goal, mock product, platform and duration. Deterministic sample generation opens an editable review. Saving persists a draft without scheduling its content; schedule confirmation changes the plan and content statuses. The week and month calendar shows confirmed content and supports viewing, editing, rescheduling and marking posts as posted. English and Myanmar resources are registered. No backend or AI API is called.
+
+The full Vitest suite (25 tests), lint, typecheck, formatting and production build passed. Build still reports the existing unresolved Fontsource path and main-bundle size warnings. Manual browser review at mobile and desktop sizes remains outstanding.
+
+## Marketing Planner editing controls — 14 December 2026
+
+Added confirmation before deleting a plan or clearing business-scoped demo data. Saved plans can remove individual content items. Regenerate Plan creates a different mock strategy and content; Regenerate Content keeps the strategy and replaces content. Both regeneration actions preserve the current content count, so removed items do not return. Persisted plan edits flow through to the calendar, which contains confirmed scheduled content only. Older localStorage plans default their generation counter to zero.
+
+The focused Planner suite (8 tests), full Vitest suite (29 tests), lint, typecheck, formatting, production build and `git diff --check` passed. Build continues to report unresolved Fontsource asset paths and the existing large main bundle. Manual browser review remains outstanding.
+
+## Marketing Planner content detail layout — 14 December 2026
+
+Reworked generated content details into compact, responsive two-column sections with a single-column mobile layout. Post copy is readable by default; each post has its own Edit and Save controls for the idea, caption, tags, guidance and posting date/time. Mock posts now include localized reasons, creation steps, shot structures, practical tips and calls to action tailored to the post idea. Loading older localStorage plans fills missing guidance from their existing content idea while retaining IDs, statuses, captions and dates.
+
+The focused Planner suite (10 tests), full Vitest suite (31 tests), lint, typecheck, formatting, production build and `git diff --check` passed. Build continues to report unresolved Fontsource asset paths and the large main bundle. Manual browser review remains outstanding.
+
+## Marketing Planner shared UI alignment — 14 December 2026
+
+Added optional description rendering to the shared PageHeader while preserving its existing no-description layout. Planner selects now use the shared Radix Select with React Hook Form controllers; editable text/date inputs use the shared Input where appropriate. Reused Yangon-aware date formatting for calendar labels, calendar item times and editor posting times. Consolidated Planner copy fields in a feature-local text field component; textareas remain native because the shared Textarea file is empty.
+
+The Marketing Planner suite (11 tests), typecheck, boundary test, lint, formatting and `git diff --check` passed. Manual browser review remains outstanding.
+
+## Marketing Planner plan header layout — 14 December 2026
+
+Kept the shared page title typography and made the plan editor header wider at desktop sizes. Its title stays on one line at extra-large widths, and the back, edit, delete and calendar actions keep their labels on one line and share a row when there is enough room. Optional PageHeader styling hooks default to the existing layout, so other pages are unaffected.
+
+Typecheck, the Marketing Planner suite (11 tests), the boundary test and `git diff --check` passed. Visual review in a browser remains outstanding.
 ## Analyst design review — 14 December 2026
 
 Audited the demo at 05d1867. Preserve Home or focused New Analysis → category, products and objective → optional inputs → simulated polling → result or retry. Keep sample access, all five report sections, keyboard drawer return, video filtering and sorting, independent bookmarks, report save, rename and confirmed deletion. The demo stores reports per business on this device. Supplied links are separate from evidence.
@@ -137,8 +166,8 @@ The Marketing route now renders a bilingual overview for shop-owned TikTok video
 
 Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome tests across Performance Analytics, Dashboard, Analyst and the landing flow passed. Verified English and Myanmar at 320, 375, 768, 1024, 1280 and 1440 px, missing values, chart selection, sorting, expansion, drawer focus, loading, empty and retry states. The main bundle size warning persists. The local auth proxy was unavailable during the cross-business check.
 
-## Products and inventory preview
+## Orders workspace — 14 December 2026
 
-The bilingual demo keeps sample records in memory until reload. Each SKU represents a variant. Purchase orders and sales each handle one SKU at a time. Reservations hold units until cancellation or sale completion. Receipts and return decisions update the original warehouse balances. Reorder alerts use the selected location scope. Code 39 lookup accepts keyboard scanner input. Physical scanners remain unverified.
+On `feat/orders-shared-ui`, Orders uses the workspace header, a shared StatCard built on WorkspaceCard, responsive order cards and a desktop table. Search and date selection stay visible on phones. Secondary filters collapse and CSV and Excel downloads share one selector. Dialogs use localized close labels. The existing demo data, URL filters, mutation handlers and business keys remain in place.
 
-All 28 unit tests and four Chrome inventory tests passed, including English and Myanmar at 375 and 1280 px, duplicate SKU prevention, box receiving, sale completion and restocking. TypeScript, targeted lint and production build passed. The existing main bundle size warning remains. Live synchronization, durable writes and production order integration require backend operations absent from the current contract.
+Verified with npm scripts for lint, format:check, typecheck, test:ci (31 passed) and build. Chrome passed eight Orders and Dashboard tests with a local Vite configuration, including Myanmar and English checks at 360, 768, 1280 and 1440 pixels for Orders. The build warned about chunk size. The local auth proxy was unavailable during the non-demo route check. Live backend operations remain unverified.

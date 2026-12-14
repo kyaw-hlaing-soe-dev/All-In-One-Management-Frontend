@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
-export const categories = ['fashion', 'beauty', 'food', 'electronics', 'home', 'other'] as const
+import { categories } from '@/shared/constants/product-categories'
+export { categories }
 export const objectives = ['all', 'content', 'customers', 'competitors'] as const
 export const periods = ['7', '30', '90'] as const
 
