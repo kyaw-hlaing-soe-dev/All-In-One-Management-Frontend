@@ -13,7 +13,7 @@
 }
 @container (min-width: 900px) {
   .analyst-home {
-    grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(18rem, 3fr);
     gap: 2rem;
   }
   .analyst-videos {
@@ -53,7 +53,7 @@
   font-weight: var(--font-weight-semibold);
   padding: 0.75rem 0.25rem;
   cursor: pointer;
-  border: 1px solid var(--input);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-ds-md);
 }
 .analyst-choice svg {
@@ -76,12 +76,15 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
   gap: 1rem;
 }
-@container (min-width: 650px) {
-  .analyst-categories {
+.analyst-home > section {
+  container-type: inline-size;
+}
+@container (min-width: 610px) {
+  .analyst-home .analyst-categories {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .analyst-choice {
-    min-height: 5.5rem;
+    min-height: 5rem;
   }
 }
 @container (max-width: 649px) {
@@ -117,6 +120,13 @@
   }
 }
 
+.analyst form legend {
+  font-weight: var(--font-weight-semibold);
+}
+.analyst summary {
+  min-height: var(--spacing-control);
+  align-content: center;
+}
 .analyst-picker button {
   gap: 0.75rem;
   min-height: 7rem;

@@ -57,7 +57,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form
   const category = useWatch({ control, name: 'category' })
   function choose(key: AnalysisRequest['category']) {
@@ -69,7 +69,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
     <FormProvider {...form}>
       <form
         aria-label={t('quick')}
-        className="space-y-6"
+        className="space-y-4"
         onSubmit={handleSubmit(submit)}
         noValidate
       >
@@ -83,8 +83,9 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
           </div>
         )}
         {(!focused || choosing) && (
-          <fieldset>
+          <fieldset className="min-w-0">
             <legend className={focused ? 'sr-only' : undefined}>{t('category')}</legend>
+            {!focused && <p className="mb-3 text-caption text-muted-text">{t('required')}</p>}
             <div
               className={
                 (focused ? 'analyst-picker' : 'analyst-categories') + ' grid grid-cols-3 gap-2'
@@ -120,6 +121,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
                       value={key}
                       required
                       aria-invalid={!!errors.category}
+                      aria-describedby={errors.category ? 'category-error' : undefined}
                     />
                     {label}
                   </label>
@@ -127,7 +129,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               })}
             </div>
             {errors.category && (
-              <p role="alert" className="mt-2 text-danger">
+              <p id="category-error" role="alert" className="mt-2 text-danger">
                 {t('choose')}
               </p>
             )}
@@ -150,9 +152,9 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               </div>
             )}
             <ProductInput products={shop?.products} />
-            <label className="block font-medium">
+            <label className="block font-semibold">
               {t(focused ? 'goal' : 'objective')}
-              <select className="field-control mt-2 block" {...register('objective')}>
+              <select required className="field-control mt-2 block" {...register('objective')}>
                 {objectives.map((key) => (
                   <option value={key} key={key}>
                     {t(key)}
@@ -161,7 +163,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
               </select>
             </label>
             <AnalysisOptions />
-            <Button className="w-full" size="lg" type="submit">
+            <Button className="w-full" size="lg" type="submit" disabled={isSubmitting}>
               <Search size={16} />
               {t('analyze')}
             </Button>

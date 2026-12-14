@@ -109,7 +109,7 @@ export function ReportHistory({ compact = false }: { compact?: boolean }) {
     <section>
       <h2 className="type-subsection">{t(compact ? 'recent' : 'history')}</h2>
       {!reports.length && <EmptyState className="mt-4" title={t('noReports')} />}
-      {reports.slice(0, compact ? 3 : undefined).map((report) => (
+      {reports.slice(compact ? 1 : 0, compact ? 4 : undefined).map((report) => (
         <HistoryRow key={report.id} report={report} compact={compact} />
       ))}
     </section>

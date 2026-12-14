@@ -29,17 +29,17 @@ export function ProductInput({ products = [] }: ShopDefaults) {
   }
   return (
     <div className="space-y-2">
-      <label className="block font-medium" htmlFor="analyst-products">
+      <label className="block font-semibold" htmlFor="analyst-products">
         {t('products')}
       </label>
-      <div className="relative">
+      <div className="flex flex-wrap items-center gap-2">
         <Input
           id="analyst-products"
-          className="min-h-12"
+          className="min-h-12 min-w-[min(100%,12rem)] flex-1"
           maxLength={180}
           required
           {...register('products')}
-          placeholder={example ? '' : t('hint')}
+          placeholder={example ?? t('hint')}
           aria-invalid={!!errors.products}
           aria-describedby={errors.products ? 'analyst-product-error' : undefined}
         />
@@ -47,11 +47,11 @@ export function ProductInput({ products = [] }: ShopDefaults) {
           <button
             type="button"
             title={t('chooseExample')}
-            className="absolute inset-y-1 right-1 flex max-w-[80%] items-center gap-1 rounded-ds-sm bg-surface-shell px-3 text-caption text-muted-text hover:bg-brand-soft hover:text-brand"
+            className="flex min-h-control max-w-full items-center gap-1 rounded-ds-sm bg-surface-shell px-3 text-caption text-muted-text hover:bg-brand-soft hover:text-brand"
             onClick={() => add(example)}
           >
             <Plus size={14} className="shrink-0" />
-            <span className="truncate">{example}</span>
+            <span className="text-left">{example}</span>
           </button>
         )}
       </div>

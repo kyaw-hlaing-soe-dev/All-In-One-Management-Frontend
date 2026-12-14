@@ -21,12 +21,12 @@ export function AnalysisOptions() {
   const period = useWatch({ control, name: 'period' })
   return (
     <details
-      className="group border-t pt-3 text-muted-text"
+      className="group border-t pt-1 text-muted-text"
       ref={(element) => {
         if (element && (errors.urls || errors.profiles)) element.open = true
       }}
     >
-      <summary className="flex list-none items-center justify-between gap-2 py-1 font-medium">
+      <summary className="flex min-h-control list-none items-center justify-between gap-2 py-1 font-medium">
         {t('optional')}
         <span className="flex items-center gap-2 text-caption">
           {t('dates', { days: period })}

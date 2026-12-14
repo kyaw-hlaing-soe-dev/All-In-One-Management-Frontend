@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { formatYangonDate } from '@/shared/lib/date'
 import { Link } from 'react-router'
 import { ArrowUpRight, Clapperboard, MessagesSquare, Lightbulb } from 'lucide-react'
 import { Card } from '@/shared/components/ui/card'
@@ -22,12 +23,21 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
     <div className="space-y-6">
       <div className="analyst-home grid items-start gap-6">
         <section className="min-w-0 space-y-6">
-          <h2 className="type-section">{t('heading')}</h2>
+          <header className="space-y-1">
+            <h2 className="type-section">{t('heading')}</h2>
+            <p className="type-secondary">{t('intro')}</p>
+          </header>
           {children}
         </section>
         <aside className="space-y-4">
-          <Card className="space-y-4 p-4">
-            <h3 className="font-semibold">{t(latest ? 'latest' : 'sample')}</h3>
+          <Card className="space-y-4 border-0 bg-surface-shell p-5">
+            <header className="space-y-1">
+              <p className="text-caption text-muted-text">{t(latest ? 'latest' : 'sample')}</p>
+              <h3 className="type-subsection">{preview.title}</h3>
+              <p className="type-secondary">
+                {preview.recommendations[0]?.discovery[lang] ?? preview.summary[lang]}
+              </p>
+            </header>
             {clips.length > 0 && (
               <div className="flex justify-center gap-3">
                 {clips.map((video) => (
@@ -52,7 +62,9 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
               aria-label={[t(latest ? 'latest' : 'sample'), preview.title, t('open')].join(' · ')}
               to={latest ? '?report=' + encodeURIComponent(latest.id) : '?view=sample'}
             >
-              <strong>{preview.title}</strong>
+              <span className="text-caption text-muted-text">
+                {formatYangonDate(preview.createdAt, lang)}
+              </span>
               <span className="inline-flex items-center gap-1 font-medium group-hover:underline">
                 {t('open')}
                 <ArrowUpRight size={16} />
@@ -61,8 +73,8 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
           </Card>
           <details className="text-muted-text">
             <summary className="text-caption">{t('discover')}</summary>
-            <p className="py-3">{t('intro')}</p>
-            <ul className="space-y-3">
+
+            <ul className="mt-2 space-y-3">
               {benefits.map((Icon, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <Icon size={18} className="mt-1 shrink-0" />
@@ -76,7 +88,7 @@ export function AnalystHome({ children, sample }: { children: ReactNode; sample:
           </details>
         </aside>
       </div>
-      {!!latest && <ReportHistory compact />}
+      {library.reports.length > 1 && <ReportHistory compact />}
       {!!library.saved.length && <SavedVideos compact />}
     </div>
   )
