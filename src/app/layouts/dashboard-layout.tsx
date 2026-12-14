@@ -1,4 +1,4 @@
-import { BusinessProfilePage, useBusinessProfile } from '@/features/business-profile'
+import { useBusinessProfile } from '@/features/business-profile'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { useTranslation } from 'react-i18next'
