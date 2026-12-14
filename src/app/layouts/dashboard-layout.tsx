@@ -21,6 +21,10 @@ const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
 }))
 
+const MarketingPlannerPage = lazy(async () => ({
+  default: (await import('@/features/marketing-planner')).MarketingPlannerPage,
+}))
+
 export function DashboardLayout() {
   const { businessId, module } = useParams()
   const { lang, toggleLanguage } = useLanguage()
@@ -172,6 +176,10 @@ export function DashboardLayout() {
                 businessId={businessId}
               />
             )}
+          </Suspense>
+        ) : module === 'ai-marketing-planner' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <MarketingPlannerPage key={businessId} businessId={businessId} />
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />

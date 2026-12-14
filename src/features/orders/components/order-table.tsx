@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Check, Eye, Image as ImageIcon } from 'lucide-react'
-import { useLanguage } from '@/app/providers/language-context'
 import { MoneyDisplay } from '@/shared/components/common/money-display'
 import { Button } from '@/shared/components/ui/button'
 import { Card, CardContent } from '@/shared/components/ui/card'
@@ -37,8 +36,8 @@ export function OrderTable({
   onConfirmTelegramOrder,
   confirmingOrderId,
 }: OrderTableProps) {
-  const { t } = useTranslation('orders')
-  const { lang } = useLanguage()
+  const { t, i18n } = useTranslation('orders')
+  const lang = i18n.language === 'my' ? 'my' : 'en'
 
   return (
     <>
@@ -65,10 +64,7 @@ export function OrderTable({
                 order.source === 'Telegram Bot' && order.orderStatus === 'Pending'
 
               return (
-                <tr
-                  key={order.id}
-                  className="transition-colors hover:bg-[var(--color-row-hover)]"
-                >
+                <tr key={order.id} className="transition-colors hover:bg-[var(--color-row-hover)]">
                   <td className="whitespace-nowrap px-3 py-2.5 font-medium text-[var(--color-text-body)]">
                     {order.orderNumber}
                   </td>

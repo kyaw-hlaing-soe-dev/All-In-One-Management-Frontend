@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Check, CheckCircle2, Image as ImageIcon } from 'lucide-react'
-import { useLanguage } from '@/app/providers/language-context'
 import { MoneyDisplay } from '@/shared/components/common/money-display'
 import { Button } from '@/shared/components/ui/button'
 import {
@@ -48,8 +47,8 @@ export function OrderDetailsDrawer({
   onOpenFullScreenshot,
   isUpdating = false,
 }: OrderDetailsDrawerProps) {
-  const { t } = useTranslation('orders')
-  const { lang } = useLanguage()
+  const { t, i18n } = useTranslation('orders')
+  const lang = i18n.language === 'my' ? 'my' : 'en'
 
   if (!order) return null
 

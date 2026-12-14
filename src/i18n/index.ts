@@ -16,6 +16,8 @@ import myCommon from '../locales/my/common.json'
 import myAuth from '../locales/my/auth.json'
 import myProducts from '../locales/my/products.json'
 import myOrders from '../locales/my/orders.json'
+import enMarketingPlanner from '../locales/en/marketing-planner.json'
+import myMarketingPlanner from '../locales/my/marketing-planner.json'
 
 export type AppLanguage = 'my' | 'en'
 
@@ -57,6 +59,7 @@ if (!i18n.isInitialized) {
         auth: enAuth,
         products: enProducts,
         orders: enOrders,
+        marketingPlanner: enMarketingPlanner,
       },
       my: {
         common: myCommon,
@@ -67,6 +70,7 @@ if (!i18n.isInitialized) {
         auth: myAuth,
         products: myProducts,
         orders: myOrders,
+        marketingPlanner: myMarketingPlanner,
       },
     },
     lng: initialLanguage,
