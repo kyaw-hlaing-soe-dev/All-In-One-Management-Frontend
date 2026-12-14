@@ -31,5 +31,5 @@ For each phase record objective, touched paths, checks, results and unresolved f
 
 ## Phase 7 demo
 
-- [x] Show a labeled bilingual dashboard with period summaries, pending tasks, low-stock variants and recent orders on mobile and desktop.
+- [x] Show a bilingual dashboard with a top bar and responsive cards. Keep sample business records in tests only.
 - [ ] Confirm sales recognition and connect authorized business metrics and operational workflows before enabling live data, charts or task links.

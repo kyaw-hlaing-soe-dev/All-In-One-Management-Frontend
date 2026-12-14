@@ -116,3 +116,9 @@ On `feat/dashboard`, the workspace layout now renders `src/features/dashboard` a
 Lint, formatting, typecheck, 24 Vitest tests and the production build passed using the project scripts through npm because pnpm was unavailable. The main chunk still exceeds 500 kB. Playwright ran against local Vite and installed Chrome. All 19 browser tests passed, followed by all five dashboard tests after adding mobile menu focus coverage. Checked both languages at 375, 768, 1280 and 1440 px, keyboard selection, URL history, failed module recovery and demo isolation. The browser lacked full Myanmar date support, so the dashboard falls back to a numeric Yangon date with Myanmar digits.
 
 The local auth proxy could not connect to /api/v1/auth/me during the browser run. Live auth, sales totals and operational workflows remain unverified. Confirm the server contract and sales recognition rules before replacing fixtures.
+
+## Dashboard top bar and cards · 14 December 2026
+
+Removed the dashboard sample badge and runtime fixture. The existing workspace URL and business guard remain. The top bar groups navigation, date and period controls. White cards separate summaries, tasks, stock and orders. Missing values display a dash with a localized accessible label. Only tests supply example records. The API contract still lacks a dashboard endpoint.
+
+Checked the production bundle for sample records. Lint, formatting, TypeScript, build, 25 unit tests and five Chrome dashboard and smoke tests passed. The existing bundle size warning and unavailable local auth API remain.
