@@ -43,7 +43,7 @@ describe('DashboardLayout workspace navigation', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Telegram Bot' })).toBeInTheDocument()
     await user.click(screen.getAllByRole('link', { name: 'Products & Inventory' })[0])
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Products & Inventory' }),
+      await screen.findByRole('heading', { level: 1, name: 'Products & Inventory' }),
     ).toBeInTheDocument()
 
     expect(screen.queryByText(/demo shop|^MMK$/i)).not.toBeInTheDocument()

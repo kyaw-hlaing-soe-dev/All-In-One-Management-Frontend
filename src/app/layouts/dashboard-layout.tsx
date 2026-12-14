@@ -1,4 +1,4 @@
-import { BusinessProfilePage, useBusinessProfile } from '@/features/business-profile'
+import { useBusinessProfile } from '@/features/business-profile'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +12,10 @@ import { DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
+
+const InventoryPage = lazy(async () => ({
+  default: (await import('@/features/products')).InventoryPage,
+}))
 
 const PerformancePage = lazy(async () => ({
   default: (await import('@/features/performance-analytics')).PerformancePage,
@@ -79,7 +83,7 @@ export function DashboardLayout() {
   }
 
   const hasPageHeader =
-    module === 'orders' ||
+    module === 'products' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
     module === 'ai-marketing-analyst'
@@ -141,19 +145,11 @@ export function DashboardLayout() {
       <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
         {module === 'dashboard' ? (
-          <DashboardPage
-            shop={shop ?? undefined}
-            title={page[lang]}
-            menuButton={menuButton}
-            lang={lang}
-          />
-        ) : module === 'business-profile' ? (
-          <BusinessProfilePage
-            key={businessId}
-            title={page[lang]}
-            menuButton={menuButton}
-            businessId={businessId}
-          />
+          <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
+        ) : module === 'products' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <InventoryPage title={page[lang]} menuButton={menuButton} />
+          </Suspense>
         ) : module === 'performance-analytics' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <PerformancePage
