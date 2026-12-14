@@ -48,3 +48,11 @@ The home screen opens sample clips without leaving the form. The new analysis fo
 Roboto and Noto Sans Myanmar variable fonts ship with the app. Dashboard controls use the neutral theme. Chrome tested the landing, login, registration, missing page, dashboard and new analysis routes in English and Myanmar at 375 and 1280 px. Checks cover loaded fonts, chosen text weights, contrast on representative controls and viewport width. The Myanmar fashion example also passed switching between sizing, price and stock, inspecting the matching video and returning keyboard focus.
 
 TypeScript, lint, formatting, 21 Vitest tests, 11 Playwright tests in installed Google Chrome and the production build passed. The main JavaScript chunk remains above the Vite warning threshold. Font installation reported the existing openapi-typescript peer range for TypeScript 5 with TypeScript 6 installed. Physical phone testing and live research remain outstanding.
+
+## Analyst design review — 14 December 2026
+
+Audited the demo at 05d1867. Preserve Home or focused New Analysis → category, products and objective → optional inputs → simulated polling → result or retry. Keep sample access, all five report sections, keyboard drawer return, video filtering and sorting, independent bookmarks, report save, rename and confirmed deletion. The demo stores reports per business on this device. Supplied links are separate from evidence.
+
+The main finding is absent when recommendations exist. Report dates and source are collapsed, mobile sections scroll out of sight, format metrics appear twice and competitor numbers precede advice. Home repeats the latest report, the example covers the input and compact video actions hide their names. The loading skeleton suggests content unrelated to the current step.
+
+Use the existing light surfaces, Roboto and Noto Sans Myanmar roles. Keep the form left aligned beside one sample or latest report. Lead the overview with the finding and three choices, then show the selected filming idea and matching clips. Put comparison details after practical guidance. Verify both languages, small screens, failure recovery, persistence and focus in Chrome.
