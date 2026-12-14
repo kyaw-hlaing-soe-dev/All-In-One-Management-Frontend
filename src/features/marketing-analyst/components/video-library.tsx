@@ -63,25 +63,26 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
     visible.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
   if (sort === 'views') visible.sort((a, b) => (b.metrics.views ?? -1) - (a.metrics.views ?? -1))
   if (sort === 'engagement') visible.sort((a, b) => (videoRate(b) ?? -1) - (videoRate(a) ?? -1))
-  const advancedCount = ['creator', 'views', 'engagement'].filter(get).length
-  const filtered = advancedCount > 0 || !!get('saved') || !!get('format')
+  const advancedCount = ['format', 'creator', 'views', 'engagement'].filter(get).length
+  const filtered = advancedCount > 0 || !!get('saved')
   function reset() {
     const next = new URLSearchParams(params)
     for (const key of ['format', 'creator', 'views', 'engagement', 'saved']) next.delete(key)
     setParams(next, { replace: true })
   }
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end gap-3">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-end gap-2">
         <Button variant="secondary" aria-pressed={!filtered} onClick={reset}>
           {t('allVideos')}
         </Button>
         <Button
           variant="secondary"
+          title={t('engagement') + ' ≥ 6%'}
           aria-pressed={get('engagement') === '6'}
           onClick={() => update('engagement', get('engagement') === '6' ? '' : '6')}
         >
-          {t('high')} ≥ 6%
+          {t('high')}
         </Button>
         <Button
           variant="secondary"
@@ -90,15 +91,21 @@ export function VideoLibrary({ report }: { report: AnalysisReport }) {
         >
           {t('bookmarks')}
         </Button>
-        {select('format')}
-        {select('sort')}
+
+        <div className="min-w-0 max-w-full sm:ml-auto">{select('sort')}</div>
       </div>
+      {get('engagement') === '6' && (
+        <p className="text-caption text-muted-text">
+          {t('engagement')} ≥ 6% · {t('metricHelp')}
+        </p>
+      )}
       <details>
         <summary className="text-muted-text">
           {t('moreFilters')}
           {advancedCount > 0 && ' (' + advancedCount + ')'}
         </summary>
         <div className="mt-2 flex flex-wrap items-end gap-3">
+          {select('format')}
           {select('creator')}
           {select('views')}
           {select('engagement')}

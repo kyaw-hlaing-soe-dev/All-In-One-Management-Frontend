@@ -25,17 +25,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.analyst-actions :is(a, button) {
-  padding: 0.5rem;
-  width: var(--spacing-control);
-  min-height: var(--spacing-control);
-}
-.analyst-actions :is(a, button) span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.analyst-evidence {
+  display: grid;
+  gap: var(--spacing-panel);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 .analyst [aria-pressed='true'] {
   color: var(--color-brand);

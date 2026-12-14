@@ -141,7 +141,7 @@
   "ideas": "အကြံ",
   "extra": "ထပ်မံတွေ့ရှိချက်များ",
   "typical": "ပျမ်းမျှ ကြည့်ရှုမှု",
-  "high": "တုံ့ပြန်မှုများ",
+  "high": "လူကြိုက်များတဲ့ Video",
   "allVideos": "Video အားလုံး",
   "metricHelp": "Video ကြည့်ရှုသူတွေထဲက Like၊ Comment၊ Share လုပ်ထားမှု အချိုးအစား ဖြစ်ပါတယ်။",
   "bookmarkDone": "Video သိမ်းပြီးပါပြီ",
@@ -171,5 +171,8 @@
   "required": "မဖြစ်မနေ ဖြည့်ရန်",
   "moreActions": "နောက်ထပ် အကြံပြုချက်များ",
   "sourceReport_demo": "TikTok နမူနာ",
-  "sourceReport_verified": "အတည်ပြုပြီး TikTok Video များ"
+  "sourceReport_verified": "အတည်ပြုပြီး TikTok Video များ",
+  "demoComments": "နမူနာ Comment များ",
+  "noOriginal": "နမူနာဖြစ်လို့ မူရင်း Video မရှိပါ။",
+  "whyVideo": "ဘာကို လေ့လာနိုင်လဲ?"
 }

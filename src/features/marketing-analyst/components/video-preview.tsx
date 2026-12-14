@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CircleHelp, Clapperboard, Play } from 'lucide-react'
+import { CircleHelp, Clapperboard, Play, FileText } from 'lucide-react'
 import { DemoPoster } from './demo-poster'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/shared/components/ui/tooltip'
 import { useCopy } from '../hooks/use-analyst'
@@ -29,8 +29,12 @@ export function VideoPoster({ video, width = 'w-20' }: { video: ResearchVideo; w
       ) : (
         <Clapperboard className="w-1/2 h-auto" />
       )}
-      <span className="absolute bottom-[5%] grid aspect-square w-[30%] place-items-center rounded-full bg-black/70 text-white">
-        <Play className="ml-[5%] h-auto w-1/2" fill="currentColor" />
+      <span className="absolute bottom-[5%] grid aspect-square w-[30%] place-items-center rounded-full bg-text-primary/70 text-on-brand">
+        {video.url ? (
+          <Play className="ml-[5%] h-auto w-1/2" fill="currentColor" />
+        ) : (
+          <FileText className="h-auto w-1/2" />
+        )}
       </span>
     </span>
   )

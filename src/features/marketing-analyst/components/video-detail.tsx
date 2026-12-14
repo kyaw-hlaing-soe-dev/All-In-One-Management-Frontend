@@ -72,19 +72,24 @@ export function VideoActions({
     }
   }
   return (
-    <div className={'flex flex-wrap items-center gap-1 ' + (compact ? 'analyst-actions' : '')}>
+    <div className="flex flex-wrap items-center gap-2">
       {video.url ? (
-        <Button asChild variant="outline" title={t('watch')}>
+        <Button asChild variant={compact ? 'outline' : 'default'} title={t('watch')}>
           <a href={video.url} target="_blank" rel="noopener noreferrer">
             <ExternalLink size={15} />
             <span>{t('watch')}</span>
           </a>
         </Button>
       ) : (
-        <Button variant="outline" title={t('watch')} disabled>
-          <ExternalLink size={15} />
-          <span>{t('watch')}</span>
-        </Button>
+        !compact && (
+          <div className="space-y-1">
+            <Button variant="outline" title={t('watch')} disabled>
+              <ExternalLink size={15} />
+              <span>{t('watch')}</span>
+            </Button>
+            <p className="text-caption text-muted-text">{t('noOriginal')}</p>
+          </div>
+        )
       )}
       <Button
         variant="secondary"
@@ -96,10 +101,12 @@ export function VideoActions({
         <Bookmark size={15} fill={saved ? 'currentColor' : 'none'} />
         <span>{t(saved ? 'unsave' : 'saveVideo')}</span>
       </Button>
-      <Button title={t('copy')} variant="ghost" disabled={!video.url} onClick={copy}>
-        <Copy size={15} />
-        <span>{t('copy')}</span>
-      </Button>
+      {video.url && (
+        <Button title={t('copy')} variant="ghost" disabled={!video.url} onClick={copy}>
+          <Copy size={15} />
+          <span>{t('copy')}</span>
+        </Button>
+      )}
       {feedback && <span role="status">{t(feedback)}</span>}
       {change.isError && <span role="alert">{t('write')}</span>}
     </div>
@@ -128,7 +135,13 @@ export function VideoDetail({
             <VideoPoster video={v} width="w-20 sm:w-24" />
             <div className="min-w-0 space-y-2">
               {v.source !== 'user' && <h3 className="type-card">{v.format[lang]}</h3>}
-              {v.adaptation && <p>{v.adaptation[lang]}</p>}
+              {v.presentation && <p className="type-secondary">{v.presentation[lang]}</p>}
+              {v.adaptation && (
+                <div className="space-y-1">
+                  <h3 className="font-semibold">{t('idea')}</h3>
+                  <p>{v.adaptation[lang]}</p>
+                </div>
+              )}
               {v.url && (
                 <a
                   className="block break-all underline"
@@ -154,10 +167,12 @@ export function VideoDetail({
               </section>
               {v.observations.length > 0 && (
                 <section>
-                  <h3 className="font-semibold">{t('comments')}</h3>
+                  <h3 className="font-semibold">
+                    {t(v.source === 'demo' ? 'demoComments' : 'comments')}
+                  </h3>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {v.observations.map((comment, index) => (
-                      <blockquote className="rounded-ds-md border px-3 py-2 leading-7" key={index}>
+                      <blockquote className="border-l-2 pl-3" key={index}>
                         “{comment}”
                       </blockquote>
                     ))}
@@ -172,7 +187,7 @@ export function VideoDetail({
               <details>
                 <summary className="py-3">{t('structure')}</summary>
                 <dl className="space-y-3 pb-3">
-                  {(['hook', 'presentation', 'technique', 'cta'] as const).map(
+                  {(['hook', 'technique', 'cta'] as const).map(
                     (key) =>
                       v[key] && (
                         <div key={key}>

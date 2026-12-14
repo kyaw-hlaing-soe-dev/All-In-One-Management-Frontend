@@ -3,7 +3,7 @@ import { Card } from '@/shared/components/ui/card'
 import { useCopy } from '../hooks/use-analyst'
 import { compactCount, percent, videoRate } from '../utils/engagement'
 import { VideoDetail, VideoActions, type VideoProps } from './video-detail'
-import { VideoPoster, EngagementHelp } from './video-preview'
+import { VideoPoster } from './video-preview'
 
 export function VideoReferenceCard({
   variant = 'full',
@@ -12,67 +12,55 @@ export function VideoReferenceCard({
   const { video } = props
   const { t, lang } = useCopy()
   const { views } = video.metrics
-  const featured = variant === 'featured'
-  if (variant !== 'full')
-    return (
-      <VideoDetail {...props}>
-        <button
-          type="button"
-          title={video.title[lang]}
-          className="flex min-w-0 items-center gap-2 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
-        >
-          <VideoPoster video={video} width={featured ? 'w-14 sm:w-20' : 'w-10'} />
-          <span className="min-w-0 text-caption">
-            {!featured && (
-              <span className="block text-caption text-muted-text">
-                {t(video.source === 'demo' ? 'label' : 'source_' + video.source)}
-              </span>
-            )}
-            <span className={featured ? undefined : 'line-clamp-2'}>{video.title[lang]}</span>
-          </span>
-        </button>
-      </VideoDetail>
-    )
+  const compact = variant !== 'full'
+  const rate = videoRate(video)
+  const width = variant === 'full' ? 'w-28' : variant === 'featured' ? 'w-16' : 'w-12'
   const preview = (
     <VideoDetail {...props}>
       <button
         type="button"
-        className="group font-normal flex w-full min-w-0 items-start gap-3 rounded-ds-md text-left hover:bg-surface-shell hover:underline"
+        title={t('inspect')}
+        className="group flex w-full min-w-0 items-center gap-3 rounded-ds-md text-left font-normal hover:bg-surface-shell"
       >
-        <VideoPoster video={video} width="w-24" />
-        <span className="min-w-0 flex-1 space-y-1 text-caption">
-          <span className="block text-muted-text">{t('source_' + video.source)}</span>
-          <strong className="block text-sm group-hover:text-brand">{video.title[lang]}</strong>
-          <span className="block text-muted-text">
-            {video.creator} · {video.format[lang]}
+        <VideoPoster video={video} width={width} />
+        <span className="min-w-0 flex-1 space-y-1 text-caption text-muted-text">
+          {variant !== 'featured' && <span className="block">{t('source_' + video.source)}</span>}
+          <span className="block text-sm font-semibold text-text-primary group-hover:underline">
+            {video.title[lang]}
           </span>
-          <span
-            className="flex flex-wrap items-center gap-1 tabular-nums"
-            title={views?.toLocaleString(lang)}
-          >
-            <Eye size={14} />
-            {compactCount(views)}
-            <span className="sr-only">{t('views')}</span>
-            {videoRate(video) !== null && (
-              <span className="ml-1 text-success">
-                {percent(videoRate(video))} {t('engagement')}
-              </span>
-            )}
-          </span>
-
-          <span className="block font-medium text-brand group-hover:underline">{t('inspect')}</span>
+          {video.source !== 'user' && <span className="block">{video.creator}</span>}
+          {!compact && <span className="block">{video.format[lang]}</span>}
+          {views !== null && (
+            <span
+              className="flex flex-wrap items-center gap-x-1 tabular-nums"
+              title={views.toLocaleString(lang)}
+            >
+              <Eye size={14} aria-hidden />
+              {compactCount(views)}
+              <span className="sr-only">{t('views')}</span>
+              {rate !== null && (
+                <span className="ml-1">
+                  {percent(rate)} {t('engagement')}
+                </span>
+              )}
+            </span>
+          )}
+          {variant !== 'compact' && (
+            <span className="block font-medium text-brand group-hover:underline">
+              {t('inspect')}
+            </span>
+          )}
         </span>
       </button>
     </VideoDetail>
   )
-
+  if (compact) return preview
   return (
-    <Card className="flex min-w-0 flex-col gap-3 p-4 transition-shadow hover:shadow-sm">
+    <Card className="flex min-w-0 flex-col gap-3 p-4">
       {preview}
-      <p className="text-muted-text">{video.interpretation?.[lang] ?? video.relevance[lang]}</p>
-      <div className="mt-auto flex items-center justify-between gap-1 border-t pt-2">
+      <p className="type-secondary">{video.interpretation?.[lang] ?? video.relevance[lang]}</p>
+      <div className="mt-auto border-t pt-2">
         <VideoActions {...props} compact />
-        <EngagementHelp />
       </div>
     </Card>
   )
