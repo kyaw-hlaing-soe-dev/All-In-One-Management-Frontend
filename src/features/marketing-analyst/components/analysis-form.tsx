@@ -93,9 +93,7 @@ export function AnalysisForm({ shop, initial, submit, focused = false }: FormPro
                     aria-describedby={errors.category ? 'category-error' : undefined}
                     {...register('category')}
                   >
-                    <option value="" disabled>
-                      {t('choose')}
-                    </option>
+                    <option value="">{t('choose')}</option>
                     {categories.map((key) => (
                       <option key={key} value={key}>
                         {t(key)}

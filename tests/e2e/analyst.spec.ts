@@ -1,5 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
 const path = '/app/demo/ai-marketing-analyst'
+async function analyzeFashion(page: Page) {
+  await page.goto(path)
+  await page.locator('#analyst-category').selectOption('fashion')
+  await page.locator('#analyst-products').fill('Oversized T-shirts')
+  await page.locator('form button[type=submit]').click()
+  await expect(page.locator('.analyst-report-nav')).toBeVisible()
+}
+
 async function checkWidth(page: Page) {
   expect(await page.locator('html').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 }
@@ -21,17 +29,15 @@ test('opens evidence, filters bookmarks and manages a saved report', async ({ pa
     'rgb(255, 255, 255)',
   )
   await checkWidth(page)
-  await expect(page.getByText('Sample report', { exact: false })).toBeVisible()
+  await expect(page.getByText('Sample report')).toHaveCount(0)
+  await expect(page.locator('a[href*="view=sample"]')).toHaveCount(0)
   await page.screenshot({ path: testInfo.outputPath('home.png') })
+  await expect(page.getByLabel('Product category')).toHaveValue('')
   const analyze = page.getByRole('button', { name: 'Analyze My Market' })
   await analyze.click()
   await expect(page.getByRole('alert')).toHaveText(['Choose a category', 'Enter a product name'])
   await page.getByLabel('Product category').selectOption('fashion')
   await page.getByRole('button', { name: 'Oversized T-shirts' }).click()
-  const preview = page.getByRole('button', { name: /Two looks, one tee/ })
-  await preview.click()
-  await expect(page.getByRole('dialog')).toBeVisible()
-  await page.keyboard.press('Escape')
   await expect(page.getByLabel('Product name')).toHaveValue('Oversized T-shirts')
   await page.getByText(/More options/).click()
   const urls = page.getByLabel('TikTok video URLs')
@@ -77,6 +83,14 @@ test('opens evidence, filters bookmarks and manages a saved report', async ({ pa
   await expect(page).toHaveURL(/report=/)
   await page.reload()
   await expect(page.getByText('Report saved')).toBeVisible()
+  await page.getByRole('link', { name: 'Home', exact: true }).click()
+  await page.getByLabel('Product name').fill('Another tee')
+  await page.getByText('Latest saved analysis', { exact: false }).click()
+  const preview = page.getByRole('button', { name: /Two looks, one tee/ }).first()
+  await preview.click()
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByLabel('Product name')).toHaveValue('Another tee')
   await page.getByRole('link', { name: 'Analysis History' }).click()
   await page.getByLabel(/Report actions/).click()
   await page.getByRole('button', { name: 'Rename' }).click()
@@ -118,10 +132,12 @@ test('Myanmar owner can use the form and inspect videos on a phone', async ({ pa
   await expect(page.getByText('သိမ်းပြီးပါပြီ', { exact: true }).first()).toBeVisible()
 })
 
-test('sample opens without saving and respects compact tablet widths', async ({ page }) => {
+test('an unsaved report opens and respects compact tablet widths', async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 980 })
-  await page.goto(path)
-  await page.getByRole('link', { name: /နမူနာ လေ့လာချက်/ }).click()
+  await page.goto(path + '?view=sample')
+  await expect(page.locator('#analyst-category')).toBeVisible()
+  await expect(page.getByText('နမူနာ လေ့လာချက်')).toHaveCount(0)
+  await analyzeFashion(page)
   await expect(page.getByText('အခု ဘာလုပ်သင့်လဲ?')).toBeVisible()
   await checkWidth(page)
   await page.getByRole('button', { name: 'ပြိုင်ဘက်ဆိုင်များ', exact: true }).click()
@@ -176,7 +192,7 @@ for (const language of ['en', 'my']) {
 test('Myanmar recommendations keep all three filming ideas beside their own sources', async ({
   page,
 }, testInfo) => {
-  await page.goto(path + '?view=sample')
+  await analyzeFashion(page)
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 850 })
     await expect(page.getByRole('article')).toHaveCount(3)
@@ -204,10 +220,10 @@ test('Myanmar recommendations keep all three filming ideas beside their own sour
   }
 })
 
-test('keeps sample evidence, filters and sorting in context after saving', async ({ page }) => {
+test('keeps report evidence, filters and sorting in context after saving', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('landing-language', 'en'))
   await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto(path + '?view=sample')
+  await analyzeFashion(page)
   await expect(page.getByText('Shoppers ask about larger sizes.')).toBeVisible()
   const section = (name: string) => page.getByRole('button', { name, exact: true })
   await section('Customers').click()
