@@ -47,19 +47,14 @@ export function useOrderFilters() {
     const rawPayment = searchParams.get('payment') ?? 'all'
 
     return {
-      datePreset: (VALID_DATE_PRESETS.has(rawPreset)
-        ? rawPreset
-        : 'today') as DateFilterPreset,
+      datePreset: (VALID_DATE_PRESETS.has(rawPreset) ? rawPreset : 'today') as DateFilterPreset,
       startDate: searchParams.get('from') ?? '',
       endDate: searchParams.get('to') ?? '',
       search: searchParams.get('q') ?? '',
       source: (VALID_SOURCES.has(rawSource) ? rawSource : 'all') as OrderSource | 'all',
-      orderStatus: (VALID_ORDER_STATUSES.has(rawStatus)
-        ? rawStatus
-        : 'all') as OrderStatus | 'all',
-      paymentStatus: (VALID_PAYMENT_STATUSES.has(rawPayment)
-        ? rawPayment
-        : 'all') as PaymentStatus | 'all',
+      orderStatus: (VALID_ORDER_STATUSES.has(rawStatus) ? rawStatus : 'all') as OrderStatus | 'all',
+      paymentStatus: (VALID_PAYMENT_STATUSES.has(rawPayment) ? rawPayment : 'all') as
+        PaymentStatus | 'all',
     }
   }, [searchParams])
 

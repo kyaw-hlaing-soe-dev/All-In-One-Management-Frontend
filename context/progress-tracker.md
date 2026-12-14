@@ -166,12 +166,8 @@ The Marketing route now renders a bilingual overview for shop-owned TikTok video
 
 Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome tests across Performance Analytics, Dashboard, Analyst and the landing flow passed. Verified English and Myanmar at 320, 375, 768, 1024, 1280 and 1440 px, missing values, chart selection, sorting, expansion, drawer focus, loading, empty and retry states. The main bundle size warning persists. The local auth proxy was unavailable during the cross-business check.
 
-## Business Profile audit
+## Orders workspace — 14 December 2026
 
-The workspace route renders a placeholder. The API provides a business summary and lacks profile updates. Use business-scoped IndexedDB for browser-only demo edits, with explicit storage guidance. The existing Analyst accepts category and product defaults through the app layout. Authenticated profile changes require server permissions and persistence.
+On `feat/orders-shared-ui`, Orders uses the workspace header, a shared StatCard built on WorkspaceCard, responsive order cards and a desktop table. Search and date selection stay visible on phones. Secondary filters collapse and CSV and Excel downloads share one selector. Dialogs use localized close labels. The existing demo data, URL filters, mutation handlers and business keys remain in place.
 
-## Business Profile implementation
-
-The demo workspace now saves profiles and validated logo images in IndexedDB by business ID. The shared header, cards, form controls and confirmation dialog support setup and editing in English and Myanmar. The React Router data router hosts the existing routes so useBlocker can protect edits during in-app navigation. The dashboard displays the saved identity. The Analyst receives only category and product names.
-
-Lint, formatting, TypeScript, production build and 25 unit tests passed. All 26 browser tests passed, followed by four profile checks including the additional storage failure and malformed record scenario. Chrome covered 320–1440 px, logo upload, optional field validation, reload, editing, cancellation, Back navigation, unknown business rejection and single and multiple product defaults. The local authentication proxy was unavailable and the main bundle size warning persists. The demo profile is shared by users of this browser profile on this device. Authenticated storage and permission enforcement await an API contract.
+Verified with npm scripts for lint, format:check, typecheck, test:ci (31 passed) and build. Chrome passed eight Orders and Dashboard tests with a local Vite configuration, including Myanmar and English checks at 360, 768, 1280 and 1440 pixels for Orders. The build warned about chunk size. The local auth proxy was unavailable during the non-demo route check. Live backend operations remain unverified.

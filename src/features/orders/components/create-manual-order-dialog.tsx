@@ -118,7 +118,10 @@ export function CreateManualOrderDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+      <DialogContent
+        closeLabel={t('actions.close')}
+        className="max-h-[90vh] max-w-2xl overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>{t('create.title')}</DialogTitle>
           <DialogDescription>{t('create.description')}</DialogDescription>
@@ -156,10 +159,7 @@ export function CreateManualOrderDialog({
             <span className="text-xs font-medium text-[var(--color-label)]">
               {t('details.address')} *
             </span>
-            <Input
-              {...form.register('deliveryAddress')}
-              placeholder="Street, Township, City"
-            />
+            <Input {...form.register('deliveryAddress')} placeholder="Street, Township, City" />
             {form.formState.errors.deliveryAddress ? (
               <p className="text-xs text-[var(--color-danger)]">
                 {form.formState.errors.deliveryAddress.message}
@@ -219,9 +219,7 @@ export function CreateManualOrderDialog({
                 </div>
 
                 <label className="space-y-1">
-                  <span className="text-xs text-[var(--color-muted-text)]">
-                    {t('details.qty')}
-                  </span>
+                  <span className="text-xs text-[var(--color-muted-text)]">{t('details.qty')}</span>
                   <Input
                     type="number"
                     min={1}

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, Eye, Image as ImageIcon } from 'lucide-react'
 import { MoneyDisplay } from '@/shared/components/common/money-display'
 import { Button } from '@/shared/components/ui/button'
-import { Card, CardContent } from '@/shared/components/ui/card'
+import { WorkspaceCard } from '@/shared/components/common/workspace-card'
 import { formatYangonDateTime } from '@/shared/lib/date'
 import type { Order } from '../types/order.types'
 import {
@@ -37,19 +37,21 @@ export function OrderTable({
   confirmingOrderId,
 }: OrderTableProps) {
   const { t, i18n } = useTranslation('orders')
-  const lang = i18n.language === 'my' ? 'my' : 'en'
+  const lang = i18n.resolvedLanguage === 'my' ? 'my' : 'en'
 
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-ds-lg border border-[var(--color-border-card)] bg-[var(--color-surface)] md:block">
-        <table className="w-full border-collapse text-left text-[13px] leading-[1.45]">
+      <WorkspaceCard
+        className="hidden @5xl:block overflow-hidden"
+        contentClassName="overflow-x-auto p-0 sm:p-0"
+      >
+        <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[var(--color-border-card)] bg-[var(--color-surface-shell)] text-xs font-semibold text-[var(--color-label)]">
               <th className="px-3 py-2.5">{t('table.orderId')}</th>
-              <th className="px-3 py-2.5">{t('table.dateTime')}</th>
+
               <th className="px-3 py-2.5">{t('table.customerName')}</th>
-              <th className="px-3 py-2.5">{t('table.phone')}</th>
-              <th className="px-3 py-2.5">{t('table.source')}</th>
+
               <th className="px-3 py-2.5">{t('table.products')}</th>
               <th className="px-3 py-2.5 text-right">{t('table.totalAmount')}</th>
               <th className="px-3 py-2.5">{t('table.orderStatus')}</th>
@@ -67,11 +69,12 @@ export function OrderTable({
                 <tr key={order.id} className="transition-colors hover:bg-[var(--color-row-hover)]">
                   <td className="whitespace-nowrap px-3 py-2.5 font-medium text-[var(--color-text-body)]">
                     {order.orderNumber}
+                    <div className="type-secondary font-normal">
+                      {formatYangonDateTime(order.createdAt, lang)}
+                    </div>
+                    <OrderSourceBadge source={order.source} />
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-[var(--color-muted-text)]">
-                    {formatYangonDateTime(order.createdAt, lang)}
-                  </td>
-                  <td className="px-3 py-2.5">
+                  <td className="min-w-36 wrap-anywhere px-3 py-2.5">
                     <div className="font-medium text-[var(--color-text-body)]">
                       {order.customerName}
                     </div>
@@ -80,14 +83,11 @@ export function OrderTable({
                         {order.telegramUsername}
                       </div>
                     ) : null}
+                    <div className="type-secondary whitespace-nowrap tabular-nums">
+                      {order.phone}
+                    </div>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5 tabular-nums text-[var(--color-text-body)]">
-                    {order.phone}
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-2.5">
-                    <OrderSourceBadge source={order.source} />
-                  </td>
-                  <td className="max-w-52 px-3 py-2.5 text-[var(--color-text-body)]">
+                  <td className="wrap-anywhere max-w-52 px-3 py-2.5 text-[var(--color-text-body)]">
                     <span className="line-clamp-2">{summarizeProducts(order)}</span>
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5 text-right font-medium text-[var(--color-text-body)]">
@@ -101,23 +101,25 @@ export function OrderTable({
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5">
                     {order.paymentScreenshot ? (
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         type="button"
                         onClick={() => onPreviewScreenshot(order)}
-                        className="inline-flex items-center gap-1.5 rounded-ds-md px-1.5 py-1 text-xs font-medium text-[var(--color-brand)] hover:bg-[var(--color-brand-soft)]"
+                        className="px-1"
                         aria-label={`${t('table.viewScreenshot')} ${order.orderNumber}`}
                       >
                         <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         <ScreenshotVerificationBadge
                           status={order.paymentScreenshot.verificationStatus}
                         />
-                      </button>
+                      </Button>
                     ) : (
                       <span className="text-xs text-[var(--color-muted-text)]">—</span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-right">
-                    <div className="inline-flex items-center justify-end gap-1">
+                  <td className="w-36 px-3 py-2.5 text-right">
+                    <div className="inline-flex flex-wrap items-center justify-end gap-1">
                       {canConfirmTelegram ? (
                         <Button
                           type="button"
@@ -147,89 +149,83 @@ export function OrderTable({
             })}
           </tbody>
         </table>
-      </div>
+      </WorkspaceCard>
 
-      <div className="space-y-3 md:hidden">
+      <div className="grid gap-3 @xl:grid-cols-2 @5xl:hidden">
         {orders.map((order) => {
           const canConfirmTelegram =
             order.source === 'Telegram Bot' && order.orderStatus === 'Pending'
 
           return (
-            <Card key={order.id} className="shadow-none">
-              <CardContent className="space-y-2.5 p-4 text-[13px]">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-semibold text-[var(--color-text-body)]">
-                      {order.orderNumber}
-                    </p>
-                    <p className="text-xs text-[var(--color-muted-text)]">
-                      {formatYangonDateTime(order.createdAt, lang)}
-                    </p>
-                  </div>
-                  <OrderStatusBadge status={order.orderStatus} />
+            <WorkspaceCard key={order.id} contentClassName="space-y-3 wrap-anywhere text-sm">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="font-semibold text-[var(--color-text-body)]">{order.orderNumber}</p>
+                  <p className="text-xs text-[var(--color-muted-text)]">
+                    {formatYangonDateTime(order.createdAt, lang)}
+                  </p>
+                </div>
+                <OrderStatusBadge status={order.orderStatus} />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-medium text-[var(--color-text-body)]">{order.customerName}</p>
+                  <p className="text-xs tabular-nums text-[var(--color-muted-text)]">
+                    {order.phone}
+                  </p>
+                </div>
+                <OrderSourceBadge source={order.source} />
+              </div>
+
+              <p className="text-xs text-[var(--color-label)]">{summarizeProducts(order)}</p>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-card)] pt-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <MoneyDisplay
+                    amount={order.totalAmount}
+                    className="font-semibold text-[var(--color-text-body)]"
+                  />
+                  <PaymentStatusBadge status={order.paymentStatus} />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="font-medium text-[var(--color-text-body)]">
-                      {order.customerName}
-                    </p>
-                    <p className="text-xs tabular-nums text-[var(--color-muted-text)]">
-                      {order.phone}
-                    </p>
-                  </div>
-                  <OrderSourceBadge source={order.source} />
-                </div>
-
-                <p className="text-xs text-[var(--color-label)]">{summarizeProducts(order)}</p>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-card)] pt-2.5">
-                  <div className="flex items-center gap-2">
-                    <MoneyDisplay
-                      amount={order.totalAmount}
-                      className="font-semibold text-[var(--color-text-body)]"
-                    />
-                    <PaymentStatusBadge status={order.paymentStatus} />
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    {order.paymentScreenshot ? (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => onPreviewScreenshot(order)}
-                        aria-label={`${t('table.viewScreenshot')} ${order.orderNumber}`}
-                      >
-                        <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {t('table.screenshotShort')}
-                      </Button>
-                    ) : null}
-                    {canConfirmTelegram ? (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        disabled={confirmingOrderId === order.id}
-                        onClick={() => onConfirmTelegramOrder(order.id)}
-                      >
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        {t('actions.confirmOrder')}
-                      </Button>
-                    ) : null}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {order.paymentScreenshot ? (
                     <Button
                       type="button"
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => onViewOrder(order)}
-                      aria-label={`${t('actions.viewDetails')} ${order.orderNumber}`}
+                      size="sm"
+                      variant="outline"
+                      onClick={() => onPreviewScreenshot(order)}
+                      aria-label={`${t('table.viewScreenshot')} ${order.orderNumber}`}
                     >
-                      <Eye className="h-4 w-4" aria-hidden="true" />
+                      <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t('table.screenshotShort')}
                     </Button>
-                  </div>
+                  ) : null}
+                  {canConfirmTelegram ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={confirmingOrderId === order.id}
+                      onClick={() => onConfirmTelegramOrder(order.id)}
+                    >
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t('actions.confirmOrder')}
+                    </Button>
+                  ) : null}
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => onViewOrder(order)}
+                    aria-label={`${t('actions.viewDetails')} ${order.orderNumber}`}
+                  >
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  </Button>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </WorkspaceCard>
           )
         })}
       </div>

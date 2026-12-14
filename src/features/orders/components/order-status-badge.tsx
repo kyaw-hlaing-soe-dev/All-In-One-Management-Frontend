@@ -54,11 +54,7 @@ export function OrderSourceBadge({ source }: { source: OrderSource }) {
   )
 }
 
-export function ScreenshotVerificationBadge({
-  status,
-}: {
-  status: PaymentVerificationStatus
-}) {
+export function ScreenshotVerificationBadge({ status }: { status: PaymentVerificationStatus }) {
   const { t } = useTranslation('orders')
   if (status === 'Verified') {
     return (

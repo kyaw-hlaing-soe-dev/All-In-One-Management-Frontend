@@ -21,8 +21,8 @@ const MarketingAnalystPage = lazy(async () => ({
   default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
 }))
 
-const MarketingPlannerPage = lazy(async () => ({
-  default: (await import('@/features/marketing-planner')).MarketingPlannerPage,
+const OrdersPage = lazy(async () => ({
+  default: (await import('@/features/orders')).OrdersPage,
 }))
 
 export function DashboardLayout() {
@@ -75,7 +75,7 @@ export function DashboardLayout() {
   }
 
   const hasPageHeader =
-    module === 'business-profile' ||
+    module === 'orders' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
     module === 'ai-marketing-analyst'
@@ -180,6 +180,10 @@ export function DashboardLayout() {
         ) : module === 'ai-marketing-planner' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <MarketingPlannerPage key={businessId} businessId={businessId} />
+          </Suspense>
+        ) : module === 'orders' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <OrdersPage menuButton={menuButton} key={businessId} businessId={businessId} />
           </Suspense>
         ) : (
           <WorkspaceModulePage title={page[lang]} />
