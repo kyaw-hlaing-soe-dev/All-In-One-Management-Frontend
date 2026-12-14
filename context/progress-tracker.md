@@ -140,3 +140,9 @@ Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome t
 ## Business Profile audit
 
 The workspace route renders a placeholder. The API provides a business summary and lacks profile updates. Use business-scoped IndexedDB for browser-only demo edits, with explicit storage guidance. The existing Analyst accepts category and product defaults through the app layout. Authenticated profile changes require server permissions and persistence.
+
+## Business Profile implementation
+
+The demo workspace now saves profiles and validated logo images in IndexedDB by business ID. The shared header, cards, form controls and confirmation dialog support setup and editing in English and Myanmar. The React Router data router hosts the existing routes so useBlocker can protect edits during in-app navigation. The dashboard displays the saved identity. The Analyst receives only category and product names.
+
+Lint, formatting, TypeScript, production build and 25 unit tests passed. All 26 browser tests passed, followed by four profile checks including the additional storage failure and malformed record scenario. Chrome covered 320–1440 px, logo upload, optional field validation, reload, editing, cancellation, Back navigation, unknown business rejection and single and multiple product defaults. The local authentication proxy was unavailable and the main bundle size warning persists. The demo profile is shared by users of this browser profile on this device. Authenticated storage and permission enforcement await an API contract.
