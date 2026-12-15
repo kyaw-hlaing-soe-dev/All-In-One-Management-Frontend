@@ -8,10 +8,12 @@ import enAnalyst from '../locales/en/analyst.json'
 import myAnalyst from '../locales/my/analyst.json'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import enAdmin from '../locales/en/admin.json'
 import enCommon from '../locales/en/common.json'
 import enAuth from '../locales/en/auth.json'
 import enProducts from '../locales/en/products.json'
 import enOrders from '../locales/en/orders.json'
+import myAdmin from '../locales/my/admin.json'
 import myCommon from '../locales/my/common.json'
 import myAuth from '../locales/my/auth.json'
 import myProducts from '../locales/my/products.json'
@@ -52,6 +54,7 @@ if (!i18n.isInitialized) {
     resources: {
       en: {
         common: enCommon,
+        admin: enAdmin,
         analyst: enAnalyst,
         business: enBusiness,
         dashboard: enDashboard,
@@ -63,6 +66,7 @@ if (!i18n.isInitialized) {
       },
       my: {
         common: myCommon,
+        admin: myAdmin,
         analyst: myAnalyst,
         business: myBusiness,
         dashboard: myDashboard,
