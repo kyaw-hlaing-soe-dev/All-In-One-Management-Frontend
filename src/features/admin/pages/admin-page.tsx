@@ -53,6 +53,9 @@ export function AdminPage() {
       value={{
         data: query.data ?? seed(),
         busy: mutation.isPending,
+        dismissError: () => {
+          if (mutation.isError) reset()
+        },
         error,
         save: (command, done) => mutation.mutate(command, { onSuccess: () => done?.() }),
       }}
@@ -70,7 +73,7 @@ export function AdminPage() {
           <Reset />
         </div>
       )}
-      {error && (
+      {error && mutation.variables?.type === 'settings' && (
         <p role="alert" className="text-danger">
           {error}
         </p>

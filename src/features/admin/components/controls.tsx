@@ -130,10 +130,16 @@ export function Editor({
   drawer?: boolean
 }) {
   const [open, set] = useState(false)
-  const { error } = useAdmin()
+  const { error, dismissError } = useAdmin()
   const { t } = useCopy()
   return (
-    <Dialog open={open} onOpenChange={set}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        dismissError()
+        set(next)
+      }}
+    >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent
         closeLabel={t('close')}

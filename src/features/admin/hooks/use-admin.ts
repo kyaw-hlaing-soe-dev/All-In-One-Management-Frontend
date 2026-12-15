@@ -18,6 +18,7 @@ export const AdminContext = createContext<{
   data: AdminData
   save: (c: Change, done?: () => void) => void
   busy: boolean
+  dismissError: () => void
   error: string
 } | null>(null)
 export function useAdmin() {
