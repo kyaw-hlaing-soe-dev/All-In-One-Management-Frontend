@@ -3,11 +3,14 @@ import { useLocation } from 'react-router'
 import { useSession } from '@/features/auth'
 import { clearSessionQueries, clearTenantQueries } from '@/shared/api/query-client'
 import { appConfig } from '@/app/config/app.config'
+import { APP_PATHS } from '@/app/router/paths'
 import { SessionContext } from './session-context'
 
 function isPublicOrDemoPath(pathname: string): boolean {
   return (
     pathname === '/' ||
+    pathname === APP_PATHS.adminDemo ||
+    pathname.startsWith(APP_PATHS.adminDemo + '/') ||
     pathname === '/login' ||
     pathname === '/register' ||
     pathname.startsWith(`/app/${appConfig.demoBusinessId}`)

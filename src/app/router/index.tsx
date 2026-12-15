@@ -1,3 +1,8 @@
+import { lazy, Suspense } from 'react'
+import { AdminLayout } from '@/app/layouts/admin-layout'
+import { AdminGuard } from '@/app/guards/admin-guard'
+import { LoadingState } from '@/shared/components/feedback/loading-state'
+import { useTranslation } from 'react-i18next'
 import { Route, Routes } from 'react-router'
 import { NotFoundPage } from '@/app/errors/not-found-page'
 import { AuthLayout } from '@/app/layouts/auth-layout'
@@ -7,7 +12,9 @@ import { LoginPage, RegisterPage } from '@/features/auth'
 import { LandingPage } from '@/features/landing'
 import { APP_PATHS } from './paths'
 
+const AdminPage = lazy(async () => ({ default: (await import('@/features/admin')).AdminPage }))
 export function AppRouter() {
+  const { t } = useTranslation('admin')
   const { lang, toggleLanguage } = useLanguage()
 
   return (
@@ -33,6 +40,24 @@ export function AppRouter() {
         }
       />
       <Route path="/app/:businessId/:module" element={<DashboardLayout />} />
+      <Route
+        path={APP_PATHS.adminDemo + '/:section?/:id?'}
+        element={
+          <AdminLayout>
+            <Suspense fallback={<LoadingState label={t('loading')} />}>
+              <AdminPage />
+            </Suspense>
+          </AdminLayout>
+        }
+      />
+      <Route
+        path="/admin/*"
+        element={
+          <AdminGuard>
+            <NotFoundPage />
+          </AdminGuard>
+        }
+      />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
