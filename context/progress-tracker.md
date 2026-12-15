@@ -171,3 +171,11 @@ Lint, formatting, typecheck, 25 unit tests, the production build and 19 Chrome t
 On `feat/orders-shared-ui`, Orders uses the workspace header, a shared StatCard built on WorkspaceCard, responsive order cards and a desktop table. Search and date selection stay visible on phones. Secondary filters collapse and CSV and Excel downloads share one selector. Dialogs use localized close labels. The existing demo data, URL filters, mutation handlers and business keys remain in place.
 
 Verified with npm scripts for lint, format:check, typecheck, test:ci (31 passed) and build. Chrome passed eight Orders and Dashboard tests with a local Vite configuration, including Myanmar and English checks at 360, 768, 1280 and 1440 pixels for Orders. The build warned about chunk size. The local auth proxy was unavailable during the non-demo route check. Live backend operations remain unverified.
+
+## Super Admin demo — 15 December 2026
+
+Branch `feat/admin-demo` adds a public, bilingual frontend demo at `/admin/demo`. It provides 30 fictional businesses, 50 users, three administrators, simulated AI usage, limits, settings and local activity history. The demo is isolated from tenant storage. No server permissions, real usage enforcement or backend changes are included.
+
+TypeScript, ESLint, Prettier, 50 Vitest tests and the production build passed. Vite reported a main chunk over 500 kB. Chrome passed all six admin scenarios after narrowing an API mock to avoid intercepting Vite modules. Myanmar navigation and page overflow checks ran at 375, 390, 720, 768, 1024 and 1440 CSS pixels. The 720 by 450 viewport checks reflow only.
+
+The wider Chrome run passed 36 of 39 tests before the mock correction. Both remaining business profile workflows also failed on a separate checkout of main. The final dashboard check expects the saved shop name in the main region in English and Myanmar. This remains open.

@@ -1,4 +1,5 @@
 export const APP_PATHS = {
+  adminDemo: '/admin/demo',
   home: '/',
   login: '/login',
   register: '/register',

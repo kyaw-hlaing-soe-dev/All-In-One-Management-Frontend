@@ -1,0 +1,197 @@
+import { since, totals } from '../services/metrics'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Button } from '@/shared/components/ui/button'
+import { Input } from '@/shared/components/ui/input'
+import { Badge } from '@/shared/components/ui/badge'
+import { features, limitsSchema, type AdminBusiness, type AiUsageLimit } from '../types/admin'
+import { service } from '../services/admin.service'
+import { useAdmin, useCopy, useFilters } from '../hooks/use-admin'
+import {
+  Actions,
+  Editor,
+  Filter,
+  List,
+  Metrics,
+  Period,
+  RecordLink,
+  Search,
+} from '../components/controls'
+
+export function Quotas({
+  value,
+  submit,
+  close,
+}: {
+  value: AiUsageLimit
+  submit: (v: AiUsageLimit) => void
+  close: () => void
+}) {
+  const { t } = useCopy()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AiUsageLimit>({ defaultValues: value, resolver: zodResolver(limitsSchema) })
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.stopPropagation()
+        void handleSubmit(submit)(e)
+      }}
+      noValidate
+    >
+      <label className="flex items-center gap-2">
+        <input type="checkbox" {...register('enabled')} />
+        {t('enabled')}
+      </label>
+      {(['monthly', ...features] as const).map((key) => (
+        <label className="block" key={key}>
+          {t(key)}
+          <Input
+            type="number"
+            className="mt-1"
+            min={0}
+            aria-invalid={!!errors[key]}
+            {...register(key, { valueAsNumber: true })}
+          />
+        </label>
+      ))}
+      {Object.keys(errors).length > 0 && (
+        <p role="alert" className="text-danger">
+          {t('invalidQuota')}
+        </p>
+      )}
+      <Actions close={close} />
+    </form>
+  )
+}
+export function EditLimits({ shop }: { shop: AdminBusiness }) {
+  const { t } = useCopy()
+  const { data, save } = useAdmin()
+  return (
+    <Editor
+      drawer
+      title={t('limits')}
+      description={shop.name}
+      trigger={
+        <Button variant="outline" size="sm">
+          {t('limits')}
+        </Button>
+      }
+    >
+      {(close) => (
+        <Quotas
+          value={shop.limits ?? data.settings.defaults}
+          submit={(value) => save({ type: 'limits', id: shop.id, value }, close)}
+          close={close}
+        />
+      )}
+    </Editor>
+  )
+}
+
+export function Usage({ limits = false, shopId }: { limits?: boolean; shopId?: string }) {
+  const { data } = useAdmin()
+  const { t } = useCopy()
+  const { get, q } = useFilters()
+  const shops = data.shops.filter((s) =>
+    shopId ? s.id === shopId : s.name.toLowerCase().includes(q),
+  )
+  const start = since(limits ? 'month' : get('period'))
+  const ids = new Set(shops.map((s) => s.id))
+  const records = service
+    .usage(data)
+    .filter(
+      (r) =>
+        ids.has(r.shop) &&
+        r.day >= start &&
+        (limits || !get('feature') || r.feature === get('feature')),
+    )
+  const rows = shops.map((shop) => ({
+    ...shop,
+    ...totals(records.filter((r) => r.shop === shop.id)),
+    limit: shop.limits ?? data.settings.defaults,
+  }))
+  const all = totals(records)
+  const chart = features
+    .filter((f) => !get('feature') || get('feature') === f)
+    .map((f) => ({ f, n: totals(records.filter((r) => r.feature === f)).requests }))
+  const max = Math.max(1, ...chart.map((r) => r.n))
+  if (limits)
+    return (
+      <div className="space-y-4">
+        <Search />
+        <List
+          label="ai-limits"
+          rows={rows}
+          columns={[
+            { label: t('business'), cell: (s) => <RecordLink row={s} /> },
+            { label: t('month'), cell: (s) => s.requests },
+            { label: t('monthly'), cell: (s) => s.limit.monthly },
+            {
+              label: t('status'),
+              cell: (s) =>
+                !s.limit.enabled || !features.some((f) => data.settings[f]) ? (
+                  <Badge>{t('off')}</Badge>
+                ) : s.requests >= s.limit.monthly ? (
+                  <Badge variant="danger">{t('reached')}</Badge>
+                ) : s.requests >= s.limit.monthly * 0.8 ? (
+                  <Badge variant="warning">{t('near')}</Badge>
+                ) : (
+                  <Badge variant="success">{t('normal')}</Badge>
+                ),
+            },
+            { label: t('manage'), cell: (s) => <EditLimits shop={s} /> },
+          ]}
+        />
+      </div>
+    )
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap gap-3">
+        {!shopId && <Search />}
+        <Filter name="feature" options={features} />
+        <Period />
+      </div>
+      <Metrics
+        items={[
+          ['requests', all.requests],
+          ['input', all.input],
+          ['output', all.output],
+          ['cost', all.cost],
+        ]}
+      />
+      <div className="space-y-3">
+        <h2 className="type-subsection">{t('byFeature')}</h2>
+        {chart.map(({ f, n }) => (
+          <div
+            key={f}
+            className="grid grid-cols-[minmax(7rem,1fr)_2fr_auto] items-center gap-3 text-sm"
+          >
+            <span>
+              {t(f)} {!data.settings[f] && <Badge>{t('off')}</Badge>}
+            </span>
+            <div className="rounded-full bg-surface-shell">
+              <div className="h-2 rounded-full bg-brand" style={{ width: (n / max) * 100 + '%' }} />
+            </div>
+            <span>{n}</span>
+          </div>
+        ))}
+      </div>
+      <List
+        label="ai-usage"
+        rows={rows}
+        columns={[
+          { label: t('business'), cell: (s) => <RecordLink row={s} /> },
+          { label: t('requests'), cell: (s) => s.requests },
+          { label: t('input'), cell: (s) => s.input },
+          { label: t('output'), cell: (s) => s.output },
+          { label: t('failed'), cell: (s) => s.failed },
+          { label: t('cost'), cell: (s) => s.cost },
+        ]}
+      />
+    </div>
+  )
+}
