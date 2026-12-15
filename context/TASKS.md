@@ -43,3 +43,9 @@ For each phase record objective, touched paths, checks, results and unresolved f
 
 - [x] Deliver bilingual demo profile setup, edits, optional logo, products, contacts and links. Verify local storage recovery and Dashboard and Analyst integration.
 - [ ] Connect authenticated profile reads, updates and logo storage after backend support and capability checks are available.
+
+## Admin demo
+
+- [x] Provide a bilingual, responsive admin preview at `/admin/demo`. Keep the dashboard entry under Demo account. Keep the production admin guard closed.
+- [x] Use fictional records for businesses, users, access changes, AI usage and limits. Include settings, a local activity log and confirmed demo reset.
+- [ ] Before enabling real administration, agree on the platform API, server-side permission checks, durable audit storage and usage enforcement with the backend team.
