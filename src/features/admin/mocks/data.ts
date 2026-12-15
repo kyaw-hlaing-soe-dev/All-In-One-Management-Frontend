@@ -130,11 +130,12 @@ export function day(value: string | Date) {
   return dayFormat.format(new Date(value))
 }
 export function usage(data: AdminData, now = new Date()): AiUsageRecord[] {
+  const joined = data.shops.map((s) => day(s.joined))
   const rows: AiUsageRecord[] = []
   for (let i = 0; i < 90; i++) {
     const date = day(new Date(now.getTime() - i * 86400000))
     data.shops.forEach((shop, j) => {
-      if (day(shop.joined) > date) return
+      if (joined[j] > date) return
       features.forEach((feature, k) => {
         const n = (Number(date.replaceAll('-', '')) * 17 + j * 37 + k * 23) % 101
         const requests = 1 + (n % 11)
@@ -146,7 +147,7 @@ export function usage(data: AdminData, now = new Date()): AiUsageRecord[] {
           failed: n % 17 === 0 ? 1 : 0,
           input: requests * (320 + n),
           output: requests * (85 + n),
-          cents: n === 100 ? null : requests * (k + 1),
+          cents: requests * (k + 1),
         })
       })
     })
