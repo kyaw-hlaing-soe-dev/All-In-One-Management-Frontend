@@ -179,3 +179,17 @@ Branch `feat/admin-demo` adds a public, bilingual frontend demo at `/admin/demo`
 TypeScript, ESLint, Prettier, 50 Vitest tests and the production build passed. Vite reported a main chunk over 500 kB. Chrome passed all six admin scenarios after narrowing an API mock to avoid intercepting Vite modules. Myanmar navigation and page overflow checks ran at 375, 390, 720, 768, 1024 and 1440 CSS pixels. The 720 by 450 viewport checks reflow only.
 
 The wider Chrome run passed 36 of 39 tests before the mock correction. Both remaining business profile workflows also failed on a separate checkout of main. The final dashboard check expects the saved shop name in the main region in English and Myanmar. This remains open.
+
+## Admin, profile and employee API wiring · 16 December 2026
+
+Kept `/admin/demo` on its local fictional dataset and added a protected `/admin` surface backed by the Super Admin API. Connected business-profile reads/updates and owner-scoped employee listing, role and access updates to business APIs; the demo employee placeholder remains unchanged. Live AI views show bounded job request/failure counts and enforced per-business monthly request limits, while token/cost and feature-specific budgets remain unavailable. Added tenant-scoped employee queries, loading/retry feedback, owner edit gating for profiles, bilingual copy and focused API tests.
+
+Frontend `npm run build`, targeted ESLint/Prettier, 15 focused admin/profile/employee/workspace tests, and the full 69-test Vitest suite passed. Vite still warns about the existing large main/performance-chart chunks and a products dynamic import. The shared OpenAPI snapshot has not yet been reconciled with these routes. No live Clerk/Supabase verification was performed.
+
+## Authenticated AI, Telegram and performance boundaries · 16 December 2026
+
+Live workspaces no longer render local Analyst or Planner research. Planner reads saved drafts from its authenticated business-scoped API and explains that generation/editing is unavailable. Performance Analytics queries the authenticated endpoint by business and period, validates the response, displays evidence, and distinguishes unavailable or unverified imported data. Telegram configuration is shown without credentials; webhook receipts are explicitly not processed. Demo pages and fixtures remain isolated and available under the exact `demo` business ID.
+
+Focused feature tests passed (18), as did ESLint. The backend route and migration foundation are implemented but have not been applied to a database; no provider data or live connection was verified. The current backend returns explicit unavailable performance data until a snapshot is imported.
+
+The complete frontend suite passed (68 tests), as did ESLint and Prettier checks. Typecheck and production build passed earlier in this run; the latest typecheck/build after concurrent workspace edits now fail in unrelated Admin files (`admin/hooks/use-admin.ts` `usageFeatures` typing and an unused `live` in `admin/pages/directory.tsx`). The successful build warned about the large main/performance-chart chunks and a products dynamic import. The workspace has no `pnpm` executable, so validation used installed package-local scripts through `npm`. Real authenticated browser/API tests, physical devices, Telegram delivery and provider data verification remain outstanding.
