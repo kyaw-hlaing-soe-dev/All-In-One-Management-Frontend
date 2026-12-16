@@ -9,10 +9,12 @@ import { useLanguage } from '@/app/providers/language-context'
 import { APP_PATHS } from '@/app/router/paths'
 import { findDestination } from '@/app/router/navigation'
 import { useAppSession } from '../providers/session-context'
+import { ShopDirectory } from '@/features/products'
 import { ShopDashboard, DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
+import { EmployeesPage } from '@/features/employees'
 
 const InventoryPage = lazy(async () => ({
   default: (await import('@/features/products')).InventoryPage,
@@ -32,6 +34,10 @@ const MarketingPlannerPage = lazy(async () => ({
 
 const OrdersPage = lazy(async () => ({
   default: (await import('@/features/orders')).OrdersPage,
+}))
+
+const SalesAssistantPage = lazy(async () => ({
+  default: (await import('@/features/sales-assistant')).SalesAssistantPage,
 }))
 
 export function DashboardLayout() {
@@ -91,7 +97,9 @@ export function DashboardLayout() {
     module === 'business-profile' ||
     module === 'performance-analytics' ||
     module === 'dashboard' ||
-    module === 'ai-marketing-analyst'
+    module === 'ai-marketing-analyst' ||
+    module === 'telegram' ||
+    module === 'ai-sales-assistant'
   const menuButton = (
     <button
       ref={openerRef}
@@ -149,7 +157,14 @@ export function DashboardLayout() {
 
       <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
-        {live ? (
+        {live &&
+        module !== 'business-profile' &&
+        module !== 'orders' &&
+        module !== 'performance-analytics' &&
+        module !== 'telegram' &&
+        module !== 'ai-sales-assistant' &&
+        module !== 'ai-marketing-analyst' &&
+        module !== 'ai-marketing-planner' ? (
           module === 'dashboard' ? (
             <ShopDashboard
               businessId={live.id}
@@ -157,6 +172,21 @@ export function DashboardLayout() {
               title={page[lang]}
               menuButton={menuButton}
               lang={lang}
+            />
+          ) : module === 'products' || module === 'customers' ? (
+            <ShopDirectory
+              key={live.id + module}
+              kind={module}
+              businessId={live.id}
+              title={page[lang]}
+              menuButton={menuButton}
+            />
+          ) : module === 'employees' ? (
+            <EmployeesPage
+              businessId={live.id}
+              currentUserId={session?.user.id}
+              title={page[lang]}
+              menuButton={menuButton}
             />
           ) : (
             <WorkspaceModulePage title={page[lang]} />
@@ -178,6 +208,7 @@ export function DashboardLayout() {
             title={page[lang]}
             menuButton={menuButton}
             businessId={businessId}
+            canEdit={!live || live.role === 'OWNER'}
           />
         ) : module === 'performance-analytics' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
@@ -187,6 +218,14 @@ export function DashboardLayout() {
               title={page[lang]}
               menuButton={menuButton}
               lang={lang}
+            />
+          </Suspense>
+        ) : module === 'telegram' || module === 'ai-sales-assistant' ? (
+          <Suspense fallback={<LoadingState label={page[lang]} />}>
+            <SalesAssistantPage
+              businessId={businessId}
+              title={page[lang]}
+              menuButton={menuButton}
             />
           </Suspense>
         ) : module === 'ai-marketing-analyst' ? (

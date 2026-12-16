@@ -1,4 +1,4 @@
-export { authApi } from './api/auth.api'
+export { authApi, installClerkSession } from './api/auth.api'
 export { LoginPage } from './pages/login-page'
 export { RegisterPage } from './pages/register-page'
 export { LoginForm } from './components/login-form'

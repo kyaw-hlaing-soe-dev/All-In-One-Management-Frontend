@@ -12,6 +12,7 @@ export interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown
   idempotencyKey?: string
   csrfToken?: string
+  responseType?: 'json' | 'text' | 'blob'
 }
 
 function buildUrl(path: string): string {
@@ -21,7 +22,14 @@ function buildUrl(path: string): string {
 }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { body, headers: customHeaders, idempotencyKey, csrfToken, ...init } = options
+  const {
+    body,
+    headers: customHeaders,
+    idempotencyKey,
+    csrfToken,
+    responseType = 'json',
+    ...init
+  } = options
   const headers = new Headers(customHeaders)
 
   if (getAccessToken) {
@@ -59,6 +67,9 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   if (response.status === 204) {
     return undefined as T
   }
+
+  if (responseType === 'blob') return (await response.blob()) as T
+  if (responseType === 'text') return (await response.text()) as T
 
   const text = await response.text()
   return (text ? JSON.parse(text) : undefined) as T

@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import {
   ClerkProvider,
   SignIn,
@@ -13,9 +13,11 @@ import { useQuery } from '@tanstack/react-query'
 import { SessionContext } from './session-context'
 import { useLanguage } from './language-context'
 import { AuthLayout } from '../layouts/auth-layout'
-import { clearSessionQueries } from '@/shared/api/query-client'
-import { installSession } from '@/shared/api/client'
-import { authApi } from '@/features/auth'
+import { clearOrganizationQueries, clearSessionQueries } from '@/shared/api/query-client'
+import { authApi, installClerkSession } from '@/features/auth'
+import { OnboardingPage } from '@/app/pages/onboarding-page'
+import { APP_PATHS } from '@/app/router/paths'
+import { getBusinessForOrganization } from './workspace-selection'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
 import { ErrorState } from '@/shared/components/feedback/error-state'
 
@@ -44,18 +46,21 @@ export default function ClerkWorkspace({ children }: { children: ReactNode }) {
   )
 }
 function Access({ children }: { children: ReactNode }) {
-  const { isLoaded, isSignedIn, orgId, userId, getToken } = useAuth()
+  const { isLoaded, isSignedIn, orgId, orgSlug, userId, getToken } = useAuth()
   const { pathname } = useLocation()
   const { lang } = useLanguage()
   const my = lang === 'my'
   const account = userId ? userId + '/' + (orgId ?? '') : ''
+  const previousAccount = useRef(account)
   useLayoutEffect(() => {
-    if (!account) return
-    const remove = installSession(() => getToken())
-    return () => {
-      remove()
-      void clearSessionQueries()
+    if (previousAccount.current !== account) {
+      previousAccount.current = account
+      if (account) void clearOrganizationQueries(['session', account])
+      else void clearSessionQueries()
     }
+
+    if (!account) return
+    return installClerkSession(() => getToken())
   }, [account, getToken])
   const q = useQuery({
     queryKey: ['session', account],
@@ -94,26 +99,34 @@ function Access({ children }: { children: ReactNode }) {
         />
       </>
     )
-  const shop = q.data.businesses[0]
+  const shop = getBusinessForOrganization(q.data.businesses, orgSlug)
   if (!pathname.startsWith('/admin')) {
-    if (!orgId)
+    if (!orgId || !orgSlug) {
+      if (pathname !== APP_PATHS.onboarding) return <Navigate replace to={APP_PATHS.onboarding} />
       return (
         <>
           {controls}
           <AuthLayout>
-            <CreateOrganization afterCreateOrganizationUrl="/onboarding" />
+            <CreateOrganization afterCreateOrganizationUrl={APP_PATHS.onboarding} />
           </AuthLayout>
         </>
       )
-    if (!shop)
+    }
+
+    if (!shop) {
+      if (pathname !== APP_PATHS.onboarding) return <Navigate replace to={APP_PATHS.onboarding} />
       return (
         <>
           {controls}
-          <p className="p-panel">{my ? 'ဆိုင်သုံးခွင့် မရှိပါ' : 'Shop access unavailable'}</p>
+          <OnboardingPage organizationName={orgSlug} onRetry={() => void q.refetch()} />
         </>
       )
-    if (!pathname.startsWith('/app/'))
-      return <Navigate replace to={'/app/' + shop.id + '/dashboard'} />
+    }
+
+    const workspacePath = APP_PATHS.appModule(shop.id, 'dashboard')
+    if (!pathname.startsWith('/app/')) return <Navigate replace to={workspacePath} />
+    const routeBusinessId = pathname.split('/')[2]
+    if (routeBusinessId !== shop.id) return <Navigate replace to={workspacePath} />
   }
   return (
     <SessionContext.Provider

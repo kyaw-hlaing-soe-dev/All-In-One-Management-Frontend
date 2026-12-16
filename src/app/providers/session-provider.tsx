@@ -13,6 +13,7 @@ function isPublicOrDemoPath(pathname: string): boolean {
     pathname.startsWith(APP_PATHS.adminDemo + '/') ||
     pathname === '/login' ||
     pathname === '/register' ||
+    pathname === APP_PATHS.onboarding ||
     pathname.startsWith(`/app/${appConfig.demoBusinessId}/`)
   )
 }

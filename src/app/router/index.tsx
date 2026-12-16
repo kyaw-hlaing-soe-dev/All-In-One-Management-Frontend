@@ -9,6 +9,7 @@ import { AuthLayout } from '@/app/layouts/auth-layout'
 import { DashboardLayout } from '@/app/layouts/dashboard-layout'
 import { useLanguage } from '@/app/providers/language-context'
 import { LoginPage, RegisterPage } from '@/features/auth'
+import { OnboardingPage } from '@/app/pages/onboarding-page'
 import { LandingPage } from '@/features/landing'
 import { APP_PATHS } from './paths'
 
@@ -39,6 +40,7 @@ export function AppRouter() {
           </AuthLayout>
         }
       />
+      <Route path={APP_PATHS.onboarding} element={<OnboardingPage />} />
       <Route path="/app/:businessId/:module" element={<DashboardLayout />} />
       <Route
         path={APP_PATHS.adminDemo + '/:section?/:id?'}
@@ -51,10 +53,14 @@ export function AppRouter() {
         }
       />
       <Route
-        path="/admin/*"
+        path="/admin/:section?/:id?"
         element={
           <AdminGuard>
-            <NotFoundPage />
+            <AdminLayout>
+              <Suspense fallback={<LoadingState label={t('loading')} />}>
+                <AdminPage />
+              </Suspense>
+            </AdminLayout>
           </AdminGuard>
         }
       />
