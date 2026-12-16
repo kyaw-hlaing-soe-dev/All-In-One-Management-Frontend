@@ -34,6 +34,7 @@ import type {
 } from '../types/order.types'
 
 interface CreateManualOrderDialogProps {
+  live?: boolean
   open: boolean
   onOpenChange: (open: boolean) => void
   products: OrderProductOption[]
@@ -47,6 +48,7 @@ export function CreateManualOrderDialog({
   products,
   onSubmitOrder,
   isSubmitting = false,
+  live = false,
 }: CreateManualOrderDialogProps) {
   const { t } = useTranslation('orders')
   const defaultProduct = products[0]
@@ -234,6 +236,7 @@ export function CreateManualOrderDialog({
                   <Input
                     type="number"
                     min={0}
+                    readOnly={live}
                     {...form.register(`items.${index}.unitPrice`, { valueAsNumber: true })}
                   />
                 </label>
@@ -309,7 +312,7 @@ export function CreateManualOrderDialog({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {PAYMENT_STATUSES.map((status) => (
+                  {PAYMENT_STATUSES.filter((s) => !live || s !== 'Refunded').map((status) => (
                     <SelectItem key={status} value={status}>
                       {t(`paymentStatuses.${status}`)}
                     </SelectItem>

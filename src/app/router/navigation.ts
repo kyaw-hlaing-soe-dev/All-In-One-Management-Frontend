@@ -80,6 +80,7 @@ export const WORKSPACE_GROUPS: readonly WorkspaceGroup[] = [
     my: 'စီမံခန့်ခွဲရေး',
     items: [
       { path: 'business-profile', icon: Building2, en: 'Business Profile', my: 'လုပ်ငန်းအချက်အလက်' },
+      { path: 'employees', icon: Users, en: 'Employees', my: 'ဝန်ထမ်းများ' },
       { path: 'settings', icon: Settings, en: 'Settings', my: 'ဆက်တင်များ' },
     ],
   },
@@ -91,7 +92,6 @@ const destinations: readonly WorkspaceDestination[] = [
   { path: 'payments', icon: CreditCard, en: 'Payments', my: 'ငွေပေးချေမှုများ' },
   { path: 'expenses', icon: Receipt, en: 'Expenses', my: 'အသုံးစရိတ်များ' },
   { path: 'reports', icon: ChartBar, en: 'Reports', my: 'အစီရင်ခံစာများ' },
-  { path: 'employees', icon: Users, en: 'Employees', my: 'ဝန်ထမ်းများ' },
   { path: 'subscription', icon: Wallet, en: 'Subscription', my: 'အဖွဲ့ဝင်အစီအစဉ်' },
 ]
 

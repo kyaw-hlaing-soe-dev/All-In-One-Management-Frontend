@@ -27,7 +27,7 @@ export function OrdersPage({ businessId, menuButton }: OrdersPageProps) {
   const { t } = useTranslation('orders')
   const { filters, updateFilters, clearFilters, hasActiveFilters } = useOrderFilters()
   const ordersQuery = useOrders(businessId, filters)
-  const productsQuery = useOrderProducts()
+  const productsQuery = useOrderProducts(businessId)
   const mutations = useOrderMutations(businessId)
 
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null)
@@ -188,6 +188,8 @@ export function OrdersPage({ businessId, menuButton }: OrdersPageProps) {
       />
 
       <CreateManualOrderDialog
+        key={productsQuery.data?.[0]?.id}
+        live={businessId !== 'demo'}
         open={createOpen}
         onOpenChange={setCreateOpen}
         products={productsQuery.data ?? []}
