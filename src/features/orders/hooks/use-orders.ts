@@ -11,9 +11,9 @@ export function useOrders(businessId: string, filters: OrderFilters) {
   })
 }
 
-export function useOrderProducts() {
+export function useOrderProducts(id: string) {
   return useQuery({
-    queryKey: ordersKeys.products(),
-    queryFn: listOrderProducts,
+    queryKey: ordersKeys.products(id),
+    queryFn: () => listOrderProducts(id),
   })
 }

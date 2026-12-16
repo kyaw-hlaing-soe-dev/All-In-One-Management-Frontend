@@ -9,6 +9,23 @@ import type {
 import { computeOrderOverview, filterOrders, filterOrdersByDate } from '../utils/order-filters'
 import { createInitialMockOrders, MOCK_ORDER_PRODUCTS } from './mock-orders.data'
 
+import { apiClient } from '@/shared/api/client'
+import { ApiError } from '@/shared/api/api-error'
+function decodeOrder(row: Order) {
+  return {
+    ...row,
+    discount: Number(row.discount),
+    subtotal: Number(row.subtotal),
+    totalAmount: Number(row.totalAmount),
+    deliveryFee: Number(row.deliveryFee),
+    items: row.items.map((i) => ({
+      ...i,
+      unitPrice: Number(i.unitPrice),
+      lineTotal: Number(i.lineTotal),
+    })),
+  }
+}
+const base = (id: string) => '/businesses/' + id + '/orders'
 // In-memory store per businessId; replace bodies with apiClient calls once backend /orders endpoints exist.
 const ordersStoreByBusiness = new Map<string, Order[]>()
 
@@ -34,7 +51,10 @@ export async function listOrders(
   businessId: string,
   filters: OrderFilters,
 ): Promise<OrdersListResult> {
-  const allOrders = getStoreForBusiness(businessId).map(cloneOrder)
+  const allOrders =
+    businessId === 'demo'
+      ? getStoreForBusiness(businessId).map(cloneOrder)
+      : (await apiClient.get<{ data: Order[] }>(base(businessId))).data.map(decodeOrder)
   const dateScoped = filterOrdersByDate(
     allOrders,
     filters.datePreset,
@@ -52,11 +72,27 @@ export async function listOrders(
 }
 
 export async function getOrderById(businessId: string, orderId: string): Promise<Order | null> {
+  if (businessId !== 'demo') {
+    try {
+      return decodeOrder(
+        (await apiClient.get<{ data: Order }>(base(businessId) + '/' + orderId)).data,
+      )
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) return null
+      throw error
+    }
+  }
   const found = getStoreForBusiness(businessId).find((o) => o.id === orderId)
   return found ? cloneOrder(found) : null
 }
 
-export async function listOrderProducts(): Promise<OrderProductOption[]> {
+export async function listOrderProducts(id: string): Promise<OrderProductOption[]> {
+  if (id !== 'demo')
+    return (
+      await apiClient.get<{ data: { id: string; name: string; price: string }[] }>(
+        '/businesses/' + id + '/products',
+      )
+    ).data.map((p) => ({ id: p.id, name: p.name, unitPrice: Number(p.price) }))
   return MOCK_ORDER_PRODUCTS.map((product) => ({ ...product }))
 }
 
@@ -64,6 +100,14 @@ export async function createManualOrder(
   businessId: string,
   payload: CreateManualOrderPayload,
 ): Promise<Order> {
+  if (businessId !== 'demo')
+    return decodeOrder(
+      (
+        await apiClient.post<{ data: Order }>(base(businessId), payload, {
+          idempotencyKey: crypto.randomUUID(),
+        })
+      ).data,
+    )
   const store = getStoreForBusiness(businessId)
   const now = new Date().toISOString()
   const sequence = 1001 + store.length
@@ -117,6 +161,25 @@ export async function updateOrderStatus(
   nextStatus: OrderStatus,
   note?: string,
 ): Promise<Order> {
+  if (businessId !== 'demo') {
+    const action = {
+      Confirmed: 'confirm',
+      Processing: 'pack',
+      Delivered: 'deliver',
+      Cancelled: 'cancel',
+      Pending: '',
+    }[nextStatus]
+    if (!action) throw new Error('Pending is not a valid order transition')
+    return decodeOrder(
+      (
+        await apiClient.post<{ data: Order }>(
+          base(businessId) + '/' + orderId + '/' + action,
+          undefined,
+          { idempotencyKey: crypto.randomUUID() },
+        )
+      ).data,
+    )
+  }
   const store = getStoreForBusiness(businessId)
   const target = store.find((o) => o.id === orderId)
   if (!target) {
@@ -151,6 +214,7 @@ export async function confirmTelegramOrder(businessId: string, orderId: string):
 }
 
 export async function verifyOrderPayment(businessId: string, orderId: string): Promise<Order> {
+  if (businessId !== 'demo') throw Error('No payment evidence')
   const store = getStoreForBusiness(businessId)
   const target = store.find((o) => o.id === orderId)
   if (!target || !target.paymentScreenshot) {
