@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 import { base, useAdmin, useCopy, useFilters } from '../hooks/use-admin'
 import { Metrics, Period } from '../components/controls'
-import { day } from '../mocks/data'
+import { day } from '../services/admin-demo.service'
 import { Activity } from './activity'
 import { Directory } from './directory'
 export function Overview() {

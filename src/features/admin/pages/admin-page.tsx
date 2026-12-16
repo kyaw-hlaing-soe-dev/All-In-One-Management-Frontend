@@ -1,4 +1,4 @@
-import { actor, seed } from '../mocks/data'
+import { actor, seed } from '../services/admin-demo.service'
 import { useEffect } from 'react'
 import { useParams } from 'react-router'
 import { LoadingState } from '@/shared/components/feedback/loading-state'
