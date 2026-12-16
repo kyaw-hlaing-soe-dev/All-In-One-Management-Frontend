@@ -8,7 +8,8 @@ import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
 import { APP_PATHS } from '@/app/router/paths'
 import { findDestination } from '@/app/router/navigation'
-import { DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
+import { useAppSession } from '../providers/session-context'
+import { ShopDashboard, DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
 import { appConfig } from '@/app/config/app.config'
 import { SidebarControls } from './components/sidebar-controls'
 import { AppSidebar } from './components/app-sidebar'
@@ -43,11 +44,13 @@ export function DashboardLayout() {
   const openerRef = useRef<HTMLButtonElement>(null)
 
   const page = findDestination(module)
-  const isValidWorkspace = Boolean(page && businessId === appConfig.demoBusinessId)
+  const { session } = useAppSession()
+  const live = session?.businesses.find((b) => b.id === businessId)
+  const isValidWorkspace = Boolean(page && (businessId === appConfig.demoBusinessId || live))
 
   const profile = useBusinessProfile(
     businessId ?? '',
-    isValidWorkspace && (module === 'ai-marketing-analyst' || module === 'dashboard'),
+    isValidWorkspace && !live && (module === 'ai-marketing-analyst' || module === 'dashboard'),
   )
   const shop = profile.data
 
@@ -146,8 +149,25 @@ export function DashboardLayout() {
 
       <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
-        {module === 'dashboard' ? (
-          <DashboardPage title={page[lang]} menuButton={menuButton} lang={lang} />
+        {live ? (
+          module === 'dashboard' ? (
+            <ShopDashboard
+              businessId={live.id}
+              shop={{ name: live.name, logo: '' }}
+              title={page[lang]}
+              menuButton={menuButton}
+              lang={lang}
+            />
+          ) : (
+            <WorkspaceModulePage title={page[lang]} />
+          )
+        ) : module === 'dashboard' ? (
+          <DashboardPage
+            shop={shop ?? undefined}
+            title={page[lang]}
+            menuButton={menuButton}
+            lang={lang}
+          />
         ) : module === 'products' ? (
           <Suspense fallback={<LoadingState label={page[lang]} />}>
             <InventoryPage title={page[lang]} menuButton={menuButton} />
