@@ -294,7 +294,7 @@ export function LandingPage({ lang, onToggleLanguage }: LandingPageProps) {
           <h2 className="text-2xl font-semibold text-text-body">{text.ledger}</h2>
           <Link
             className="mt-6 inline-flex min-h-11 items-center justify-center rounded-ds-md bg-brand px-5 py-2.5 font-medium text-on-brand transition-colors hover:bg-brand-hover"
-            to="/app/demo/dashboard"
+            to="/businesses/demo/dashboard"
           >
             {text.previewCta}
           </Link>

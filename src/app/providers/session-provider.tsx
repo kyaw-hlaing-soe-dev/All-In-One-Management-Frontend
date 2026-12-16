@@ -14,7 +14,7 @@ function isPublicOrDemoPath(pathname: string): boolean {
     pathname === '/login' ||
     pathname === '/register' ||
     pathname === APP_PATHS.onboarding ||
-    pathname.startsWith(`/app/${appConfig.demoBusinessId}/`)
+    pathname.startsWith(`/businesses/${appConfig.demoBusinessId}/`)
   )
 }
 
@@ -24,7 +24,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   if (
     import.meta.env.VITE_CLERK_PUBLISHABLE_KEY &&
     (['/login', '/register', '/onboarding'].includes(pathname) ||
-      (!isPublicOrDemoPath(pathname) && /^\/(admin|app)(\/|$)/.test(pathname)))
+      (!isPublicOrDemoPath(pathname) && /^\/(admin|businesses)(\/|$)/.test(pathname)))
   )
     return (
       <Suspense fallback={null}>

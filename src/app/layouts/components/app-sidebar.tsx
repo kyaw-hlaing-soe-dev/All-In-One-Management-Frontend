@@ -47,7 +47,7 @@ export function AppSidebar({ businessId, lang, collapsed, onSelect }: AppSidebar
             <NavLink
               key={path}
               end
-              to={APP_PATHS.appModule(businessId, path)}
+              to={APP_PATHS.businessModule(businessId, path)}
               onClick={onSelect}
               title={names[lang]}
               className={({ isActive }) =>

@@ -136,7 +136,7 @@ describe('Clerk workspace', () => {
     )
 
     render(
-      <MemoryRouter initialEntries={['/app/22222222-2222-4222-8222-222222222222/dashboard']}>
+      <MemoryRouter initialEntries={['/businesses/22222222-2222-4222-8222-222222222222/dashboard']}>
         <App />
       </MemoryRouter>,
     )
@@ -182,7 +182,7 @@ describe('Clerk workspace', () => {
       }),
     )
     const demo = render(
-      <MemoryRouter initialEntries={['/app/demo/dashboard']}>
+      <MemoryRouter initialEntries={['/businesses/demo/dashboard']}>
         <App />
       </MemoryRouter>,
     )

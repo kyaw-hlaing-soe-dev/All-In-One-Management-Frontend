@@ -128,7 +128,7 @@ test('invalid local snapshot can be reset', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Thazin Fashion' })).toBeVisible()
 })
 test('account link opens only the demo and platform routes deny access', async ({ page }) => {
-  await page.goto('/app/demo/dashboard')
+  await page.goto('/businesses/demo/dashboard')
   await page.getByRole('button', { name: 'Demo account' }).first().click()
   await page.getByRole('link', { name: 'Admin demo' }).click()
   await expect(page).toHaveURL(base)

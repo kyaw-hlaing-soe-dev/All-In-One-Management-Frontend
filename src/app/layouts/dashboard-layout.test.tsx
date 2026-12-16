@@ -12,7 +12,7 @@ describe('DashboardLayout workspace navigation', () => {
   it('renders the demo dashboard in Myanmar by default and switches to English', async () => {
     const user = userEvent.setup()
     render(
-      <MemoryRouter initialEntries={['/app/demo/dashboard']}>
+      <MemoryRouter initialEntries={['/businesses/demo/dashboard']}>
         <App />
       </MemoryRouter>,
     )
@@ -28,7 +28,7 @@ describe('DashboardLayout workspace navigation', () => {
     window.localStorage.setItem('landing-language', 'en')
     const user = userEvent.setup()
     render(
-      <MemoryRouter initialEntries={['/app/demo/dashboard']}>
+      <MemoryRouter initialEntries={['/businesses/demo/dashboard']}>
         <App />
       </MemoryRouter>,
     )
@@ -36,12 +36,12 @@ describe('DashboardLayout workspace navigation', () => {
     expect(
       screen.queryByRole('link', { name: /point of sale|^inventory$/i }),
     ).not.toBeInTheDocument()
-    for (const title of ['Overview', 'Sales & Operations', 'Telegram', 'Marketing', 'Management']) {
+    for (const title of ['Overview', 'Sales & Operations', 'Marketing', 'Management']) {
       expect(screen.getAllByRole('heading', { name: title })[0]).toBeVisible()
     }
-    await user.click(screen.getAllByRole('link', { name: 'Telegram Bot' })[0])
+    await user.click(screen.getAllByRole('link', { name: 'Sales Assistant' })[0])
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Telegram Bot' }),
+      await screen.findByRole('heading', { level: 1, name: 'Sales Assistant' }),
     ).toBeInTheDocument()
     await user.click(screen.getAllByRole('link', { name: 'Products & Inventory' })[0])
     expect(
@@ -60,7 +60,7 @@ describe('DashboardLayout workspace navigation', () => {
   it('opens the combined products page for inventory bookmarks', async () => {
     window.localStorage.setItem('landing-language', 'en')
     render(
-      <MemoryRouter initialEntries={['/app/demo/inventory']}>
+      <MemoryRouter initialEntries={['/businesses/demo/inventory']}>
         <App />
       </MemoryRouter>,
     )
@@ -73,7 +73,7 @@ describe('DashboardLayout workspace navigation', () => {
     window.localStorage.setItem('landing-language', 'en')
     const user = userEvent.setup()
     render(
-      <MemoryRouter initialEntries={['/app/demo/dashboard']}>
+      <MemoryRouter initialEntries={['/businesses/demo/dashboard']}>
         <App />
       </MemoryRouter>,
     )
@@ -87,7 +87,7 @@ describe('DashboardLayout workspace navigation', () => {
     window.localStorage.setItem('landing-language', 'en')
     const user = userEvent.setup()
     const router = createMemoryRouter([{ path: '*', element: <App /> }], {
-      initialEntries: ['/app/demo/dashboard'],
+      initialEntries: ['/businesses/demo/dashboard'],
     })
     render(<RouterProvider router={router} />)
 
@@ -99,7 +99,7 @@ describe('DashboardLayout workspace navigation', () => {
   it('renders unavailable page for unknown business or module', () => {
     window.localStorage.setItem('landing-language', 'en')
     render(
-      <MemoryRouter initialEntries={['/app/demo/unknown-module']}>
+      <MemoryRouter initialEntries={['/businesses/demo/unknown-module']}>
         <App />
       </MemoryRouter>,
     )

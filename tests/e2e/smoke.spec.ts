@@ -11,7 +11,7 @@ test.describe('Landing and demo workspace smoke test', () => {
     ).toBeVisible()
 
     await page.getByRole('link', { name: /Preview dashboard/i }).click()
-    await expect(page).toHaveURL(/\/app\/demo\/dashboard$/)
+    await expect(page).toHaveURL(/\/businesses\/demo\/dashboard$/)
     await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible()
   })
 })

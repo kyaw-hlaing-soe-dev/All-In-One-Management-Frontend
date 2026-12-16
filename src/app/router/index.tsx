@@ -41,7 +41,7 @@ export function AppRouter() {
         }
       />
       <Route path={APP_PATHS.onboarding} element={<OnboardingPage />} />
-      <Route path="/app/:businessId/:module" element={<DashboardLayout />} />
+      <Route path="/businesses/:businessId/:module" element={<DashboardLayout />} />
       <Route
         path={APP_PATHS.adminDemo + '/:section?/:id?'}
         element={

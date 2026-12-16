@@ -123,8 +123,8 @@ function Access({ children }: { children: ReactNode }) {
       )
     }
 
-    const workspacePath = APP_PATHS.appModule(shop.id, 'dashboard')
-    if (!pathname.startsWith('/app/')) return <Navigate replace to={workspacePath} />
+    const workspacePath = APP_PATHS.businessModule(shop.id, 'dashboard')
+    if (!pathname.startsWith('/businesses/')) return <Navigate replace to={workspacePath} />
     const routeBusinessId = pathname.split('/')[2]
     if (routeBusinessId !== shop.id) return <Navigate replace to={workspacePath} />
   }

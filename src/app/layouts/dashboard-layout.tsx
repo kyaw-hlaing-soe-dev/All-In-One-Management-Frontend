@@ -1,44 +1,27 @@
-import { BusinessProfilePage, useBusinessProfile } from '@/features/business-profile'
-import { lazy, Suspense, useEffect, useRef } from 'react'
-import { LoadingState } from '@/shared/components/feedback/loading-state'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation, useParams } from 'react-router'
 import { Menu, X } from 'lucide-react'
+import { appConfig } from '@/app/config/app.config'
 import { NotFoundPage } from '@/app/errors/not-found-page'
 import { useLanguage } from '@/app/providers/language-context'
-import { APP_PATHS } from '@/app/router/paths'
+import { useAppSession } from '@/app/providers/session-context'
 import { findDestination } from '@/app/router/navigation'
-import { useAppSession } from '../providers/session-context'
-import { ShopDirectory } from '@/features/products'
-import { ShopDashboard, DashboardPage, WorkspaceModulePage } from '@/features/dashboard'
-import { appConfig } from '@/app/config/app.config'
-import { SidebarControls } from './components/sidebar-controls'
+import { APP_PATHS } from '@/app/router/paths'
+import { useBusinessProfile } from '@/features/business-profile'
 import { AppSidebar } from './components/app-sidebar'
-import { EmployeesPage } from '@/features/employees'
+import { SidebarControls } from './components/sidebar-controls'
+import { WorkspaceModuleView } from './components/workspace-module-view'
 
-const InventoryPage = lazy(async () => ({
-  default: (await import('@/features/products')).InventoryPage,
-}))
-
-const PerformancePage = lazy(async () => ({
-  default: (await import('@/features/performance-analytics')).PerformancePage,
-}))
-
-const MarketingAnalystPage = lazy(async () => ({
-  default: (await import('@/features/marketing-analyst')).MarketingAnalystPage,
-}))
-
-const MarketingPlannerPage = lazy(async () => ({
-  default: (await import('@/features/marketing-planner')).MarketingPlannerPage,
-}))
-
-const OrdersPage = lazy(async () => ({
-  default: (await import('@/features/orders')).OrdersPage,
-}))
-
-const SalesAssistantPage = lazy(async () => ({
-  default: (await import('@/features/sales-assistant')).SalesAssistantPage,
-}))
+const HEADER_MODULES = new Set([
+  'products',
+  'orders',
+  'profile',
+  'performance',
+  'dashboard',
+  'marketing-analyst',
+  'sales-assistant',
+])
 
 export function DashboardLayout() {
   const { businessId, module } = useParams()
@@ -56,7 +39,7 @@ export function DashboardLayout() {
 
   const profile = useBusinessProfile(
     businessId ?? '',
-    isValidWorkspace && !live && (module === 'ai-marketing-analyst' || module === 'dashboard'),
+    isValidWorkspace && !live && (module === 'marketing-analyst' || module === 'dashboard'),
   )
   const shop = profile.data
 
@@ -82,24 +65,16 @@ export function DashboardLayout() {
     return (
       <Navigate
         replace
-        to={{ pathname: APP_PATHS.appModule(businessId, 'products'), search, hash }}
+        to={{ pathname: APP_PATHS.businessModule(businessId, 'products'), search, hash }}
       />
     )
   }
 
-  if (!isValidWorkspace || !page || !businessId) {
+  if (!isValidWorkspace || !page || !businessId || !module) {
     return <NotFoundPage />
   }
 
-  const hasPageHeader =
-    module === 'products' ||
-    module === 'orders' ||
-    module === 'business-profile' ||
-    module === 'performance-analytics' ||
-    module === 'dashboard' ||
-    module === 'ai-marketing-analyst' ||
-    module === 'telegram' ||
-    module === 'ai-sales-assistant'
+  const hasPageHeader = HEADER_MODULES.has(module)
   const menuButton = (
     <button
       ref={openerRef}
@@ -157,105 +132,17 @@ export function DashboardLayout() {
 
       <main className={hasPageHeader ? 'min-w-0 bg-surface-shell' : 'min-w-0 p-panel md:p-6'}>
         {!hasPageHeader && <div className="mb-3 md:hidden">{menuButton}</div>}
-        {live &&
-        module !== 'business-profile' &&
-        module !== 'orders' &&
-        module !== 'performance-analytics' &&
-        module !== 'telegram' &&
-        module !== 'ai-sales-assistant' &&
-        module !== 'ai-marketing-analyst' &&
-        module !== 'ai-marketing-planner' ? (
-          module === 'dashboard' ? (
-            <ShopDashboard
-              businessId={live.id}
-              shop={{ name: live.name, logo: '' }}
-              title={page[lang]}
-              menuButton={menuButton}
-              lang={lang}
-            />
-          ) : module === 'products' || module === 'customers' ? (
-            <ShopDirectory
-              key={live.id + module}
-              kind={module}
-              businessId={live.id}
-              title={page[lang]}
-              menuButton={menuButton}
-            />
-          ) : module === 'employees' ? (
-            <EmployeesPage
-              businessId={live.id}
-              currentUserId={session?.user.id}
-              title={page[lang]}
-              menuButton={menuButton}
-            />
-          ) : (
-            <WorkspaceModulePage title={page[lang]} />
-          )
-        ) : module === 'dashboard' ? (
-          <DashboardPage
-            shop={shop ?? undefined}
-            title={page[lang]}
-            menuButton={menuButton}
-            lang={lang}
-          />
-        ) : module === 'products' ? (
-          <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <InventoryPage title={page[lang]} menuButton={menuButton} />
-          </Suspense>
-        ) : module === 'business-profile' ? (
-          <BusinessProfilePage
-            key={businessId}
-            title={page[lang]}
-            menuButton={menuButton}
-            businessId={businessId}
-            canEdit={!live || live.role === 'OWNER'}
-          />
-        ) : module === 'performance-analytics' ? (
-          <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <PerformancePage
-              key={businessId}
-              businessId={businessId}
-              title={page[lang]}
-              menuButton={menuButton}
-              lang={lang}
-            />
-          </Suspense>
-        ) : module === 'telegram' || module === 'ai-sales-assistant' ? (
-          <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <SalesAssistantPage
-              businessId={businessId}
-              title={page[lang]}
-              menuButton={menuButton}
-            />
-          </Suspense>
-        ) : module === 'ai-marketing-analyst' ? (
-          <Suspense fallback={<LoadingState label={page[lang]} />}>
-            {profile.isPending ? (
-              <LoadingState label={page[lang]} />
-            ) : (
-              <MarketingAnalystPage
-                shop={
-                  shop
-                    ? { category: shop.category, products: shop.products.map((item) => item.name) }
-                    : undefined
-                }
-                menuButton={menuButton}
-                key={businessId}
-                businessId={businessId}
-              />
-            )}
-          </Suspense>
-        ) : module === 'ai-marketing-planner' ? (
-          <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <MarketingPlannerPage key={businessId} businessId={businessId} />
-          </Suspense>
-        ) : module === 'orders' ? (
-          <Suspense fallback={<LoadingState label={page[lang]} />}>
-            <OrdersPage menuButton={menuButton} key={businessId} businessId={businessId} />
-          </Suspense>
-        ) : (
-          <WorkspaceModulePage title={page[lang]} />
-        )}
+        <WorkspaceModuleView
+          businessId={businessId}
+          module={module}
+          title={page[lang]}
+          lang={lang}
+          menuButton={menuButton}
+          liveBusiness={live}
+          currentUserId={session?.user.id}
+          demoShop={shop ?? undefined}
+          isProfilePending={profile.isPending}
+        />
       </main>
     </div>
   )

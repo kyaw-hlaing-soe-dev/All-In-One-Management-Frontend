@@ -23,7 +23,7 @@ function renderOrdersPage() {
   return render(
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/app/demo/orders']}>
+        <MemoryRouter initialEntries={['/businesses/demo/orders']}>
           <OrdersPage businessId="demo" />
         </MemoryRouter>
       </QueryClientProvider>
